@@ -1,0 +1,60 @@
+
+.site-header {
+    height: 82px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e9e6f1;
+}
+
+.home-logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1.1;
+    transition: transform 0.2s ease;
+}
+
+.home-logo:hover {
+    transform: scale(1.03);
+}
+
+.logo-main {
+    color: #5b35d5;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.registered {
+    font-size: 12px;
+    vertical-align: top;
+}
+
+.logo-sub {
+    color: #292044;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.logo-version {
+    color: #77738a;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        height: 72px;
+        padding: 0 20px;
+    }
+
+    .logo-main {
+        font-size: 25px;
+    }
+}

@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section 10 – Processus de test et Testware | ISTQB</title>
+  <link rel="stylesheet" href="./section-10.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="eyebrow">COMPÉTENCE 4 · MISSION PRATIQUE</span>
+    <h1>Dans la peau d’un testeur logiciel</h1>
+    <p>
+      Une application de livraison de repas doit être prête pour sa prochaine
+      mise en production. À toi d’organiser et de piloter les activités de test.
+    </p>
+    <div class="meta">
+      <span>⏱ 15–20 min</span>
+      <span>7 activités de test</span>
+      <span>Testware et contexte</span>
+    </div>
+  </section>
+
+  <section class="brief card">
+    <div class="section-kicker">ÉTUDE DE CAS</div>
+    <h2>🍔 FoodExpress – Application de livraison</h2>
+    <p>
+      FoodExpress permet aux clients de consulter les restaurants,
+      commander des repas, payer en ligne et suivre leur livraison.
+      La sortie de la nouvelle version est prévue dans
+      <strong>une semaine</strong>.
+    </p>
+
+    <div class="facts">
+      <div><small>Équipe</small><strong>2 testeurs</strong></div>
+      <div><small>Environnement</small><strong>Android, iOS et Web</strong></div>
+      <div><small>Risque majeur</small><strong>Paiement en ligne</strong></div>
+    </div>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="progressText">Mission 1 sur 4</span>
+      <span id="progressPercent">0 %</span>
+    </div>
+    <div class="progress">
+      <span id="progressBar"></span>
+    </div>
+  </div>
+
+  <!-- MISSION 1 -->
+
+  <section class="mission card active" id="mission1">
+    <div class="section-kicker">MISSION 1 · FL-1.4.1</div>
+    <h2>Remets le processus de test dans le bon ordre</h2>
+    <p>
+      Pour chaque situation, identifie l'activité de test correspondante.
+    </p>
+
+    <div id="activityQuestions" class="question-list"></div>
+
+    <button class="primary" onclick="checkActivities()">
+      Vérifier mes réponses
+    </button>
+
+    <div id="activityFeedback" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <!-- MISSION 2 -->
+
+  <section class="mission card" id="mission2">
+    <div class="section-kicker">MISSION 2 · FL-1.4.3</div>
+    <h2>À chaque activité son Testware</h2>
+    <p>
+      Le Testware regroupe les produits d'activités créés ou utilisés
+      pendant le processus de test. Associe chaque livrable à l'activité
+      qui le produit principalement.
+    </p>
+
+    <div id="testwareQuestions" class="question-list"></div>
+
+    <button class="primary" onclick="checkTestware()">
+      Vérifier mes associations
+    </button>
+
+    <div id="testwareFeedback" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <!-- MISSION 3 -->
+
+  <section class="mission card" id="mission3">
+    <div class="section-kicker">MISSION 3 · FL-1.4.2</div>
+    <h2>Le contexte influence les tests</h2>
+    <p>
+      Pour chaque situation FoodExpress, identifie le facteur contextuel
+      qui influence l'approche de test.
+    </p>
+
+    <div id="contextQuestions" class="question-list"></div>
+
+    <button class="primary" onclick="checkContext()">
+      Valider mes choix
+    </button>
+
+    <div id="contextFeedback" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <!-- MISSION 4 -->
+
+  <section class="mission card" id="mission4">
+    <div class="section-kicker">MISSION 4 · DÉCISION PROFESSIONNELLE</div>
+    <h2>Le point de situation avant la livraison</h2>
+
+    <div class="alert">
+      <strong>Situation :</strong>
+      À trois jours de la mise en production, seulement 60 % des tests
+      prévus sont exécutés. Quinze défauts critiques liés au paiement
+      sont encore ouverts. Le responsable demande de maintenir la date
+      de sortie.
+    </div>
+
+    <p>
+      <strong>
+        Quelle action correspond le mieux à l'activité de suivi et de contrôle
+        des tests ?
+      </strong>
+    </p>
+
+    <div id="decisionOptions" class="options"></div>
+
+    <button class="primary" onclick="checkDecision()">
+      Soumettre ma décision
+    </button>
+
+    <div id="decisionFeedback" class="feedback" aria-live="polite"></div>
+  </section>
+
+  <!-- RESULTAT FINAL -->
+
+  <section class="result card" id="finalResult" hidden>
+    <div class="result-icon">🏁</div>
+    <div class="section-kicker">MISSION TERMINÉE</div>
+    <h2>Ton bilan de testeur</h2>
+
+    <p id="finalScore"></p>
+    <p id="finalMessage"></p>
+
+    <button class="primary" onclick="restart()">
+      Recommencer la mission
+    </button>
+  </section>
+
+  <nav class="mission-nav">
+    <button class="secondary" id="prevBtn" onclick="move(-1)" disabled>
+      ← Précédent
+    </button>
+
+    <span id="stepLabel">1 / 4</span>
+
+    <button class="primary" id="nextBtn" onclick="move(1)" disabled>
+      Mission suivante →
+    </button>
+  </nav>
+
+</main>
+
+<footer>ISTQB® Foundation Level · V4.0.1 · Compétence 4</footer>
+
+<script>
+
+// ==========================================
+// 1. ACTIVITÉS DU PROCESSUS DE TEST
+// ==========================================
+
+const activities = [
+
+  {
+    q: "Le responsable des tests définit les objectifs, les priorités, les ressources et le calendrier des tests.",
+    a: "Planification des tests",
+    why: "La planification des tests consiste à définir les objectifs de test et à choisir l'approche de test en tenant compte des contraintes du projet."
+  },
+
+  {
+    q: "Le testeur étudie l'exigence de paiement et identifie les conditions à vérifier : carte valide, carte expirée, code CVV incorrect et solde insuffisant.",
+    a: "Analyse des tests",
+    why: "L'analyse des tests répond à la question « Quoi tester ? ». Elle permet d'analyser la base de test et d'identifier les conditions de test."
+  },
+
+  {
+    q: "Le testeur transforme les conditions de test en cas de test détaillés, avec les données nécessaires et les résultats attendus.",
+    a: "Conception des tests",
+    why: "La conception des tests répond à la question « Comment tester ? ». Elle permet de définir les cas de test, les données de test et les résultats attendus."
+  },
+
+  {
+    q: "L'équipe prépare les scripts Selenium, la suite de tests Paiement, les comptes utilisateurs et l'environnement de test.",
+    a: "Implémentation des tests",
+    why: "L'implémentation des tests consiste à préparer les procédures de test, les scripts automatisés, les suites de tests, les données et l'environnement nécessaires à leur exécution."
+  },
+
+  {
+    q: "Le testeur exécute les cas de test, compare les résultats attendus aux résultats obtenus, puis enregistre les échecs.",
+    a: "Exécution des tests",
+    why: "L'exécution des tests consiste à lancer les tests, comparer les résultats réels aux résultats attendus, enregistrer les résultats et signaler les défauts."
+  },
+
+  {
+    q: "Le responsable compare chaque jour l'avancement réel au planning et réaffecte un testeur sur les tests de paiement.",
+    a: "Suivi et contrôle des tests",
+    why: "Le suivi des tests permet de comparer l'avancement réel aux objectifs et au plan de test. Le contrôle des tests consiste à prendre les mesures nécessaires pour atteindre les objectifs."
+  },
+
+  {
+    q: "À la fin des tests, l'équipe rédige le rapport de synthèse, archive les éléments de test et documente les leçons apprises.",
+    a: "Clôture des tests",
+    why: "La clôture des tests consiste à vérifier les critères de fin, communiquer le bilan, archiver le Testware et capitaliser les leçons apprises."
+  }
+
+];
+
+const activityNames = [
+  "Planification des tests",
+  "Suivi et contrôle des tests",
+  "Analyse des tests",
+  "Conception des tests",
+  "Implémentation des tests",
+  "Exécution des tests",
+  "Clôture des tests"
+];
+
+
+// ==========================================
+// 2. TESTWARE
+// ==========================================
+
+const testware = [
+
+  {
+    q: "Plan de test, calendrier de test, registre des risques et critères d'entrée et de sortie.",
+    a: "Planification des tests",
+    why: "Ces éléments définissent les objectifs, les ressources, le calendrier, les risques et les conditions de démarrage et de fin des tests."
+  },
+
+  {
+    q: "Rapport d'avancement, directives de contrôle et informations actualisées sur les risques.",
+    a: "Suivi et contrôle des tests",
+    why: "Ces éléments permettent de suivre la progression des tests, de comparer les résultats au plan et de documenter les actions correctives."
+  },
+
+  {
+    q: "Conditions de test priorisées et rapports de défauts détectés dans les exigences.",
+    a: "Analyse des tests",
+    why: "L'analyse produit notamment les conditions de test et peut révéler des défauts dans la base de test."
+  },
+
+  {
+    q: "Cas de test, éléments de couverture et exigences relatives aux données et à l'environnement de test.",
+    a: "Conception des tests",
+    why: "La conception produit les cas de test et précise les besoins en données et en environnement."
+  },
+
+  {
+    q: "Procédures de test, scripts automatisés, suites de tests, données et éléments d'environnement.",
+    a: "Implémentation des tests",
+    why: "L'implémentation prépare et organise les éléments nécessaires à l'exécution des tests."
+  },
+
+  {
+    q: "Journaux de test et rapports de défauts observés pendant les tests.",
+    a: "Exécution des tests",
+    why: "L'exécution produit les enregistrements des résultats et les rapports de défauts."
+  },
+
+  {
+    q: "Rapport de clôture, leçons apprises et actions d'amélioration pour les prochaines versions.",
+    a: "Clôture des tests",
+    why: "La clôture formalise le bilan des tests, archive les éléments et identifie les améliorations possibles."
+  }
+
+];
+
+
+// ==========================================
+// 3. FACTEURS CONTEXTUELS
+// ==========================================
+
+const contexts = [
+
+  {
+    q: "Les clients demandent un parcours de commande simple et rapide.",
+    a: "Parties prenantes",
+    why: "Les besoins, attentes et exigences des parties prenantes influencent les caractéristiques du produit à tester."
+  },
+
+  {
+    q: "Les testeurs maîtrisent peu les tests de sécurité ; une formation est organisée.",
+    a: "Membres de l'équipe",
+    why: "Les compétences, les connaissances et les besoins de formation des membres de l'équipe influencent les activités de test."
+  },
+
+  {
+    q: "L'application traite des paiements en ligne et doit protéger les transactions.",
+    a: "Domaine métier",
+    why: "La criticité métier, les risques et les exigences réglementaires dépendent du domaine métier."
+  },
+
+  {
+    q: "L'application doit fonctionner sur Android, iOS et Web.",
+    a: "Facteurs techniques",
+    why: "Les plateformes, l'architecture et les technologies utilisées influencent l'approche et les activités de test."
+  },
+
+  {
+    q: "La livraison est prévue dans une semaine avec un budget limité.",
+    a: "Contraintes du projet",
+    why: "Le temps, le budget, les ressources et le périmètre représentent des contraintes du projet."
+  },
+
+  {
+    q: "L'entreprise impose l'utilisation de Jira pour suivre tous les défauts.",
+    a: "Facteurs organisationnels",
+    why: "Les politiques, les procédures et les pratiques internes constituent des facteurs organisationnels."
+  },
+
+  {
+    q: "L'équipe utilise une approche Agile et teste les fonctionnalités à chaque sprint.",
+    a: "Cycle de vie de développement logiciel",
+    why: "Le modèle de développement et les pratiques du cycle de vie déterminent quand et comment les activités de test sont réalisées."
+  },
+
+  {
+    q: "L'équipe utilise Selenium pour automatiser certains parcours de paiement.",
+    a: "Outils",
+    why: "La disponibilité, les caractéristiques et l'adéquation des outils influencent les activités de test."
+  }
+
+];
+
+const contextNames = [
+  "Parties prenantes",
+  "Membres de l'équipe",
+  "Domaine métier",
+  "Facteurs techniques",
+  "Contraintes du projet",
+  "Facteurs organisationnels",
+  "Cycle de vie de développement logiciel",
+  "Outils"
+];
+
+
+// ==========================================
+// 4. PRISE DE DÉCISION
+// ==========================================
+
+const decisionChoices = [
+
+  "Continuer tous les tests dans l'ordre initial sans modifier le plan.",
+
+  "Comparer l'avancement réel au plan, réévaluer les priorités et affecter des ressources supplémentaires aux tests de paiement.",
+
+  "Rédiger immédiatement le rapport de clôture et archiver l'environnement.",
+
+  "Créer de nouveaux cas de test à partir des résultats d'exécution."
+
+];
+
+
+// ==========================================
+// 5. INITIALISATION
+// ==========================================
+
+let scores = [0, 0, 0, 0];
+
+let checked = [false, false, false, false];
+
+let current = 0;
+
+
+// ==========================================
+// 6. AFFICHAGE DES QUESTIONS
+// ==========================================
+
+function renderSelectQuestions(target, data, names, prefix) {
+
+  document.getElementById(target).innerHTML = data.map((x, i) => `
+
+    <article class="q-item">
+
+      <label for="${prefix}${i}">
+        <b>${i + 1}.</b> ${x.q}
+      </label>
+
+      <select id="${prefix}${i}">
+        <option value="">— Choisir une réponse —</option>
+
+        ${names.map(n => `
+          <option value="${n}">${n}</option>
+        `).join("")}
+
+      </select>
+
+      <div class="explanation" id="${prefix}exp${i}"></div>
+
+    </article>
+
+  `).join("");
+
+}
+
+renderSelectQuestions(
+  "activityQuestions",
+  activities,
+  activityNames,
+  "act"
+);
+
+renderSelectQuestions(
+  "testwareQuestions",
+  testware,
+  activityNames,
+  "tw"
+);
+
+renderSelectQuestions(
+  "contextQuestions",
+  contexts,
+  contextNames,
+  "ctx"
+);
+
+
+// ==========================================
+// 7. AFFICHAGE DES CHOIX DE LA MISSION 4
+// ==========================================
+
+document.getElementById("decisionOptions").innerHTML =
+
+  decisionChoices.map((x, i) => `
+
+    <label class="option">
+
+      <input type="radio" name="decision" value="${i}">
+
+      <span>${String.fromCharCode(65 + i)}. ${x}</span>
+
+    </label>
+
+  `).join("");
+
+
+// ==========================================
+// 8. ÉVALUATION DES QUESTIONS
+// ==========================================
+
+function evaluate(data, prefix, feedbackId, index) {
+
+  let score = 0;
+  let missing = 0;
+
+  data.forEach((x, i) => {
+
+    const el = document.getElementById(prefix + i);
+
+    const exp = document.getElementById(prefix + "exp" + i);
+
+    const ok = el.value === x.a;
+
+    if (!el.value) {
+      missing++;
+    }
+
+    el.classList.toggle("correct", ok);
+
+    el.classList.toggle("wrong", !ok);
+
+    // Afficher systématiquement la bonne réponse
+
+    if (ok) {
+
+      exp.innerHTML = `
+        <strong>✓ Bonne réponse : ${x.a}</strong>
+        <br>
+        ${x.why}
+      `;
+
+      score++;
+
+    } else {
+
+      exp.innerHTML = `
+        <strong>✗ Bonne réponse : ${x.a}</strong>
+        <br>
+        <strong>Ta réponse :</strong>
+        ${el.value || "Aucune réponse sélectionnée"}
+        <br>
+        ${x.why}
+      `;
+
+    }
+
+    exp.classList.add("show");
+
+  });
+
+  scores[index] = score;
+
+  checked[index] = true;
+
+  const total = data.length;
+
+  const feedback = document.getElementById(feedbackId);
+
+  feedback.innerHTML = `
+    <strong>${score} / ${total} bonnes réponses.</strong>
+    <br>
+    ${missing > 0 ? missing + " question(s) sans réponse. " : ""}
+    Consulte les corrections pour comprendre les réponses.
+  `;
+
+  feedback.className =
+    "feedback show " + (score === total ? "success" : "");
+
+  updateNav();
+
+}
+
+
+// ==========================================
+// 9. VALIDATION DES MISSIONS
+// ==========================================
+
+function checkActivities() {
+
+  evaluate(
+    activities,
+    "act",
+    "activityFeedback",
+    0
+  );
+
+}
+
+function checkTestware() {
+
+  evaluate(
+    testware,
+    "tw",
+    "testwareFeedback",
+    1
+  );
+
+}
+
+function checkContext() {
+
+  evaluate(
+    contexts,
+    "ctx",
+    "contextFeedback",
+    2
+  );
+
+}
+
+
+// ==========================================
+// 10. VALIDATION DE LA DÉCISION
+// ==========================================
+
+function checkDecision() {
+
+  const chosen = document.querySelector(
+    'input[name="decision"]:checked'
+  );
+
+  const fb = document.getElementById("decisionFeedback");
+
+  if (!chosen) {
+
+    fb.textContent =
+      "Choisis une réponse avant de valider.";
+
+    fb.className = "feedback show";
+
+    return;
+
+  }
+
+  const ok = chosen.value === "1";
+
+  scores[3] = ok ? 1 : 0;
+
+  checked[3] = true;
+
+  if (ok) {
+
+    fb.innerHTML = `
+      <strong>✓ Bonne réponse : B</strong>
+      <br>
+      Il faut comparer l'avancement réel au plan de test,
+      réévaluer les priorités et prendre des mesures correctives.
+      Le suivi permet de mesurer la progression tandis que le contrôle
+      consiste à agir pour atteindre les objectifs de test.
+    `;
+
+  } else {
+
+    fb.innerHTML = `
+      <strong>✗ Bonne réponse : B</strong>
+      <br>
+      Il faut comparer l'avancement réel au plan de test,
+      réévaluer les priorités et prendre des mesures correctives.
+      Le suivi et le contrôle des tests permettent d'identifier
+      les écarts et d'agir en conséquence.
+    `;
+
+  }
+
+  fb.className =
+    "feedback show " + (ok ? "success" : "");
+
+  updateNav();
+
+}
+
+
+// ==========================================
+// 11. BARRE DE PROGRESSION
+// ==========================================
+
+function updateNav() {
+
+  document.getElementById("nextBtn").disabled =
+    !checked[current];
+
+  const done = checked.filter(Boolean).length;
+
+  document.getElementById("progressText").textContent =
+    `Mission ${current + 1} sur 4`;
+
+  document.getElementById("progressPercent").textContent =
+    Math.round(done / 4 * 100) + " %";
+
+  document.getElementById("progressBar").style.width =
+    (done / 4 * 100) + "%";
+
+}
+
+
+// ==========================================
+// 12. NAVIGATION ENTRE LES MISSIONS
+// ==========================================
+
+function showMission() {
+
+  document.querySelectorAll(".mission").forEach((m, i) => {
+
+    m.classList.toggle("active", i === current);
+
+  });
+
+  document.getElementById("prevBtn").disabled =
+    current === 0;
+
+  document.getElementById("nextBtn").textContent =
+    current === 3
+      ? "Voir mon résultat →"
+      : "Mission suivante →";
+
+  document.getElementById("stepLabel").textContent =
+    (current + 1) + " / 4";
+
+  updateNav();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+function move(dir) {
+
+  if (dir === 1 && !checked[current]) {
+    return;
+  }
+
+  if (dir === 1 && current === 3) {
+
+    finish();
+
+    return;
+
+  }
+
+  current = Math.max(
+    0,
+    Math.min(3, current + dir)
+  );
+
+  showMission();
+
+}
+
+
+// ==========================================
+// 13. RÉSULTAT FINAL
+// ==========================================
+
+function finish() {
+
+  document.querySelectorAll(
+    ".mission, .mission-nav"
+  ).forEach(x => x.hidden = true);
+
+  document.getElementById("finalResult").hidden = false;
+
+  const total = scores.reduce((a, b) => a + b, 0);
+
+  const max =
+    activities.length +
+    testware.length +
+    contexts.length + 1;
+
+  const percentage = Math.round(total / max * 100);
+
+  document.getElementById("finalScore").innerHTML = `
+    Tu as obtenu
+    <strong>${total} / ${max}</strong>
+    points (${percentage} %).
+  `;
+
+  let message = "";
+
+  if (percentage >= 85) {
+
+    message =
+      "Excellent travail ! Tu maîtrises les activités du processus de test, leurs livrables et les facteurs contextuels.";
+
+  } else if (percentage >= 60) {
+
+    message =
+      "Bon travail ! Tu as acquis les bases. Revois les explications des questions où tu as hésité.";
+
+  } else {
+
+    message =
+      "Continue à t'entraîner ! Distingue bien les activités du processus de test, leurs objectifs et leurs livrables.";
+
+  }
+
+  document.getElementById("finalMessage").textContent =
+    message;
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// ==========================================
+// 14. RECOMMENCER LA MISSION
+// ==========================================
+
+function restart() {
+
+  scores = [0, 0, 0, 0];
+
+  checked = [false, false, false, false];
+
+  current = 0;
+
+  document.querySelectorAll("select").forEach(x => {
+
+    x.value = "";
+
+    x.classList.remove("correct", "wrong");
+
+  });
+
+  document.querySelectorAll(".explanation").forEach(x => {
+
+    x.innerHTML = "";
+
+    x.classList.remove("show");
+
+  });
+
+  document.querySelectorAll(".feedback").forEach(x => {
+
+    x.innerHTML = "";
+
+    x.className = "feedback";
+
+  });
+
+  document.querySelectorAll(
+    'input[name="decision"]'
+  ).forEach(x => {
+
+    x.checked = false;
+
+  });
+
+  document.querySelectorAll(
+    ".mission, .mission-nav"
+  ).forEach(x => {
+
+    x.hidden = false;
+
+  });
+
+  document.getElementById("finalResult").hidden = true;
+
+  showMission();
+
+}
+
+
+// ==========================================
+// 15. DÉMARRAGE
+// ==========================================
+
+showMission();
+
+</script>
+
+</body>
+</html>

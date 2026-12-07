@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Section 11 – Traçabilité | ISTQB</title>
+<link rel="stylesheet" href="./section-11.css">
+</head>
+<body>
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+
+<main class="container">
+ <section class="hero"><span class="eyebrow">SKILL 4 · FL-1.4.4 · K2</span><h1>Mission : reconstruire la traçabilité</h1><p>Un changement est demandé sur le paiement de FoodExpress. Retrouve les liens entre exigences, risques, cas de test, résultats et défauts pour aider l’équipe à prendre les bonnes décisions.</p><div class="chips"><span>🧩 4 défis</span><span>⏱ 12–15 min</span><span>📊 Matrice de traçabilité</span></div></section>
+ <section class="case card"><div class="kicker">CONTEXTE PROFESSIONNEL</div><h2>🍔 FoodExpress – Paiement par carte</h2><p>FoodExpress permet aux clients de commander des repas et de payer par carte bancaire. L’équipe doit vérifier la couverture de l’exigence de paiement et évaluer si le risque restant permet une mise en production.</p><div class="requirement"><small>BASE DE TEST · EXIGENCE R1</small><strong>« Les clients doivent pouvoir payer leur commande avec une carte bancaire. »</strong></div><div class="data-grid"><div><small>Risque RSK-01</small><b>Élevé</b><span>Un paiement incorrect peut bloquer une commande ou accepter une carte invalide.</span></div><div><small>Cas de test</small><b>TC-01 / TC-02</b><span>Carte valide / carte expirée</span></div><div><small>Résultats</small><b>1 Pass / 1 Fail</b><span>Un défaut est encore ouvert.</span></div></div></section>
+ <div class="progress-wrap"><div><b id="progressText">Défi 1 sur 4</b><span id="progressPct">0 %</span></div><div class="progress"><span id="progressBar"></span></div></div>
+ <section class="challenge card active" id="c0"><div class="kicker">DÉFI 1 · COMPRENDRE LES LIENS</div><h2>Construis la chaîne de traçabilité</h2><p>Associe chaque élément à sa catégorie. La traçabilité permet de relier les éléments de la base de test aux produits de test et aux résultats.</p><div id="chainQuestions" class="questions"></div><button class="primary" onclick="checkChain()">Vérifier mes réponses</button><div class="feedback" id="fb0"></div></section>
+ <section class="challenge card" id="c1"><div class="kicker">DÉFI 2 · ANALYSER LA COUVERTURE</div><h2>La requirement R1 est-elle couverte ?</h2><p>Consulte les éléments enregistrés dans l’outil de test :</p><div class="matrix"><div class="matrix-head"><span>Exigence</span><span>Risque</span><span>Cas de test</span><span>Résultat</span><span>Défaut</span></div><div class="matrix-row"><b>R1</b><span>RSK-01</span><span>TC-01<br>TC-02</span><span class="pass">TC-01 Pass</span><span>—</span></div><div class="matrix-row"><b>R1</b><span>RSK-01</span><span>TC-02</span><span class="fail">TC-02 Fail</span><span class="bug">BUG-101</span></div></div><p><strong>Question :</strong> Quelle conclusion est la plus juste ?</p><div class="options" id="coverageOptions"></div><button class="primary" onclick="checkCoverage()">Valider</button><div class="feedback" id="fb1"></div></section>
+ <section class="challenge card" id="c2"><div class="kicker">DÉFI 3 · ÉVALUER LE RISQUE ET L’IMPACT</div><h2>Une évolution est demandée</h2><div class="notice"><strong>Demande de changement :</strong> FoodExpress souhaite ajouter PayPal comme nouveau moyen de paiement.</div><p><strong>Question 1 :</strong> Grâce à la traçabilité, que peux-tu identifier rapidement ?</p><div class="options" id="impactOptions"></div><p><strong>Question 2 :</strong> Le résultat de TC-02 est Fail et BUG-101 reste ouvert. Que peux-tu conclure sur le risque lié au paiement par carte ?</p><div class="options" id="riskOptions"></div><button class="primary" onclick="checkImpact()">Valider mes analyses</button><div class="feedback" id="fb2"></div></section>
+ <section class="challenge card" id="c3"><div class="kicker">DÉFI 4 · EXPLOITER LA TRAÇABILITÉ</div><h2>Prépare le point projet</h2><p>Le responsable qualité te demande des informations pour un audit et une revue d’avancement. Choisis l’information que la traçabilité permet de fournir.</p><div class="options" id="auditOptions"></div><button class="primary" onclick="checkAudit()">Valider</button><div class="feedback" id="fb3"></div></section>
+ <section class="result card" id="result" hidden><div class="trophy">🏁</div><div class="kicker">MISSION TERMINÉE</div><h2>Ton bilan</h2><p id="score"></p><p id="message"></p><div class="recap"><h3>À retenir</h3><p><strong>Exigences → Risques → Cas de test → Résultats → Défauts</strong></p><ul><li>Vérifier la couverture des exigences par les cas de test.</li><li>Évaluer le risque résiduel à partir des résultats liés aux risques.</li><li>Analyser rapidement l’impact d’un changement.</li><li>Faciliter les audits et suivre la qualité et l’avancement du projet.</li></ul></div><button class="primary" onclick="restart()">Recommencer</button></section>
+ <nav class="nav"><button class="secondary" id="prev" onclick="move(-1)" disabled>← Précédent</button><span id="step">1 / 4</span><button class="primary" id="next" onclick="move(1)" disabled>Défi suivant →</button></nav>
+</main><footer>ISTQB® Foundation Level · V4.0.1 · FL-1.4.4</footer>
+<script>
+const chain=[
+ {q:"« Les clients doivent pouvoir payer leur commande avec une carte bancaire. »",a:"Exigence / base de test",why:"L’exigence appartient à la base de test : elle sert de référence pour concevoir les tests."},
+ {q:"RSK-01 : un paiement incorrect peut bloquer une commande ou accepter une carte invalide.",a:"Risque",why:"Le risque décrit un événement potentiel et ses conséquences sur le produit ou le projet."},
+ {q:"TC-01 : payer avec une carte valide. TC-02 : payer avec une carte expirée.",a:"Cas de test",why:"Les cas de test vérifient des comportements définis à partir de l’exigence et des risques."},
+ {q:"TC-01 : Pass. TC-02 : Fail.",a:"Résultats de test",why:"Les résultats indiquent si le comportement observé correspond au résultat attendu."},
+ {q:"BUG-101 : une carte expirée est acceptée au lieu d’être rejetée.",a:"Défaut",why:"Le défaut est rapporté à partir de l’échec observé pendant l’exécution."}
+];
+const cats=["Exigence / base de test","Risque","Cas de test","Résultats de test","Défaut"];
+document.getElementById("chainQuestions").innerHTML=chain.map((x,i)=>`<article class="q"><label><b>${i+1}.</b> ${x.q}</label><select id="ch${i}"><option value="">Choisir la catégorie…</option>${cats.map(c=>`<option>${c}</option>`).join("")}</select><div class="why" id="why${i}"></div></article>`).join("");
+function makeOptions(id,name,arr){document.getElementById(id).innerHTML=arr.map((x,i)=>`<label class="option"><input type="radio" name="${name}" value="${i}"><span>${String.fromCharCode(65+i)}. ${x}</span></label>`).join("")}
+makeOptions("coverageOptions","coverage",[
+ "Oui, car TC-01 et TC-02 sont associés à R1 ; la couverture est démontrée, même si un test a échoué.",
+ "Non, car une exigence n’est couverte que si tous les tests associés réussissent.",
+ "Oui, mais uniquement parce qu’un défaut a été enregistré."
+]);
+makeOptions("impactOptions","impact",[
+ "Identifier les cas de test et éléments de Testware liés à R1 afin de déterminer ce qui doit être adapté ou ajouté.",
+ "Supprimer tous les cas de test existants, car PayPal remplace nécessairement la carte bancaire.",
+ "Ignorer les tests existants : la traçabilité ne sert qu’à produire des rapports."
+]);
+makeOptions("riskOptions","risk",[
+ "Le risque est éliminé, car le test a été exécuté.",
+ "Le risque lié au paiement reste élevé : le test a échoué et le défaut associé n’est pas résolu.",
+ "Le risque ne peut jamais être évalué à partir des résultats de test."
+]);
+makeOptions("auditOptions","audit",[
+ "Montrer le lien entre l’exigence, les risques, les cas de test, les résultats et les défauts, puis indiquer qu’un test a réussi, qu’un test a échoué et qu’un défaut reste ouvert.",
+ "Présenter uniquement le nombre total de lignes de code de l’application.",
+ "Confirmer que le produit est sans défaut puisque TC-01 est Pass."
+]);
+let points=[0,0,0,0],done=[false,false,false,false],current=0;
+function feedback(i,html,ok){let el=document.getElementById("fb"+i);el.innerHTML=html;el.className="feedback show "+(ok?"good":"");done[i]=true;update()}
+function checkChain(){let s=0;chain.forEach((x,i)=>{let el=document.getElementById("ch"+i),ok=el.value===x.a;s+=ok?1:0;el.classList.toggle("right",ok);el.classList.toggle("wrong",!ok);document.getElementById("why"+i).innerHTML=`<b>${ok?"✓ Correct":"✗ Réponse : "+x.a}</b><br>${x.why}`;document.getElementById("why"+i).classList.add("visible")});points[0]=s;feedback(0,`<b>${s}/5 bonnes réponses.</b> La traçabilité relie les éléments de la base de test aux cas de test, aux résultats et aux défauts.`,s===5)}
+function selected(name){let x=document.querySelector(`input[name="${name}"]:checked`);return x?Number(x.value):-1}
+function checkCoverage(){let v=selected("coverage"),ok=v===0;points[1]=ok?1:0;feedback(1,ok?"<b>✓ Exact !</b><br>R1 est reliée aux deux cas de test. La couverture est traçable, mais le résultat Fail et BUG-101 signalent un problème à traiter.":"<b>✗ Réponse attendue : A.</b><br>La couverture signifie que l’exigence est associée à des cas de test. Cela ne signifie pas que tous les tests ont réussi.",ok)}
+function checkImpact(){let a=selected("impact"),b=selected("risk"),ok1=a===0,ok2=b===1;points[2]=(ok1?1:0)+(ok2?1:0);feedback(2,`${ok1?"✓":"✗"} <b>Impact :</b> ${ok1?"les liens permettent de repérer les cas de test à adapter et les tests à ajouter.":"il faut identifier les éléments liés à R1 et les mettre à jour."}<br>${ok2?"✓":"✗"} <b>Risque :</b> ${ok2?"l’échec et le défaut ouvert indiquent que le risque reste élevé.":"un test échoué avec un défaut ouvert ne permet pas de considérer le risque comme éliminé."}`,ok1&&ok2)}
+function checkAudit(){let v=selected("audit"),ok=v===0;points[3]=ok?1:0;feedback(3,ok?"<b>✓ Bonne réponse !</b><br>La traçabilité fournit des preuves pour les audits et donne une vision de la couverture, des résultats, des défauts et de l’avancement.":"<b>✗ Réponse attendue : A.</b><br>La traçabilité aide à démontrer que les exigences ont été testées et à communiquer l’état réel du projet.",ok)}
+function update(){let n=done.filter(Boolean).length;document.getElementById("progressText").textContent=`Défi ${current+1} sur 4`;document.getElementById("progressPct").textContent=Math.round(n/4*100)+" %";document.getElementById("progressBar").style.width=(n/4*100)+"%";document.getElementById("next").disabled=!done[current]}
+function move(d){if(d===1&&current===3){finish();return}current=Math.max(0,Math.min(3,current+d));document.querySelectorAll(".challenge").forEach((x,i)=>x.classList.toggle("active",i===current));document.getElementById("prev").disabled=current===0;document.getElementById("next").textContent=current===3?"Voir mon résultat →":"Défi suivant →";document.getElementById("step").textContent=(current+1)+" / 4";update();window.scrollTo({top:0,behavior:"smooth"})}
+function finish(){document.querySelectorAll(".challenge,.nav").forEach(x=>x.hidden=true);document.getElementById("result").hidden=false;let n=points.reduce((a,b)=>a+b,0);document.getElementById("score").innerHTML=`Score : <b>${n} / 9</b> (${Math.round(n/9*100)} %)`;document.getElementById("message").textContent=n>=8?"Excellent ! Tu sais exploiter la traçabilité pour suivre la couverture, les risques et les changements.":n>=5?"Bon travail. Revois les liens entre les éléments et leur utilité pour le pilotage du test.":"Continue à t’entraîner : la traçabilité ne consiste pas seulement à lister les tests, elle relie les exigences aux preuves de test."}
+function restart(){location.reload()}
+document.getElementById("prev").disabled=true;update();
+</script>
+</body></html>

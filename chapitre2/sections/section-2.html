@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 2 | Développement Agile</title>
+    <link rel="stylesheet" href="section-2.css">
+</head>
+
+<body>
+
+<header class="entete">
+    <a href="../../index.html" class="logo">
+        ISTQB <span>V4.0</span>
+    </a>
+    <a href="../index.html" class="retour">← Retour au chapitre 2</a>
+</header>
+
+<main class="conteneur">
+
+    <div class="fil-ariane">
+        Chapitre 2 / Section 2 / Développement Agile
+    </div>
+
+    <section class="hero">
+        <span class="etiquette">SIMULATION D'ÉQUIPE</span>
+        <h1>Bienvenue dans votre équipe Agile !</h1>
+        <p>
+            Vous venez de rejoindre une équipe chargée de développer
+            une plateforme de réservation de livres.
+            Découvrez comment les membres collaborent, discutent des
+            besoins, organisent les tests et améliorent leur travail.
+        </p>
+
+        <div class="hero-infos">
+            <span>👥 Travail en équipe</span>
+            <span>🧪 Activités de test</span>
+            <span>🔄 Amélioration continue</span>
+        </div>
+    </section>
+
+    <section class="progression">
+        <div class="progression-texte">
+            <strong id="etapeNom">Étape 1 : Les rôles</strong>
+            <span id="etapeCompteur">1 / 6</span>
+        </div>
+        <div class="progression-fond">
+            <div id="progressionBarre"></div>
+        </div>
+    </section>
+
+    <nav class="navigation-etapes" id="navigationEtapes">
+        <button class="nav-etape active" data-step="0">01. Équipe</button>
+        <button class="nav-etape" data-step="1">02. Backlog</button>
+        <button class="nav-etape" data-step="2">03. Discussion</button>
+        <button class="nav-etape" data-step="3">04. Tests</button>
+        <button class="nav-etape" data-step="4">05. Réunions</button>
+        <button class="nav-etape" data-step="5">06. PDCA</button>
+    </nav>
+
+    <!-- ETAPE 1 : LES ROLES -->
+
+    <section class="etape-section" id="step0">
+
+        <div class="titre-section">
+            <span class="numero">01</span>
+            <div>
+                <h2>Qui fait quoi dans l'équipe ?</h2>
+                <p>Découvrez les membres de votre équipe.</p>
+            </div>
+        </div>
+
+        <div class="personnages">
+
+            <article class="personnage">
+                <div class="avatar">👩‍💼</div>
+                <span class="role">RESPONSABLE PRODUIT</span>
+                <h3>Sara</h3>
+                <p>Elle représente les besoins des utilisateurs et ordonne les fonctionnalités selon leur valeur.</p>
+                <div class="mission-role">Sa priorité : savoir quoi construire et pourquoi.</div>
+            </article>
+
+            <article class="personnage">
+                <div class="avatar">🧑‍🏫</div>
+                <span class="role"> SCRUM MASTER </span>
+                <h3>Youssef</h3>
+                <p>Il accompagne l'équipe, facilite les réunions et aide à supprimer les obstacles.</p>
+                <div class="mission-role">Sa priorité : faciliter la collaboration.</div>
+            </article>
+
+            <article class="personnage">
+                <div class="avatar">👨‍💻</div>
+                <span class="role">DÉVELOPPEUR</span>
+                <h3>Amine</h3>
+                <p>Il réalise les fonctionnalités et collabore avec le testeur pour prévenir les défauts.</p>
+                <div class="mission-role">Sa priorité : construire une solution fonctionnelle.</div>
+            </article>
+
+            <article class="personnage">
+                <div class="avatar">👩‍🔬</div>
+                <span class="role">TESTEUSE</span>
+                <h3>Mariem</h3>
+                <p>Elle analyse les besoins, prépare les tests, recherche les défauts et communique les résultats.</p>
+                <div class="mission-role">Sa priorité : évaluer la qualité et réduire les risques.</div>
+            </article>
+
+        </div>
+
+        <div class="interaction">
+            <h3>🎯 À vous de jouer !</h3>
+            <p>
+                Sara souhaite modifier la priorité d'une fonctionnalité
+                parce que les utilisateurs en ont davantage besoin.
+                Qui est responsable de l'ordonnancement du Backlog de produit ?
+            </p>
+
+            <div class="reponses" id="rolesChoix">
+                <button data-answer="testeur">Mariem, la testeuse</button>
+                <button data-answer="produit">Sara, la responsable produit</button>
+                <button data-answer="developpeur">Amine, le développeur</button>
+                <button data-answer="facilitateur">Youssef, le facilitateur Scrum</button>
+            </div>
+
+            <div class="feedback" id="rolesFeedback" hidden></div>
+        </div>
+
+    </section>
+
+    <!-- ETAPE 2 : CARNET DE PRODUIT -->
+
+    <section class="etape-section" id="step1" hidden>
+
+        <div class="titre-section">
+            <span class="numero">02</span>
+            <div>
+                <h2>Le Backlog de produit</h2>
+                <p>Découvrez les besoins à réaliser pour la bibliothèque.</p>
+            </div>
+        </div>
+
+        <div class="tableau-carnet">
+
+            <div class="carnet-entete">
+                <div>
+                    <span class="petit-titre">PROJET BIBLIOTHÈQUE</span>
+                    <h3>Les fonctionnalités à développer</h3>
+                </div>
+                <span class="compteur-carnet">4 User Stories</span>
+            </div>
+
+            <article class="recit recit-prioritaire">
+                <div class="recit-haut">
+                    <span class="identifiant">US-01</span>
+                    <span class="priorite haute">Priorité élevée</span>
+                </div>
+                <h4>Réserver un livre disponible</h4>
+                <p>
+                    En tant qu'utilisateur, je souhaite réserver un livre
+                    disponible afin de pouvoir le récupérer ultérieurement.
+                </p>
+                <span class="etat">À clarifier</span>
+            </article>
+
+            <article class="recit">
+                <div class="recit-haut">
+                    <span class="identifiant">US-02</span>
+                    <span class="priorite moyenne">Priorité moyenne</span>
+                </div>
+                <h4>Rechercher un livre</h4>
+                <p>
+                    En tant qu'utilisateur, je souhaite rechercher un livre
+                    par son titre afin de le retrouver facilement.
+                </p>
+                <span class="etat">À préparer</span>
+            </article>
+
+            <article class="recit">
+                <div class="recit-haut">
+                    <span class="identifiant">US-03</span>
+                    <span class="priorite moyenne">Priorité moyenne</span>
+                </div>
+                <h4>Consulter mes réservations</h4>
+                <p>
+                    En tant qu'utilisateur, je souhaite consulter
+                    mes réservations afin de suivre leur état.
+                </p>
+                <span class="etat">À préparer</span>
+            </article>
+
+            <article class="recit">
+                <div class="recit-haut">
+                    <span class="identifiant">US-04</span>
+                    <span class="priorite basse">Priorité faible</span>
+                </div>
+                <h4>Recevoir des recommandations</h4>
+                <p>
+                    En tant qu'utilisateur, je souhaite recevoir
+                    des suggestions de lecture adaptées à mes intérêts.
+                </p>
+                <span class="etat">À préparer</span>
+            </article>
+
+        </div>
+
+        <div class="interaction">
+            <h3>Décision de l'équipe</h3>
+            <p>
+                La bibliothèque souhaite commencer par une fonctionnalité
+                essentielle pour les utilisateurs.
+                Quel récit doit être traité en priorité selon le contexte présenté ?
+            </p>
+
+            <div class="reponses" id="carnetChoix">
+                <button data-answer="ru02">RU-02 : Rechercher un livre</button>
+                <button data-answer="ru01">RU-01 : Réserver un livre disponible</button>
+                <button data-answer="ru04">RU-04 : Recevoir des recommandations</button>
+                <button data-answer="ru03">RU-03 : Consulter mes réservations</button>
+            </div>
+
+            <div class="feedback" id="carnetFeedback" hidden></div>
+        </div>
+
+    </section>
+
+    <!-- ETAPE 3 : DISCUSSION -->
+
+    <section class="etape-section" id="step2" hidden>
+
+        <div class="titre-section">
+            <span class="numero">03</span>
+            <div>
+                <h2>Discutons du récit utilisateur</h2>
+                <p>La réunion d'affinement du carnet de produit commence.</p>
+            </div>
+        </div>
+
+        <div class="reunion">
+            <div class="reunion-icone">💬</div>
+            <div>
+                <span class="petit-titre">RÉUNION D'AFFINEMENT</span>
+                <h3>Clarifier le besoin avant de développer</h3>
+                <p>
+                    Sara présente le récit RU-01. L'équipe pose des questions
+                    pour comprendre le comportement attendu.
+                </p>
+            </div>
+        </div>
+
+        <div class="conversation">
+
+            <article class="message">
+                <div class="message-avatar">👩‍💼</div>
+                <div>
+                    <strong>Sara – Responsable produit</strong>
+                    <p>
+                        « Nous voulons permettre aux utilisateurs de
+                        réserver un livre disponible. Il faut que
+                        l'expérience soit simple et rapide. »
+                    </p>
+                </div>
+            </article>
+
+            <article class="message">
+                <div class="message-avatar">👨‍💻</div>
+                <div>
+                    <strong>Amine – Développeur</strong>
+                    <p>
+                        « Que se passe-t-il si deux utilisateurs essaient
+                        de réserver le dernier exemplaire au même moment ? »
+                    </p>
+                </div>
+            </article>
+
+            <article class="message">
+                <div class="message-avatar">👩‍🔬</div>
+                <div>
+                    <strong>Mariem – Testeuse</strong>
+                    <p>
+                        « L'utilisateur doit-il être connecté ?
+                        Peut-il réserver un livre déjà indisponible ?
+                        Comment saurons-nous que la réservation a réussi ? »
+                    </p>
+                </div>
+            </article>
+
+            <article class="message">
+                <div class="message-avatar">👩‍💼</div>
+                <div>
+                    <strong>Sara – Responsable produit</strong>
+                    <p>
+                        « Oui, l'utilisateur doit être connecté.
+                        Un livre indisponible ne peut pas être réservé.
+                        Une confirmation doit apparaître après une réservation réussie. »
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="interaction">
+            <h3> Votre contribution en tant que testeur</h3>
+            <p>
+                Quelle question supplémentaire serait particulièrement
+                utile pour clarifier le comportement attendu ?
+            </p>
+
+            <div class="reponses" id="discussionChoix">
+                <button data-answer="a">
+                    Quelle couleur doit avoir le bureau du développeur ?
+                </button>
+                <button data-answer="b">
+                    Que doit-il se passer si le même utilisateur tente
+                    de réserver deux fois le même livre ?
+                </button>
+                <button data-answer="c">
+                    Quel ordinateur utilise le responsable produit ?
+                </button>
+            </div>
+
+            <div class="feedback" id="discussionFeedback" hidden></div>
+        </div>
+
+        <div class="criteres">
+            <h3>Critères d'acceptation clarifiés avec l'équipe</h3>
+
+            <ul>
+                <li>Un utilisateur connecté peut réserver un livre disponible.</li>
+                <li>Un livre indisponible ne peut pas être réservé.</li>
+                <li>Une confirmation apparaît après une réservation réussie.</li>
+                <li>Un utilisateur ne peut pas réserver plusieurs fois le même livre.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- ETAPE 4 : TESTS -->
+
+    <section class="etape-section" id="step3" hidden>
+
+        <div class="titre-section">
+            <span class="numero">04</span>
+            <div>
+                <h2>Préparons les tests ensemble</h2>
+                <p>Le testeur et le développeur collaborent avant et pendant la réalisation.</p>
+            </div>
+        </div>
+
+        <div class="conversation">
+
+            <article class="message">
+                <div class="message-avatar">👩‍🔬</div>
+                <div>
+                    <strong>Mariem – Testeuse</strong>
+                    <p>
+                        « Je vais préparer les conditions de test à partir
+                        des critères d'acceptation. Je peux également
+                        commencer à concevoir les cas de test avant
+                        que le développement soit terminé. »
+                    </p>
+                </div>
+            </article>
+
+            <article class="message">
+                <div class="message-avatar">👨‍💻</div>
+                <div>
+                    <strong>Amine – Développeur</strong>
+                    <p>
+                        « Je vais réaliser la fonctionnalité.
+                        Nous pouvons aussi discuter des scénarios
+                        pour éviter les incompréhensions. »
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="test-cases">
+            <h3>Associez chaque situation au résultat attendu</h3>
+
+            <div class="cas-test">
+                <strong>Situation 1</strong>
+                <p>Un utilisateur connecté réserve un livre disponible.</p>
+                <select id="test1">
+                    <option value="">Choisir le résultat attendu</option>
+                    <option value="ok">La réservation est confirmée.</option>
+                    <option value="ko">La réservation est refusée.</option>
+                </select>
+            </div>
+
+            <div class="cas-test">
+                <strong>Situation 2</strong>
+                <p>Un utilisateur tente de réserver un livre indisponible.</p>
+                <select id="test2">
+                    <option value="">Choisir le résultat attendu</option>
+                    <option value="ok">La réservation est confirmée.</option>
+                    <option value="ko">La réservation est refusée.</option>
+                </select>
+            </div>
+
+            <div class="cas-test">
+                <strong>Situation 3</strong>
+                <p>Un utilisateur tente de réserver deux fois le même livre.</p>
+                <select id="test3">
+                    <option value="">Choisir le résultat attendu</option>
+                    <option value="ok">Une seule réservation est autorisée.</option>
+                    <option value="ko">Deux réservations sont créées.</option>
+                </select>
+            </div>
+
+            <button class="bouton" id="verifierTests">
+                Vérifier mes réponses
+            </button>
+
+            <div class="feedback" id="testsFeedback" hidden></div>
+        </div>
+
+        <div class="a-retenir">
+            <strong>À retenir :</strong>
+            Les activités de test sont intégrées au développement.
+            Le testeur ne doit pas attendre la fin du travail du développeur
+            pour commencer à analyser les besoins et préparer les tests.
+        </div>
+
+    </section>
+
+    <!-- ETAPE 5 : REUNIONS -->
+
+    <section class="etape-section" id="step4" hidden>
+
+        <div class="titre-section">
+            <span class="numero">05</span>
+            <div>
+                <h2>Les réunions de l'équipe Agile</h2>
+                <p>Découvrez les différents moments de collaboration.</p>
+            </div>
+        </div>
+
+        <div class="reunions">
+
+            <article class="reunion-carte">
+                <span class="reunion-emoji">📝</span>
+                <span class="petit-titre">AVANT LE SPRINT</span>
+                <h3>Affinement du carnet de produit</h3>
+                <p>
+                    L'équipe clarifie les récits utilisateurs,
+                    pose des questions, identifie les critères
+                    d'acceptation et estime le travail.
+                </p>
+                <strong>Participants : toute l'équipe concernée et le responsable produit.</strong>
+            </article>
+
+            <article class="reunion-carte">
+                <span class="reunion-emoji">🎯</span>
+                <span class="petit-titre">DÉBUT DU SPRINT</span>
+                <h3>Planification du sprint</h3>
+                <p>
+                    L'équipe définit l'objectif du sprint et sélectionne
+                    les éléments qu'elle prévoit de réaliser.
+                </p>
+                <strong>Participants : équipe Scrum.</strong>
+            </article>
+
+            <article class="reunion-carte">
+                <span class="reunion-emoji">☀️</span>
+                <span class="petit-titre">CHAQUE JOUR</span>
+                <h3>Mêlée quotidienne</h3>
+                <p>
+                    Les développeurs synchronisent leurs activités,
+                    examinent leur progression vers l'objectif
+                    et identifient les obstacles.
+                </p>
+                <strong>Participants : développeurs, avec le facilitateur Scrum.</strong>
+            </article>
+
+            <article class="reunion-carte">
+                <span class="reunion-emoji">🎤</span>
+                <span class="petit-titre">FIN DU SPRINT</span>
+                <h3>Revue du sprint</h3>
+                <p>
+                    L'équipe présente le résultat obtenu,
+                    recueille les retours des parties prenantes
+                    et discute des prochaines adaptations.
+                </p>
+                <strong>Participants : équipe Scrum et parties prenantes.</strong>
+            </article>
+
+            <article class="reunion-carte">
+                <span class="reunion-emoji">🔄</span>
+                <span class="petit-titre">APRÈS LA REVUE</span>
+                <h3>Rétrospective du sprint</h3>
+                <p>
+                    L'équipe examine sa manière de travailler,
+                    identifie les difficultés et définit
+                    des améliorations pour le prochain sprint.
+                </p>
+                <strong>Participants : équipe Scrum.</strong>
+            </article>
+
+        </div>
+
+        <div class="interaction">
+            <h3>🎯 Mettez-vous en situation</h3>
+            <p>
+                Mariem constate que les tests sont souvent préparés
+                trop tard et que cela ralentit les livraisons.
+                Dans quelle réunion l'équipe doit-elle analyser
+                sa façon de travailler et décider d'une amélioration ?
+            </p>
+
+            <div class="reponses" id="reunionsChoix">
+                <button data-answer="a">La revue du sprint</button>
+                <button data-answer="b">La planification du sprint</button>
+                <button data-answer="c">La rétrospective du sprint</button>
+                <button data-answer="d">La mêlée quotidienne</button>
+            </div>
+
+            <div class="feedback" id="reunionsFeedback" hidden></div>
+        </div>
+
+    </section>
+
+    <!-- ETAPE 6 : PDCA -->
+
+    <section class="etape-section" id="step5" hidden>
+
+        <div class="titre-section">
+            <span class="numero">06</span>
+            <div>
+                <h2>Améliorons notre façon de travailler</h2>
+                <p>Découvrez le cycle de Deming : Planifier, Faire, Vérifier, Agir.</p>
+            </div>
+        </div>
+
+        <div class="pdca-intro">
+            <p>
+                Après plusieurs sprints, l'équipe constate que les défauts
+                sont souvent découverts tardivement. Elle souhaite améliorer
+                son processus de test.
+            </p>
+        </div>
+
+        <div class="pdca">
+
+            <article class="pdca-case plan">
+                <div class="pdca-lettre">P</div>
+                <h3>Planifier</h3>
+                <p>
+                    Identifier le problème et décider de préparer
+                    les tests dès l'affinement des récits utilisateurs.
+                </p>
+            </article>
+
+            <article class="pdca-case do">
+                <div class="pdca-lettre">D</div>
+                <h3>Faire</h3>
+                <p>
+                    Mettre en pratique cette nouvelle organisation
+                    lors du prochain sprint.
+                </p>
+            </article>
+
+            <article class="pdca-case check">
+                <div class="pdca-lettre">V</div>
+                <h3>Vérifier</h3>
+                <p>
+                    Comparer les résultats : les défauts sont-ils
+                    détectés plus tôt ? Les retards ont-ils diminué ?
+                </p>
+            </article>
+
+            <article class="pdca-case act">
+                <div class="pdca-lettre">A</div>
+                <h3>Agir</h3>
+                <p>
+                    Généraliser cette pratique si elle fonctionne,
+                    ou l'adapter si les résultats sont insuffisants.
+                </p>
+            </article>
+
+        </div>
+
+        <div class="a-retenir">
+            <h3>⚠️ Une distinction importante</h3>
+            <p>
+                Une itération est un cycle de développement dont
+                les activités dépendent du modèle de développement
+                choisi.
+            </p>
+            <p>
+                Le cycle PDCA est une démarche générale d'amélioration
+                continue. Il ne définit pas les phases obligatoires
+                de chaque itération.
+            </p>
+        </div>
+
+        <div class="interaction">
+            <h3>🎯 Dernier défi</h3>
+            <p>
+                L'équipe a essayé une nouvelle méthode de préparation
+                des tests. Elle mesure maintenant le nombre de défauts
+                détectés avant et après son application.
+                À quelle étape du cycle PDCA correspond cette activité ?
+            </p>
+
+            <div class="reponses" id="pdcaChoix">
+                <button data-answer="plan">Planifier</button>
+                <button data-answer="do">Faire</button>
+                <button data-answer="check">Vérifier</button>
+                <button data-answer="act">Agir</button>
+            </div>
+
+            <div class="feedback" id="pdcaFeedback" hidden></div>
+        </div>
+
+        <section class="conclusion" id="conclusion" hidden>
+            <span>🏆</span>
+            <h2>Félicitations !</h2>
+            <p>
+                Vous avez découvert comment une équipe Agile
+                collabore pour développer et tester un produit.
+            </p>
+            <div id="scoreFinal"></div>
+            <button class="bouton" id="recommencer">Recommencer l'exercice</button>
+        </section>
+
+    </section>
+
+    <div class="commandes">
+        <button id="precedent" class="bouton-secondaire" disabled>
+            ← Précédent
+        </button>
+        <button id="suivant" class="bouton">
+            Étape suivante →
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    ISTQB Foundation Level V4.0 – Plateforme d'apprentissage du test logiciel
+</footer>
+
+<script>
+let etapeActuelle = 0;
+let score = 0;
+let reponsesValidees = {};
+
+const nomsEtapes = [
+    "Les rôles de l'équipe",
+    "Le carnet de produit",
+    "La discussion autour du besoin",
+    "La préparation des tests",
+    "Les réunions de l'équipe",
+    "Le cycle de Deming"
+];
+
+function afficherEtape() {
+
+    document.querySelectorAll(".etape-section").forEach((section, index) => {
+        section.hidden = index !== etapeActuelle;
+    });
+
+    document.querySelectorAll(".nav-etape").forEach((button, index) => {
+        button.classList.toggle("active", index === etapeActuelle);
+        button.classList.toggle("terminee", index < etapeActuelle);
+    });
+
+    document.getElementById("etapeNom").textContent =
+        "Étape " + (etapeActuelle + 1) + " : " + nomsEtapes[etapeActuelle];
+
+    document.getElementById("etapeCompteur").textContent =
+        (etapeActuelle + 1) + " / 6";
+
+    document.getElementById("progressionBarre").style.width =
+        ((etapeActuelle + 1) / 6 * 100) + "%";
+
+    document.getElementById("precedent").disabled = etapeActuelle === 0;
+
+    document.getElementById("suivant").textContent =
+        etapeActuelle === 5 ? "Terminer →" : "Étape suivante →";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function question(id, bonneReponse, explication) {
+
+    const conteneur = document.getElementById(id);
+    const feedback = document.getElementById(
+        id.replace("Choix", "Feedback")
+    );
+
+    conteneur.querySelectorAll("button").forEach(bouton => {
+
+        bouton.addEventListener("click", () => {
+
+            if (reponsesValidees[id]) return;
+
+            reponsesValidees[id] = true;
+
+            const correcte = bouton.dataset.answer === bonneReponse;
+
+            if (correcte) score++;
+
+            conteneur.querySelectorAll("button").forEach(element => {
+                element.disabled = true;
+
+                if (element.dataset.answer === bonneReponse) {
+                    element.classList.add("bonne");
+                }
+            });
+
+            if (!correcte) bouton.classList.add("fausse");
+
+            feedback.hidden = false;
+            feedback.className = correcte
+                ? "feedback correct"
+                : "feedback incorrect";
+
+            feedback.innerHTML = `
+                <strong>${correcte ? "✓ Bonne réponse !" : "✗ Réponse incorrecte."}</strong>
+                <p>${explication}</p>
+            `;
+        });
+    });
+}
+
+question(
+    "rolesChoix",
+    "produit",
+    "La responsable produit est responsable de la gestion et de l'ordonnancement du carnet de produit. Les développeurs et les testeurs contribuent également à la discussion."
+);
+
+question(
+    "carnetChoix",
+    "ru01",
+    "Le récit RU-01 est présenté comme prioritaire dans le scénario. La responsable produit ordonne le carnet en tenant compte de la valeur et des besoins des utilisateurs."
+);
+
+question(
+    "discussionChoix",
+    "b",
+    "Exact ! Cette question permet de clarifier un comportement supplémentaire et de prévoir un cas de test. Le testeur contribue à la compréhension du besoin avant le développement."
+);
+
+question(
+    "reunionsChoix",
+    "c",
+    "La rétrospective du sprint permet à l'équipe d'analyser sa manière de travailler et de décider d'améliorations. La revue du sprint porte plutôt sur le produit et les retours des parties prenantes."
+);
+
+question(
+    "pdcaChoix",
+    "check",
+    "Vérifier consiste à évaluer les résultats obtenus et à les comparer aux résultats attendus."
+);
+
+document.getElementById("verifierTests").addEventListener("click", () => {
+
+    if (reponsesValidees["tests"]) return;
+
+    const valeurs = [
+        document.getElementById("test1").value,
+        document.getElementById("test2").value,
+        document.getElementById("test3").value
+    ];
+
+    if (valeurs.some(v => !v)) {
+        alert("Veuillez répondre aux trois situations.");
+        return;
+    }
+
+    reponsesValidees["tests"] = true;
+
+    const bonnes = ["ok", "ko", "ok"];
+    const total = valeurs.filter((v, i) => v === bonnes[i]).length;
+
+    score += total;
+
+    const feedback = document.getElementById("testsFeedback");
+    feedback.hidden = false;
+    feedback.className = total === 3
+        ? "feedback correct"
+        : "feedback incorrect";
+
+    feedback.innerHTML = `
+        <strong>${total} réponse(s) correcte(s) sur 3.</strong>
+        <p>
+            Un livre disponible peut être réservé.
+            Un livre indisponible ne peut pas être réservé.
+            Une seule réservation identique est autorisée.
+            Ces situations permettent de préparer des tests positifs
+            et négatifs.
+        </p>
+    `;
+
+    document.querySelectorAll(".cas-test select").forEach(select => {
+        select.disabled = true;
+    });
+
+    document.getElementById("verifierTests").disabled = true;
+});
+
+document.getElementById("suivant").addEventListener("click", () => {
+
+    if (etapeActuelle < 5) {
+        etapeActuelle++;
+        afficherEtape();
+    } else {
+        terminer();
+    }
+});
+
+document.getElementById("precedent").addEventListener("click", () => {
+
+    if (etapeActuelle > 0) {
+        etapeActuelle--;
+        afficherEtape();
+    }
+});
+
+document.querySelectorAll(".nav-etape").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const cible = Number(button.dataset.step);
+
+        if (cible <= etapeActuelle) {
+            etapeActuelle = cible;
+            afficherEtape();
+        }
+    });
+});
+
+function terminer() {
+
+    document.getElementById("conclusion").hidden = false;
+    document.getElementById("suivant").hidden = true;
+
+    document.getElementById("scoreFinal").textContent =
+        "Votre score : " + score + " / 7";
+
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+}
+
+document.getElementById("recommencer").addEventListener("click", () => {
+    window.location.reload();
+});
+
+afficherEtape();
+</script>
+
+</body>
+</html>

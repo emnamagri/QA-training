@@ -1,0 +1,486 @@
+
+:root {
+    --violet: #5b35d5;
+    --violet-clair: #eee9ff;
+    --fond: #f5f4fa;
+    --texte: #29253b;
+    --gris: #777487;
+    --bordure: #e8e5f0;
+    --blanc: #ffffff;
+    --vert: #18865b;
+    --rouge: #d64a55;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.entete {
+    background: white;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.logo {
+    color: var(--violet);
+    font-weight: 800;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.logo span {
+    font-size: 11px;
+    background: var(--violet-clair);
+    padding: 4px 7px;
+    border-radius: 5px;
+}
+
+.retour {
+    text-decoration: none;
+    color: var(--violet);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.conteneur {
+    max-width: 950px;
+    padding: 25px 20px 50px;
+    margin: auto;
+}
+
+.fil-ariane {
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.introduction {
+    background: linear-gradient(120deg, #302064, #6845d9);
+    padding: 35px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.etiquette {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    background: rgba(255,255,255,0.17);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.introduction h1 {
+    font-size: clamp(25px, 4vw, 34px);
+    line-height: 1.3;
+    margin: 17px 0;
+}
+
+.introduction > p {
+    color: #e7e0ff;
+    margin-bottom: 12px;
+}
+
+.objectif {
+    margin-top: 23px;
+    padding: 15px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.objectif strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.progression {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid var(--bordure);
+}
+
+.progression-infos {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+#progressionTexte {
+    color: var(--violet);
+    font-weight: bold;
+}
+
+.barre {
+    height: 9px;
+    background: #eeeaf6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#barreProgression {
+    height: 100%;
+    width: 0;
+    background: var(--violet);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.mission {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid var(--bordure);
+}
+
+.mission-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+#missionNumero {
+    color: var(--violet);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.type {
+    background: var(--violet-clair);
+    color: var(--violet);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.mission h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: var(--gris);
+    margin-bottom: 25px;
+}
+
+.scenario {
+    background: #faf9fd;
+    padding: 22px;
+    border: 1px solid var(--bordure);
+    border-radius: 13px;
+}
+
+.scenario h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.etapes {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.etape {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.etape-numero {
+    min-width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: var(--violet-clair);
+    color: var(--violet);
+    font-weight: bold;
+    border-radius: 50%;
+}
+
+.etape-contenu {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--bordure);
+    flex: 1;
+}
+
+.etape-contenu strong {
+    font-size: 14px;
+}
+
+.etape-contenu p {
+    font-size: 13px;
+    color: var(--gris);
+    margin-top: 4px;
+}
+
+.indice {
+    background: #fff8e9;
+    color: #80601b;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.question {
+    margin-top: 28px;
+}
+
+.question h3 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.question > p {
+    color: var(--gris);
+    margin-bottom: 18px;
+}
+
+.choix {
+    display: grid;
+    gap: 12px;
+}
+
+.choix-bouton {
+    background: white;
+    border: 2px solid var(--bordure);
+    padding: 15px;
+    text-align: left;
+    border-radius: 10px;
+    font-size: 15px;
+    color: var(--texte);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.choix-bouton:hover:not(:disabled) {
+    border-color: var(--violet);
+    background: var(--violet-clair);
+}
+
+.choix-bouton:disabled {
+    cursor: default;
+}
+
+.choix-bouton.bonne-reponse {
+    border-color: var(--vert);
+    background: #e8f7ef;
+    color: var(--vert);
+    font-weight: bold;
+}
+
+.choix-bouton.mauvaise-reponse {
+    border-color: var(--rouge);
+    background: #fff0f0;
+    color: var(--rouge);
+}
+
+.correction {
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 10px;
+    animation: apparition 0.3s ease;
+}
+
+.correction h3 {
+    margin-bottom: 8px;
+}
+
+.correction p {
+    font-size: 14px;
+}
+
+.correction.correcte {
+    background: #e9f7ef;
+    border-left: 4px solid var(--vert);
+    color: #176543;
+}
+
+.correction.incorrecte {
+    background: #fff0f0;
+    border-left: 4px solid var(--rouge);
+    color: #a72d3c;
+}
+
+.bouton-principal {
+    display: block;
+    background: var(--violet);
+    color: white;
+    border: none;
+    padding: 14px 23px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.2s;
+}
+
+.bouton-principal:hover {
+    background: #4525b4;
+    transform: translateY(-2px);
+}
+
+.bilan-entete {
+    text-align: center;
+    padding: 30px 15px;
+    background: white;
+    border-radius: 15px;
+    border: 1px solid var(--bordure);
+    margin-bottom: 25px;
+}
+
+.bilan-entete > span {
+    font-size: 45px;
+}
+
+.bilan-entete h2 {
+    margin: 12px 0;
+}
+
+.bilan-entete p {
+    color: var(--violet);
+    font-weight: bold;
+}
+
+#bilan > h3 {
+    margin-bottom: 15px;
+}
+
+.tableau-conteneur {
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--bordure);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    font-size: 13px;
+}
+
+th {
+    background: var(--violet);
+    color: white;
+    padding: 15px 12px;
+    text-align: left;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--bordure);
+}
+
+td:first-child {
+    font-weight: bold;
+    background: #faf9fd;
+}
+
+.a-retenir {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 13px;
+    background: white;
+    border: 1px solid var(--bordure);
+}
+
+.a-retenir h3 {
+    color: var(--violet);
+    margin-bottom: 15px;
+}
+
+.a-retenir p {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.attention {
+    background: #fff8e9;
+    padding: 13px;
+    border-radius: 8px;
+    color: #80601b;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: white;
+    color: var(--gris);
+    font-size: 12px;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+
+    .entete {
+        padding: 15px;
+    }
+
+    .retour {
+        font-size: 12px;
+    }
+
+    .conteneur {
+        padding: 18px 12px 35px;
+    }
+
+    .introduction {
+        padding: 24px;
+    }
+
+    .mission {
+        padding: 20px 15px;
+    }
+
+    .mission h2 {
+        font-size: 20px;
+    }
+
+    .scenario {
+        padding: 15px;
+    }
+
+    .progression-infos {
+        font-size: 12px;
+    }
+}

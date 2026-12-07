@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 5 — Pourquoi les tests sont-ils nécessaires ? | ISTQB</title>
+<link rel="stylesheet" href="./section-5.css">
+</head>
+<body>
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">Chapitre 1</a><span>/</span> Section 5 · Pourquoi les tests sont-ils nécessaires ?</nav>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">SECTION 5 · MISSION QA</span>
+      <h1>Pourquoi les tests sont-ils nécessaires ?</h1>
+      <p>Tu rejoins une équipe QA. À travers deux projets, découvre comment les tests contribuent à la réussite d'un logiciel et distingue le contrôle qualité (QC) de l'assurance qualité (QA).</p>
+      <div class="hero-tags"><span>3 missions</span><span>Cas pratiques</span><span>Correction guidée</span></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="central-check">✓</div><div class="float-card card-a">TEST</div><div class="float-card card-b">QUALITÉ</div><div class="float-card card-c">✓</div>
+    </div>
+  </section>
+
+  <section class="brief">
+    <div class="brief-icon">i</div>
+    <div><strong>Ton objectif</strong><p>Prendre des décisions comme un professionnel du test : identifier la valeur des tests, choisir les activités adaptées et reconnaître les actions qui améliorent le processus de développement.</p></div>
+  </section>
+
+  <div class="mission-heading"><div><span class="eyebrow dark">PARCOURS PRATIQUE</span><h2>Les missions à accomplir</h2></div><div class="overall-progress"><span id="progressLabel">0 / 3 missions validées</span><div class="progress-track"><div id="progressFill"></div></div></div></div>
+
+  <section class="mission" id="mission1">
+    <div class="mission-head"><div class="mission-number">01</div><div class="mission-title"><span class="mission-kicker">PROJET E-COMMERCE</span><h3>Les tests contribuent-ils à la réussite du projet ?</h3><p>Une entreprise développe une application de vente en ligne. L'équipe veut garantir une application fiable, performante et sécurisée.</p></div><span class="mission-status" id="status1">À faire</span></div>
+    <div class="scenario-grid">
+      <article class="scenario-card"><div class="scenario-icon">🧩</div><h4>Tests des modules</h4><p>Le module de paiement, la gestion des utilisateurs et le stock sont testés séparément.</p></article>
+      <article class="scenario-card"><div class="scenario-icon">🔗</div><h4>Tests d'intégration</h4><p>L'équipe vérifie le parcours : panier, paiement et confirmation de commande.</p></article>
+      <article class="scenario-card"><div class="scenario-icon">⚡</div><h4>Tests de performance</h4><p>L'équipe simule de nombreux utilisateurs connectés simultanément.</p></article>
+      <article class="scenario-card"><div class="scenario-icon">🔐</div><h4>Tests de sécurité</h4><p>L'équipe vérifie que les données personnelles et bancaires sont protégées.</p></article>
+    </div>
+    <div class="task-box">
+      <div class="task-label">DÉFI 1 · ASSOCIER L'ACTIVITÉ À SA CONTRIBUTION</div>
+      <p class="task-instruction">Pour chaque situation, choisis la contribution principale des tests à la réussite du projet.</p>
+      <div class="matching-list" id="matchingList">
+        <div class="match-row" data-answer="modules"><div class="match-question"><b>Situation A</b><span>Tester chaque module indépendamment.</span></div><select aria-label="Contribution situation A"><option value="">Choisir une contribution…</option><option value="modules">Vérifier le bon fonctionnement de chaque composant.</option><option value="integration">Vérifier les interactions entre les modules.</option><option value="performance">Garantir que le système supporte une forte charge.</option><option value="security">Protéger les informations sensibles.</option></select></div>
+        <div class="match-row" data-answer="integration"><div class="match-question"><b>Situation B</b><span>Tester le parcours panier → paiement → confirmation.</span></div><select aria-label="Contribution situation B"><option value="">Choisir une contribution…</option><option value="modules">Vérifier le bon fonctionnement de chaque composant.</option><option value="integration">Vérifier les interactions entre les modules.</option><option value="performance">Garantir que le système supporte une forte charge.</option><option value="security">Protéger les informations sensibles.</option></select></div>
+        <div class="match-row" data-answer="performance"><div class="match-question"><b>Situation C</b><span>Simuler des milliers de connexions simultanées.</span></div><select aria-label="Contribution situation C"><option value="">Choisir une contribution…</option><option value="modules">Vérifier le bon fonctionnement de chaque composant.</option><option value="integration">Vérifier les interactions entre les modules.</option><option value="performance">Garantir que le système supporte une forte charge.</option><option value="security">Protéger les informations sensibles.</option></select></div>
+        <div class="match-row" data-answer="security"><div class="match-question"><b>Situation D</b><span>Vérifier qu'un utilisateur ne peut pas accéder aux données d'un autre.</span></div><select aria-label="Contribution situation D"><option value="">Choisir une contribution…</option><option value="modules">Vérifier le bon fonctionnement de chaque composant.</option><option value="integration">Vérifier les interactions entre les modules.</option><option value="performance">Garantir que le système supporte une forte charge.</option><option value="security">Protéger les informations sensibles.</option></select></div>
+      </div>
+      <div class="task-actions"><button class="primary-btn" id="checkMission1">Vérifier mes associations</button><span class="inline-feedback" id="feedback1" aria-live="polite"></span></div>
+      <div class="explanation" id="explanation1" hidden><strong>À retenir</strong><p>Les tests détectent les défauts assez tôt pour qu'ils soient corrigés. Ils contribuent ainsi à améliorer la qualité, la fiabilité, la sécurité et l'expérience utilisateur. Ils aident également l'équipe à prendre en compte les besoins des utilisateurs et à respecter les exigences contractuelles, légales ou réglementaires.</p></div>
+    </div>
+  </section>
+
+  <section class="mission" id="mission2">
+    <div class="mission-head"><div class="mission-number">02</div><div class="mission-title"><span class="mission-kicker">PROJET APPLICATION DE MESSAGERIE</span><h3>QC ou QA : à toi de décider !</h3><p>Une équipe prépare le lancement d'une application de messagerie. Classe chaque action selon son objectif principal.</p></div><span class="mission-status" id="status2">À faire</span></div>
+    <div class="concept-strip">
+      <div class="concept qc"><span class="concept-label">QC · CONTRÔLE QUALITÉ</span><h4>Approche corrective</h4><p>Se concentre sur le produit : détecter des problèmes et évaluer sa qualité.</p></div>
+      <div class="concept qa"><span class="concept-label">QA · ASSURANCE QUALITÉ</span><h4>Approche préventive</h4><p>Se concentre sur les processus : les définir, les appliquer et les améliorer pour prévenir les défauts.</p></div>
+    </div>
+    <div class="task-box">
+      <div class="task-label">DÉFI 2 · CLASSER LES ACTIONS</div>
+      <p class="task-instruction">Choisis QC ou QA pour chaque action de l'équipe.</p>
+      <div class="classification-list">
+        <div class="class-row" data-answer="QC"><div><b>1.</b> Les testeurs vérifient que les messages sont envoyés et reçus correctement.</div><div class="choice-pills"><button data-value="QC">QC</button><button data-value="QA">QA</button></div></div>
+        <div class="class-row" data-answer="QA"><div><b>2.</b> L'équipe définit une procédure de revue des exigences avant le développement.</div><div class="choice-pills"><button data-value="QC">QC</button><button data-value="QA">QA</button></div></div>
+        <div class="class-row" data-answer="QC"><div><b>3.</b> Une simulation reproduit des millions d'utilisateurs envoyant des messages simultanément.</div><div class="choice-pills"><button data-value="QC">QC</button><button data-value="QA">QA</button></div></div>
+        <div class="class-row" data-answer="QA"><div><b>4.</b> L'entreprise forme les développeurs aux bonnes pratiques de programmation sécurisée.</div><div class="choice-pills"><button data-value="QC">QC</button><button data-value="QA">QA</button></div></div>
+        <div class="class-row" data-answer="QC"><div><b>5.</b> Un prototype de l'interface de discussion est présenté aux utilisateurs pour recueillir leurs retours.</div><div class="choice-pills"><button data-value="QC">QC</button><button data-value="QA">QA</button></div></div>
+        <div class="class-row" data-answer="QA"><div><b>6.</b> L'équipe analyse les défauts récurrents et améliore son processus de développement.</div><div class="choice-pills"><button data-value="QC">QC</button><button data-value="QA">QA</button></div></div>
+        <div class="class-row" data-answer="QC"><div><b>7.</b> Des méthodes formelles sont utilisées pour vérifier certaines propriétés de sécurité du système.</div><div class="choice-pills"><button data-value="QC">QC</button><button data-value="QA">QA</button></div></div>
+        <div class="class-row" data-answer="QA"><div><b>8.</b> Des audits vérifient que les équipes suivent les standards et procédures définis.</div><div class="choice-pills"><button data-value="QC">QC</button><button data-value="QA">QA</button></div></div>
+      </div>
+      <div class="task-actions"><button class="primary-btn" id="checkMission2">Corriger le classement</button><span class="inline-feedback" id="feedback2" aria-live="polite"></span></div>
+      <div class="explanation" id="explanation2" hidden><strong>À retenir</strong><p>Le QC est centré sur le produit et comprend les tests, mais aussi les méthodes formelles, les simulations et le prototypage. Le QA est centré sur les processus : revues de processus, audits, formation et amélioration continue. Le testing est donc une forme de QC, et non un synonyme de QA.</p></div>
+    </div>
+  </section>
+
+  <section class="mission" id="mission3">
+    <div class="mission-head"><div class="mission-number">03</div><div class="mission-title"><span class="mission-kicker">PRISE DE DÉCISION</span><h3>Quelle action améliore réellement la qualité ?</h3><p>La messagerie connaît plusieurs problèmes. Analyse chaque situation et choisis l'action la plus adaptée.</p></div><span class="mission-status" id="status3">À faire</span></div>
+    <div class="task-box">
+      <div class="task-label">DÉFI 3 · MINI CAS PRATIQUES</div>
+      <div class="case-question"><span class="case-number">CAS 1</span><h4>Les messages arrivent parfois deux fois chez le destinataire.</h4><p>Quelle action relève principalement du contrôle qualité ?</p><div class="case-options" data-answer="b"><button data-value="a">A. Former les développeurs à une nouvelle procédure de développement.</button><button data-value="b">B. Exécuter des tests pour reproduire le problème et identifier les cas où le doublon apparaît.</button><button data-value="c">C. Mettre à jour la politique générale d'amélioration continue.</button></div><div class="case-feedback" hidden></div></div>
+      <div class="case-question"><span class="case-number">CAS 2</span><h4>Plusieurs défauts proviennent régulièrement d'exigences ambiguës.</h4><p>Quelle action relève principalement de l'assurance qualité ?</p><div class="case-options" data-answer="c"><button data-value="a">A. Rejouer uniquement les tests qui ont échoué en production.</button><button data-value="b">B. Ajouter davantage de tests à la fin du projet sans changer le processus.</button><button data-value="c">C. Mettre en place une revue systématique des exigences et améliorer la façon de les rédiger.</button></div><div class="case-feedback" hidden></div></div>
+      <div class="case-question"><span class="case-number">CAS 3</span><h4>Avant le développement complet, l'équipe veut vérifier si l'interface est facile à utiliser.</h4><p>Quelle activité de contrôle qualité peut aider l'équipe ?</p><div class="case-options" data-answer="a"><button data-value="a">A. Créer un prototype et recueillir les retours des utilisateurs.</button><button data-value="b">B. Organiser une formation sur les standards de codage.</button><button data-value="c">C. Réaliser un audit du processus de déploiement.</button></div><div class="case-feedback" hidden></div></div>
+      <div class="case-actions"><button class="primary-btn" id="checkMission3">Vérifier mes réponses</button><span class="inline-feedback" id="feedback3" aria-live="polite"></span></div>
+      <div class="explanation" id="explanation3" hidden><strong>À retenir</strong><p>Une activité QC évalue le produit ou un modèle du produit pour identifier des problèmes. Une activité QA améliore le processus de travail afin de prévenir l'apparition de défauts. Les deux approches sont complémentaires et contribuent à la qualité.</p></div>
+    </div>
+  </section>
+
+  <section class="completion" id="completion" hidden><div class="completion-icon">🏆</div><div><span class="eyebrow dark">MISSION ACCOMPLIE</span><h2>Tu as terminé le parcours !</h2><p id="finalMessage"></p><button class="primary-btn" id="restartAll">Recommencer les exercices</button></div></section>
+
+  <section class="recap"><span class="eyebrow dark">FICHE MÉMO</span><h2>Les idées essentielles à retenir</h2><div class="recap-grid">
+    <div><b>Pourquoi tester ?</b><p>Détecter les défauts tôt, réduire les risques, améliorer la qualité et soutenir la confiance dans le produit.</p></div>
+    <div><b>Testing et QC</b><p>Le testing est une forme de contrôle qualité (QC), centrée sur le produit.</p></div>
+    <div><b>QA</b><p>L'assurance qualité est préventive et centrée sur les processus de développement et leur amélioration.</p></div>
+    <div><b>Autres activités QC</b><p>Méthodes formelles, simulation et prototypage.</p></div>
+  </div></section>
+
+  <footer class="footer"><a href="../index.html">← Retour au chapitre 1</a><span>ISTQB® Certified Tester · Foundation Level V4.0.1</span></footer>
+</main>
+<script>
+const completed = [false, false, false];
+function updateOverall() {
+  const count = completed.filter(Boolean).length;
+  document.getElementById("progressLabel").textContent = `${count} / 3 missions validées`;
+  document.getElementById("progressFill").style.width = `${count / 3 * 100}%`;
+  completed.forEach((done, i) => {
+    const el = document.getElementById(`status${i+1}`);
+    el.textContent = done ? "Validée" : "À faire";
+    el.classList.toggle("done", done);
+  });
+  if (count === 3) {
+    document.getElementById("completion").hidden = false;
+    document.getElementById("finalMessage").textContent = "Tu sais maintenant expliquer comment les tests contribuent à la réussite d'un projet et distinguer le contrôle qualité de l'assurance qualité.";
+    document.getElementById("completion").scrollIntoView({behavior:"smooth", block:"center"});
+  }
+}
+document.getElementById("checkMission1").addEventListener("click", () => {
+  const rows = [...document.querySelectorAll("#matchingList .match-row")];
+  const correct = rows.filter(r => r.querySelector("select").value === r.dataset.answer).length;
+  const feedback = document.getElementById("feedback1");
+  feedback.textContent = `${correct} / ${rows.length} bonnes associations.`;
+  feedback.className = "inline-feedback " + (correct === rows.length ? "good" : "needs-work");
+  rows.forEach(r => { r.classList.toggle("row-correct", r.querySelector("select").value === r.dataset.answer); r.classList.toggle("row-wrong", r.querySelector("select").value !== r.dataset.answer); });
+  if (correct === rows.length) {
+    completed[0] = true; document.getElementById("explanation1").hidden = false; updateOverall();
+  } else { completed[0] = false; document.getElementById("explanation1").hidden = true; updateOverall(); }
+});
+document.querySelectorAll(".class-row .choice-pills button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const row = btn.closest(".class-row");
+    row.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    row.dataset.selected = btn.dataset.value;
+  });
+});
+document.getElementById("checkMission2").addEventListener("click", () => {
+  const rows = [...document.querySelectorAll(".class-row")];
+  const correct = rows.filter(r => r.dataset.selected === r.dataset.answer).length;
+  rows.forEach(r => {
+    r.classList.toggle("row-correct", r.dataset.selected === r.dataset.answer);
+    r.classList.toggle("row-wrong", r.dataset.selected !== r.dataset.answer);
+  });
+  const feedback = document.getElementById("feedback2");
+  feedback.textContent = `${correct} / ${rows.length} bonnes réponses.`;
+  feedback.className = "inline-feedback " + (correct === rows.length ? "good" : "needs-work");
+  completed[1] = correct === rows.length;
+  document.getElementById("explanation2").hidden = !completed[1];
+  updateOverall();
+});
+document.querySelectorAll(".case-options button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const group = btn.closest(".case-options");
+    group.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    group.dataset.selected = btn.dataset.value;
+  });
+});
+document.getElementById("checkMission3").addEventListener("click", () => {
+  const cases = [...document.querySelectorAll(".case-options")];
+  let correct = 0;
+  cases.forEach((group, i) => {
+    const ok = group.dataset.selected === group.dataset.answer;
+    if (ok) correct++;
+    group.querySelectorAll("button").forEach(b => {
+      b.classList.toggle("answer-correct", b.dataset.value === group.dataset.answer);
+      b.classList.toggle("answer-wrong", b.classList.contains("selected") && !ok);
+    });
+    const feedback = group.parentElement.querySelector(".case-feedback");
+    feedback.hidden = false;
+    feedback.textContent = ok ? "Bonne réponse !" : `Pas tout à fait. La bonne réponse est ${group.dataset.answer.toUpperCase()}.`;
+    feedback.className = "case-feedback " + (ok ? "good" : "bad");
+  });
+  const feedback = document.getElementById("feedback3");
+  feedback.textContent = `${correct} / ${cases.length} bonnes réponses.`;
+  feedback.className = "inline-feedback " + (correct === cases.length ? "good" : "needs-work");
+  completed[2] = correct === cases.length;
+  document.getElementById("explanation3").hidden = !completed[2];
+  updateOverall();
+});
+document.getElementById("restartAll").addEventListener("click", () => {
+  completed.fill(false);
+  document.querySelectorAll("select").forEach(s => { s.value = ""; });
+  document.querySelectorAll(".match-row,.class-row").forEach(r => { r.classList.remove("row-correct","row-wrong"); delete r.dataset.selected; });
+  document.querySelectorAll(".class-row button,.case-options button").forEach(b => b.classList.remove("selected","answer-correct","answer-wrong"));
+  document.querySelectorAll(".case-feedback").forEach(f => { f.hidden = true; f.textContent = ""; });
+  ["1","2","3"].forEach(n => {
+    document.getElementById("feedback"+n).textContent = "";
+    document.getElementById("explanation"+n).hidden = true;
+  });
+  document.getElementById("completion").hidden = true;
+  updateOverall();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+updateOverall();
+</script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quiz interactif ISTQB Foundation Level : pourquoi les tests sont-ils nécessaires ?">
+  <title>Mission 7 – Pourquoi les tests sont-ils nécessaires ? | ISTQB</title>
+  <link rel="stylesheet" href="./section-7.css">
+</head>
+<body>
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="eyebrow">CHAPITRE 1 · FL-1.2 · SKILL 2</div>
+      <h1>Mission 7 : Pourquoi les tests sont-ils nécessaires ?</h1>
+      <p class="hero-intro">Mets tes connaissances à l’épreuve : qualité, décisions projet, QA, QC, erreurs, défauts, défaillances et causes racines.</p>
+      <div class="hero-meta">
+        <span>14 questions</span><span>·</span><span>1 seule bonne réponse par question</span><span>·</span><span>Correction expliquée</span>
+      </div>
+    </section>
+
+    <section class="quiz-card" id="quizCard" aria-live="polite">
+      <div class="quiz-topline">
+        <div>
+          <span class="small-label">PROGRESSION</span>
+          <strong id="progressText">Question 1 / 14</strong>
+        </div>
+        <div class="score-pill">Score <strong id="scoreText">0 / 14</strong></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="question-area">
+        <div class="question-number" id="questionNumber">QUESTION 01</div>
+        <h2 id="questionText"></h2>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback" hidden></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-secondary" id="previousBtn" type="button">← Précédente</button>
+        <button class="btn btn-primary" id="validateBtn" type="button" disabled>Valider ma réponse</button>
+        <button class="btn btn-primary" id="nextBtn" type="button" hidden>Question suivante →</button>
+      </div>
+    </section>
+
+    <section class="result-card" id="resultCard" hidden>
+      <div class="result-icon" id="resultIcon">✓</div>
+      <div class="eyebrow">MISSION TERMINÉE</div>
+      <h2 id="resultTitle">Bravo !</h2>
+      <p id="resultMessage"></p>
+      <div class="final-score"><strong id="finalScore">0/14</strong><span>bonnes réponses</span></div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="retryBtn" type="button">Recommencer le quiz</button>
+        <a class="btn btn-secondary link-button" href="../index.html">Retour au chapitre</a>
+      </div>
+    </section>
+
+    <aside class="learning-note">
+      <span class="note-icon">💡</span>
+      <p><strong>Conseil de révision :</strong> lis les explications après chaque réponse. L’objectif n’est pas seulement de mémoriser la bonne option, mais de comprendre la logique derrière chaque notion ISTQB.</p>
+    </aside>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "Comment les tests contribuent-ils indirectement à améliorer la qualité des produits logiciels ?",
+        options: [
+          "En réparant automatiquement les erreurs de code dès qu’elles sont détectées.",
+          "En fournissant un moyen rentable de détecter les défauts afin qu’ils puissent être supprimés.",
+          "En remplaçant la phase de débogage dans le cycle de développement.",
+          "En empêchant les développeurs de commettre des erreurs humaines pendant le codage."
+        ],
+        correct: 1,
+        explanation: "Les tests améliorent indirectement la qualité en détectant les défauts suffisamment tôt pour qu’ils puissent être corrigés avant la livraison. Les tests détectent les défauts, mais ne les corrigent pas eux-mêmes.",
+        wrong: [
+          "Les tests identifient les défauts, mais ne réparent pas automatiquement le code.",
+          "",
+          "Les tests ne remplacent pas le débogage : les développeurs doivent toujours diagnostiquer et corriger les défauts.",
+          "Les tests ne peuvent pas empêcher les êtres humains de commettre des erreurs."
+        ]
+      },
+      {
+        q: "Quel exemple illustre la contribution des tests aux décisions de gestion de projet ?",
+        options: [
+          "Choisir le langage de programmation que les développeurs utiliseront pour le prochain projet.",
+          "Utiliser les mesures de qualité issues des tests pour décider si le logiciel est prêt à être livré.",
+          "Déterminer les primes annuelles des développeurs en fonction du nombre de défauts détectés.",
+          "Rédiger le contrat commercial initial avec le client avant le début du projet."
+        ],
+        correct: 1,
+        explanation: "Les tests fournissent des informations sur la qualité du logiciel. Ces informations aident les responsables du projet à prendre des décisions éclairées, par exemple concernant l’aptitude du produit à être livré.",
+        wrong: [
+          "Le choix du langage de programmation relève d’une décision de développement, et non d’une activité de test.",
+          "",
+          "Les résultats des tests ne doivent pas servir à déterminer les primes individuelles des développeurs.",
+          "Le contrat commercial est préparé avant le démarrage des activités de test."
+        ]
+      },
+      {
+        q: "Pourquoi les testeurs sont-ils considérés comme une représentation indirecte des utilisateurs dans un projet ?",
+        options: [
+          "Parce qu’ils rémunèrent l’équipe de développement.",
+          "Parce qu’ils veillent à ce que la compréhension des besoins des utilisateurs soit prise en compte tout au long du cycle de vie du développement logiciel (SDLC).",
+          "Parce qu’ils doivent avoir exactement le même parcours professionnel que les utilisateurs finaux.",
+          "Parce que la loi impose qu’un testeur agisse comme avocat du client."
+        ],
+        correct: 1,
+        explanation: "Les testeurs représentent indirectement les utilisateurs en vérifiant que le logiciel répond à leurs besoins et à leurs attentes tout au long du cycle de développement.",
+        wrong: [
+          "Les testeurs ne sont pas chargés de rémunérer les développeurs.",
+          "",
+          "Les testeurs n’ont pas besoin d’avoir le même parcours professionnel que les utilisateurs finaux.",
+          "Il n’existe pas d’obligation légale imposant aux testeurs d’agir comme avocats du client."
+        ]
+      },
+      {
+        q: "Selon le programme ISTQB, à quels moments les tests doivent-ils fournir une évaluation de la qualité ?",
+        options: [
+          "Uniquement à la toute fin du projet, pendant la dernière semaine.",
+          "À différentes étapes tout au long du cycle de vie du développement logiciel (SDLC).",
+          "Uniquement après le déploiement du logiciel en production.",
+          "Uniquement pendant l’exécution des tests, lorsque le code est entièrement compilé."
+        ],
+        correct: 1,
+        explanation: "Les tests doivent commencer tôt et se poursuivre tout au long du SDLC afin de fournir des informations continues sur la qualité du logiciel.",
+        wrong: [
+          "Les tests ne se limitent pas à la fin du projet.",
+          "",
+          "Attendre la mise en production pour évaluer la qualité est trop tardif.",
+          "Les tests comprennent de nombreuses activités, et pas seulement l’exécution des tests."
+        ]
+      },
+      {
+        q: "Selon l’ISTQB, quelle affirmation décrit correctement la relation entre les tests et le contrôle qualité (QC) ?",
+        options: [
+          "Les tests et le contrôle qualité désignent exactement la même activité.",
+          "Le contrôle qualité est une sous-partie des tests qui intervient uniquement au moment de la livraison.",
+          "Les tests constituent une forme majeure de contrôle qualité (QC).",
+          "Les tests sont orientés processus, tandis que le contrôle qualité est orienté produit."
+        ],
+        correct: 2,
+        explanation: "Le contrôle qualité porte sur l’évaluation des produits d’activités. Les tests constituent l’une de ses principales activités.",
+        wrong: [
+          "Les tests font partie du contrôle qualité, mais les deux notions ne sont pas identiques.",
+          "Le contrôle qualité est plus large que les tests et intervient tout au long du SDLC.",
+          "",
+          "C’est l’assurance qualité (QA) qui est orientée processus ; le contrôle qualité (QC) est orienté produit."
+        ]
+      },
+      {
+        q: "Quel est l’objectif principal de l’assurance qualité (QA) ?",
+        options: [
+          "Trouver et corriger le plus grand nombre possible de bogues dans le code.",
+          "Exécuter des cas de test pour prouver que le logiciel fonctionne.",
+          "Mettre en œuvre et améliorer les processus, dans une approche préventive.",
+          "Évaluer le produit final avant sa livraison au client."
+        ],
+        correct: 2,
+        explanation: "L’assurance qualité vise à prévenir les défauts en améliorant les processus utilisés pour développer le logiciel.",
+        wrong: [
+          "La détection des défauts relève principalement du contrôle qualité.",
+          "L’exécution des cas de test est une activité de test, et non l’objectif principal de la QA.",
+          "",
+          "L’évaluation du produit relève du contrôle qualité."
+        ]
+      },
+      {
+        q: "Qui est responsable de l’assurance qualité (QA) dans un projet ?",
+        options: [
+          "Uniquement les ingénieurs QA spécialisés.",
+          "Uniquement le chef de projet.",
+          "Uniquement les développeurs.",
+          "Toutes les personnes qui participent au projet."
+        ],
+        correct: 3,
+        explanation: "La qualité est une responsabilité partagée. Chaque membre de l’équipe contribue à l’assurance qualité.",
+        wrong: [
+          "Les ingénieurs QA contribuent à l’assurance qualité, mais ils n’en sont pas les seuls responsables.",
+          "Le chef de projet ne peut pas, à lui seul, garantir l’assurance qualité.",
+          "Les développeurs ne sont pas les seuls à contribuer à la qualité.",
+          ""
+        ]
+      },
+      {
+        q: "Quelle activité constitue une autre forme de contrôle qualité, en dehors des tests ?",
+        options: [
+          "Les méthodes formelles, la simulation et le prototypage.",
+          "Recruter davantage de personnes et augmenter le budget.",
+          "Rédiger des courriels plus longs et organiser davantage de réunions.",
+          "Uniquement les tests manuels et les tests automatisés."
+        ],
+        correct: 0,
+        explanation: "Le programme ISTQB cite les méthodes formelles, les simulations et le prototypage parmi les autres techniques de contrôle qualité.",
+        wrong: [
+          "",
+          "Augmenter les effectifs ou le budget ne constitue pas en soi une technique de contrôle qualité.",
+          "Les courriels et les réunions ne sont pas des techniques de contrôle qualité.",
+          "Les tests manuels et automatisés sont des formes de test, et non d’autres méthodes de contrôle qualité."
+        ]
+      },
+      {
+        q: "Quelle action humaine fondamentale déclenche la chaîne pouvant conduire à une défaillance ?",
+        options: [
+          "Une erreur (mistake).",
+          "Un défaut (fault).",
+          "Une défaillance (failure).",
+          "Une analyse des causes racines."
+        ],
+        correct: 0,
+        explanation: "Selon l’ISTQB, la chaîne commence par une erreur humaine. Cette erreur peut introduire un défaut qui peut ensuite provoquer une défaillance.",
+        wrong: [
+          "",
+          "Le défaut est le résultat d’une erreur.",
+          "La défaillance peut se produire lorsque le logiciel est exécuté et qu’il présente un comportement incorrect.",
+          "L’analyse des causes racines est réalisée pour comprendre les problèmes et leurs causes."
+        ]
+      },
+      {
+        q: "Dans quelle situation parle-t-on d’une défaillance (failure) ?",
+        options: [
+          "Lorsqu’un développeur écrit une ligne de code incorrecte.",
+          "Lorsqu’un testeur trouve une faute de frappe dans un document d’exigences.",
+          "Lorsqu’un système ne fait pas ce qu’il devrait faire, ou fait quelque chose qu’il ne devrait pas faire, pendant son exécution.",
+          "Lorsqu’un chef de projet oublie de planifier une réunion."
+        ],
+        correct: 2,
+        explanation: "Une défaillance est un comportement incorrect observé pendant l’exécution du logiciel.",
+        wrong: [
+          "Une ligne de code incorrecte constitue un défaut, pas nécessairement une défaillance.",
+          "Il s’agit d’un défaut dans la documentation.",
+          "",
+          "Cet événement n’est pas une défaillance du logiciel."
+        ]
+      },
+      {
+        q: "Lequel des éléments suivants n’est PAS une raison mentionnée pour expliquer pourquoi les êtres humains commettent des erreurs ?",
+        options: [
+          "La pression du temps.",
+          "La complexité des produits d’activités.",
+          "L’utilisation d’un langage de programmation moderne.",
+          "Le manque de formation adéquate."
+        ],
+        correct: 2,
+        explanation: "Parmi les facteurs cités figurent notamment la pression du temps, la complexité, la fatigue et le manque de formation. Le choix d’un langage de programmation moderne n’en fait pas partie.",
+        wrong: [
+          "La pression du temps peut conduire à des erreurs.",
+          "La complexité des produits d’activités augmente le risque d’erreur.",
+          "",
+          "Le manque de formation est une cause fréquente d’erreur humaine."
+        ]
+      },
+      {
+        q: "Qu’est-ce qu’une cause racine (root cause) ?",
+        options: [
+          "Une raison fondamentale à l’origine d’un problème, c’est-à-dire la situation qui conduit à une erreur.",
+          "Le symptôme visible que l’utilisateur voit à l’écran.",
+          "Le rapport final rédigé à la fin d’un projet.",
+          "Un type de script de test automatisé."
+        ],
+        correct: 0,
+        explanation: "La cause racine est la raison sous-jacente qui explique pourquoi une erreur ou un problème s’est produit.",
+        wrong: [
+          "",
+          "Cela décrit un symptôme ou une défaillance observable, et non la cause fondamentale.",
+          "Un rapport est un document ; ce n’est pas une cause racine.",
+          "Une cause racine n’est pas un artefact de test."
+        ]
+      },
+      {
+        q: "Pourquoi réalise-t-on généralement une analyse des causes racines (Root Cause Analysis) ?",
+        options: [
+          "Pour trouver une personne à blâmer pour l’erreur.",
+          "Pour augmenter la taille du code source.",
+          "Pour prévenir ou réduire la fréquence de défauts similaires à l’avenir.",
+          "Pour rendre le logiciel plus rapide."
+        ],
+        correct: 2,
+        explanation: "L’analyse des causes racines permet d’identifier les causes sous-jacentes des défauts afin de mettre en place des actions correctives et d’éviter que des problèmes similaires ne se reproduisent.",
+        wrong: [
+          "L’analyse des causes racines vise l’amélioration, et non la recherche d’un responsable à blâmer.",
+          "Augmenter la taille du code n’est pas un objectif de cette analyse.",
+          "",
+          "Son objectif est la prévention des défauts, et non l’amélioration des performances du logiciel."
+        ]
+      },
+      {
+        q: "Quelle affirmation est vraie concernant les défauts présents dans la documentation ?",
+        options: [
+          "S’ils ne sont pas détectés, ils peuvent entraîner des défauts dans des produits d’activités ultérieurs du cycle de vie.",
+          "Ils ne peuvent jamais entraîner de défauts dans le code.",
+          "Ils ne sont pas considérés comme de véritables bogues.",
+          "Ils sont causés uniquement par des conditions environnementales."
+        ],
+        correct: 0,
+        explanation: "Les défauts présents dans les exigences, les conceptions ou d’autres documents peuvent se propager au code, aux tests et à d’autres produits d’activités s’ils ne sont pas détectés suffisamment tôt.",
+        wrong: [
+          "",
+          "Les défauts de documentation peuvent conduire directement à des défauts dans le code.",
+          "Les défauts de documentation sont de véritables défauts.",
+          "Ils sont généralement liés à des erreurs humaines, et pas uniquement à des conditions environnementales."
+        ]
+      }
+    ];
+
+    let current = 0;
+    let selected = null;
+    const answersGiven = Array(questions.length).fill(null);
+
+    const questionText = document.getElementById("questionText");
+    const answersBox = document.getElementById("answers");
+    const feedback = document.getElementById("feedback");
+    const validateBtn = document.getElementById("validateBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const previousBtn = document.getElementById("previousBtn");
+
+    function getScore() {
+      return answersGiven.reduce((total, answer, index) =>
+        total + (answer !== null && answer === questions[index].correct ? 1 : 0), 0);
+    }
+
+    function renderQuestion() {
+      const item = questions[current];
+      selected = answersGiven[current];
+      document.getElementById("progressText").textContent = `Question ${current + 1} / ${questions.length}`;
+      document.getElementById("scoreText").textContent = `${getScore()} / ${questions.length}`;
+      document.getElementById("questionNumber").textContent = `QUESTION ${String(current + 1).padStart(2, "0")}`;
+      document.getElementById("progressFill").style.width = `${((current + 1) / questions.length) * 100}%`;
+      questionText.textContent = item.q;
+      answersBox.innerHTML = "";
+      feedback.hidden = true;
+      feedback.innerHTML = "";
+
+      item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer-option";
+        button.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + index)}</span><span class="option-text"></span>`;
+        button.querySelector(".option-text").textContent = option;
+        button.addEventListener("click", () => {
+          if (answersGiven[current] !== null) return;
+          selected = index;
+          document.querySelectorAll(".answer-option").forEach(el => el.classList.remove("selected"));
+          button.classList.add("selected");
+          validateBtn.disabled = false;
+        });
+        answersBox.appendChild(button);
+      });
+
+      previousBtn.disabled = current === 0;
+      if (answersGiven[current] !== null) {
+        showAnswer(answersGiven[current]);
+      } else {
+        validateBtn.hidden = false;
+        validateBtn.disabled = true;
+        nextBtn.hidden = true;
+      }
+    }
+
+    function showAnswer(answerIndex) {
+      const item = questions[current];
+      const isCorrect = answerIndex === item.correct;
+      document.querySelectorAll(".answer-option").forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.correct) button.classList.add("correct");
+        if (index === answerIndex && !isCorrect) button.classList.add("incorrect");
+      });
+
+      feedback.hidden = false;
+      let distractors = item.options.map((option, index) => {
+        if (index === item.correct) return "";
+        return `<li><strong>${String.fromCharCode(65 + index)}.</strong> ${item.wrong[index]}</li>`;
+      }).filter(Boolean).join("");
+
+      feedback.innerHTML = `
+        <div class="feedback-heading ${isCorrect ? "is-correct" : "is-incorrect"}">
+          <span>${isCorrect ? "✓ Bonne réponse" : "✕ Pas tout à fait"}</span>
+          <span class="correct-label">Bonne réponse : ${String.fromCharCode(65 + item.correct)}</span>
+        </div>
+        <p class="explanation">${item.explanation}</p>
+        <details class="why-details">
+          <summary>Pourquoi les autres réponses sont-elles incorrectes ?</summary>
+          <ul>${distractors}</ul>
+        </details>`;
+      validateBtn.hidden = true;
+      nextBtn.hidden = false;
+      nextBtn.textContent = current === questions.length - 1 ? "Voir mon résultat →" : "Question suivante →";
+      document.getElementById("scoreText").textContent = `${getScore()} / ${questions.length}`;
+    }
+
+    validateBtn.addEventListener("click", () => {
+      if (selected === null || answersGiven[current] !== null) return;
+      answersGiven[current] = selected;
+      showAnswer(selected);
+    });
+
+    previousBtn.addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      document.getElementById("quizCard").hidden = true;
+      const resultCard = document.getElementById("resultCard");
+      resultCard.hidden = false;
+      const score = getScore();
+      document.getElementById("finalScore").textContent = `${score} / ${questions.length}`;
+      let title, message, icon;
+      if (score >= 12) {
+        title = "Excellent travail !";
+        message = "Tu maîtrises très bien les notions abordées dans cette mission. Continue à consolider tes acquis avec des situations pratiques.";
+        icon = "🏆";
+      } else if (score >= 9) {
+        title = "Très bon effort !";
+        message = "Tu as de bonnes bases. Revois les explications des questions manquées pour renforcer les notions à consolider.";
+        icon = "👏";
+      } else if (score >= 6) {
+        title = "Tu progresses !";
+        message = "Certaines notions sont acquises, mais une révision du contenu est conseillée avant de refaire le quiz.";
+        icon = "📘";
+      } else {
+        title = "Continue à t'entraîner !";
+        message = "Prends le temps de revoir les notions et les explications, puis recommence la mission pour mesurer tes progrès.";
+        icon = "💪";
+      }
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("resultMessage").textContent = message;
+      document.getElementById("resultIcon").textContent = icon;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      current = 0;
+      selected = null;
+      answersGiven.fill(null);
+      document.getElementById("resultCard").hidden = true;
+      document.getElementById("quizCard").hidden = false;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>

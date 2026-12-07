@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quiz ISTQB CTFL V4 - Activités de test, Testware et rôles dans les tests.">
+  <title>Quiz – Activités de test, Testware et rôles | ISTQB</title>
+  <link rel="stylesheet" href="./section-13.css">
+</head>
+<body>
+ <header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+      <span>Quiz – Skill 4</span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">📝 Quiz de certification · Skill 4</span>
+      <h1>Activités de test, Testware et rôles</h1>
+      <p>Vérifie ta compréhension du processus de test, des livrables, de la traçabilité et des responsabilités des rôles de test.</p>
+      <div class="hero-meta">
+        <span>10 questions</span><span>•</span><span>Choix unique</span><span>•</span><span>Correction détaillée</span>
+      </div>
+    </section>
+
+    <section class="quiz-shell" aria-live="polite">
+      <div class="quiz-topline">
+        <div>
+          <span class="small-label">PROGRESSION</span>
+          <strong id="progressText">Question 1 / 10</strong>
+        </div>
+        <div class="score-chip">Score : <strong id="liveScore">0</strong> / 10</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div id="quizContent">
+        <div class="question-heading">
+          <span class="question-number" id="questionNumber">01</span>
+          <span class="question-category">Processus de test</span>
+        </div>
+        <h2 id="questionText"></h2>
+        <div class="answers" id="answers"></div>
+        <div class="feedback" id="feedback" role="status"></div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary" id="validateBtn" type="button" disabled>Valider ma réponse</button>
+          <button class="btn btn-primary hidden" id="nextBtn" type="button">Question suivante →</button>
+        </div>
+      </div>
+
+      <section class="final-result hidden" id="finalResult">
+        <div class="result-icon" id="resultIcon">🏁</div>
+        <p class="small-label">QUIZ TERMINÉ</p>
+        <h2 id="resultTitle">Bravo !</h2>
+        <div class="final-score"><span id="finalScore">0</span><small>/ 10</small></div>
+        <p id="resultMessage"></p>
+        <div class="result-details" id="resultDetails"></div>
+        <button class="btn btn-primary" id="retryBtn" type="button">↻ Recommencer le quiz</button>
+        <a class="back-link" href="../index.html">← Retour au chapitre 1</a>
+      </section>
+    </section>
+
+    <aside class="learning-tip">
+      <span class="tip-icon">💡</span>
+      <div><strong>Conseil de révision</strong><p>Retiens les questions clés : « Quoi tester ? » correspond à l'analyse, « Comment tester ? » au design, et « Avec quoi exécuter ? » à l'implémentation.</p></div>
+    </aside>
+  </main>
+
+  <footer>Préparation ISTQB® · CTFL V4 · Chapitre 1</footer>
+
+<script>
+const questions = [
+  {
+    category: "Processus de test",
+    question: "Quelle activité consiste à comparer l'avancement réel avec le plan de test et à prendre les mesures nécessaires pour atteindre les objectifs du test ?",
+    answers: ["La planification des tests (Test Planning)", "Le suivi et le contrôle des tests (Test Monitoring and Control)", "L'exécution des tests (Test Execution)", "L'implémentation des tests (Test Implementation)"],
+    correct: 1,
+    explanation: "Le suivi et le contrôle comparent régulièrement l'avancement réel avec ce qui était prévu dans le plan de test. En cas d'écart (retard, risque ou manque de ressources), des actions correctives sont décidées pour atteindre les objectifs.",
+    why: [
+      "La planification définit en amont les objectifs, la stratégie, le calendrier et les ressources. Elle ne consiste pas à suivre l'avancement réel.",
+      "Exact ! Cette activité surveille l'avancement et déclenche les ajustements nécessaires.",
+      "L'exécution consiste à lancer les tests et à enregistrer leurs résultats, pas à piloter l'avancement global.",
+      "L'implémentation prépare les tests, les données et l'environnement avant leur exécution."
+    ]
+  },
+  {
+    category: "Analyse des tests",
+    question: "Quelle activité répond à la question « Que tester ? » en identifiant les caractéristiques testables et les conditions de test ?",
+    answers: ["L'analyse des tests (Test Analysis)", "La conception des tests (Test Design)", "L'implémentation des tests (Test Implementation)", "La planification des tests (Test Planning)"],
+    correct: 0,
+    explanation: "L'analyse des tests examine la base de test (exigences, User Stories, spécifications…) afin d'identifier les éléments à tester et de définir les conditions de test.",
+    why: [
+      "Exact ! L'analyse identifie ce qui doit être testé et les conditions de test associées.",
+      "La conception détermine comment tester les conditions déjà identifiées.",
+      "L'implémentation prépare les tests pour leur exécution : suites, procédures, données et environnement.",
+      "La planification définit l'approche générale, les objectifs, les ressources et le calendrier."
+    ]
+  },
+  {
+    category: "Conception des tests",
+    question: "À quelle question la conception des tests (Test Design) cherche-t-elle principalement à répondre ?",
+    answers: ["Quand tester ?", "Pourquoi tester ?", "Comment tester ?", "Qui doit tester ?"],
+    correct: 2,
+    explanation: "La conception des tests détermine comment vérifier les conditions de test. Elle permet notamment de concevoir les cas de test et de sélectionner les techniques de test appropriées.",
+    why: [
+      "Le calendrier et le moment des tests sont principalement définis pendant la planification.",
+      "Le « pourquoi » renvoie aux objectifs du test.",
+      "Exact ! Le design transforme les conditions de test en éléments concrets permettant de vérifier le produit.",
+      "La répartition des responsabilités concerne les rôles et l'organisation de l'équipe."
+    ]
+  },
+  {
+    category: "Implémentation des tests",
+    question: "Pendant quelle activité les cas de test sont-ils regroupés en suites, les procédures sont-elles préparées et l'environnement de test est-il mis en place ?",
+    answers: ["L'analyse des tests", "La conception des tests", "L'implémentation des tests", "L'exécution des tests"],
+    correct: 2,
+    explanation: "L'implémentation prépare les tests à être exécutés : organisation des cas en suites, création des procédures, préparation des données, mise en place de l'environnement et priorisation des tests.",
+    why: [
+      "L'analyse identifie les conditions de test et les éléments à tester.",
+      "La conception définit les cas de test et les données nécessaires, mais ne correspond pas à la préparation opérationnelle complète de leur exécution.",
+      "Exact ! L'implémentation rassemble et prépare les éléments nécessaires à l'exécution.",
+      "L'exécution consiste à lancer les tests préparés et à comparer les résultats obtenus aux résultats attendus."
+    ]
+  },
+  {
+    category: "Test Completion",
+    question: "Lors de la clôture des tests (Test Completion), que fait-on des éléments de Testware qui pourraient être utiles à l'avenir ?",
+    answers: ["On les supprime pour libérer de l'espace.", "On les identifie puis on les archive ou on les transmet aux équipes concernées.", "On les envoie tous aux développeurs pour le débogage.", "On les convertit automatiquement en code source."],
+    correct: 1,
+    explanation: "Pendant la clôture, les éléments de Testware réutilisables (cas de test, scripts, données, rapports ou environnements) sont identifiés, archivés ou transférés aux équipes qui en auront besoin, par exemple pour la maintenance ou les tests de régression.",
+    why: [
+      "Les éléments utiles ne doivent pas être supprimés systématiquement : ils peuvent servir lors de futures activités de test.",
+      "Exact ! Le Testware pertinent est conservé ou transmis de manière appropriée.",
+      "Les développeurs reçoivent notamment les rapports de défauts pertinents, mais tout le Testware n'est pas destiné au débogage.",
+      "Le Testware n'est pas automatiquement transformé en code source."
+    ]
+  },
+  {
+    category: "Testware",
+    question: "Lequel des éléments suivants est un produit d'activité (work product) typique de l'implémentation des tests ?",
+    answers: ["Le plan de test et le registre des risques.", "Les cas de test et les exigences relatives aux données de test.", "Les scripts de test automatisés, les procédures de test et les suites de test.", "Les journaux de test et les rapports de défauts."],
+    correct: 2,
+    explanation: "L'implémentation produit ou prépare les éléments directement utilisables pour exécuter les tests : suites de test, procédures, scripts automatisés, données préparées et environnement de test.",
+    why: [
+      "Le plan de test et le registre des risques sont généralement associés à la planification.",
+      "Les cas de test et les exigences relatives aux données de test sont principalement élaborés pendant la conception.",
+      "Exact ! Ces éléments sont préparés ou assemblés pendant l'implémentation pour permettre l'exécution.",
+      "Les journaux de test et les rapports de défauts sont principalement produits pendant l'exécution."
+    ]
+  },
+  {
+    category: "Traçabilité",
+    question: "Pourquoi la traçabilité entre la base de test et le Testware est-elle importante ?",
+    answers: ["Pour vérifier que le Test Manager travaille suffisamment.", "Pour évaluer la couverture et déterminer l'impact des changements.", "Pour rendre le code plus rapide.", "Pour remplacer la nécessité d'un plan de test."],
+    correct: 1,
+    explanation: "La traçabilité relie notamment les exigences aux conditions et cas de test, puis aux résultats et aux défauts. Elle aide à mesurer la couverture, repérer les éléments non testés et analyser les conséquences d'un changement.",
+    why: [
+      "La traçabilité sert au pilotage et à l'évaluation de la couverture, pas à mesurer la performance individuelle d'un responsable.",
+      "Exact ! Elle soutient l'évaluation de la couverture et l'analyse d'impact.",
+      "La traçabilité n'améliore pas directement les performances techniques du logiciel.",
+      "La traçabilité complète le pilotage des tests ; elle ne remplace pas le plan de test."
+    ]
+  },
+  {
+    category: "Rôles dans les tests",
+    question: "Selon le syllabus, quel est le principal domaine de responsabilité du rôle de Test Management ?",
+    answers: ["La planification, le suivi et le contrôle, ainsi que la clôture des tests.", "L'analyse, la conception et l'exécution des tests.", "L'écriture du code source et la correction des bugs.", "La conception de l'interface utilisateur."],
+    correct: 0,
+    explanation: "Le rôle de Test Management porte la responsabilité globale du processus de test, de l'équipe et de la conduite des activités. Il se concentre notamment sur la planification, le suivi et le contrôle, ainsi que la clôture des tests.",
+    why: [
+      "Exact ! Ces activités relèvent principalement du rôle de Test Management.",
+      "Ces activités relèvent principalement du rôle technique de Testing.",
+      "L'écriture du code et la correction des défauts relèvent principalement du développement.",
+      "La conception de l'interface relève généralement des rôles de conception produit ou UX/UI."
+    ]
+  },
+  {
+    category: "Rôles dans les tests",
+    question: "Quel rôle est principalement responsable des aspects techniques et d'ingénierie des tests, comme l'analyse, la conception et l'exécution ?",
+    answers: ["Le rôle de chef de projet (Project Manager).", "Le rôle de Test Management.", "Le rôle de Testing.", "Le rôle de partie prenante (Stakeholder)."],
+    correct: 2,
+    explanation: "Le rôle de Testing porte la responsabilité des aspects techniques des tests : analyse, conception, implémentation, exécution et enregistrement des résultats.",
+    why: [
+      "Le chef de projet pilote le projet dans son ensemble ; ce n'est pas le rôle technique de test décrit ici.",
+      "Test Management organise et pilote le processus de test, mais son objectif principal n'est pas la réalisation technique des tests.",
+      "Exact ! Le rôle de Testing prend en charge les activités techniques et opérationnelles de test.",
+      "Les parties prenantes expriment des attentes et peuvent examiner les résultats, mais elles ne sont pas nécessairement chargées de réaliser les tests."
+    ]
+  },
+  {
+    category: "Contexte des tests",
+    question: "Quel facteur contextuel peut influencer le degré d'automatisation des tests ou le niveau de détail de la documentation ?",
+    answers: ["La météo du jour dans les locaux.", "Les contraintes du projet, le domaine métier et les compétences des membres de l'équipe.", "La marque des ordinateurs utilisés.", "L'heure à laquelle les tests sont exécutés."],
+    correct: 1,
+    explanation: "Le processus de test dépend du contexte. Les contraintes de budget et de calendrier, le domaine métier, les risques, les réglementations et l'expérience de l'équipe peuvent influencer les activités, la documentation et le niveau d'automatisation.",
+    why: [
+      "La météo n'est pas un facteur habituel de définition de l'approche de test.",
+      "Exact ! Ces éléments peuvent influencer l'organisation, les techniques, l'automatisation et la documentation des tests.",
+      "La marque des ordinateurs ne détermine pas, à elle seule, l'approche de test.",
+      "L'heure d'exécution peut être une contrainte opérationnelle dans certains projets, mais elle ne constitue pas le facteur général visé par cette question."
+    ]
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let selections = Array(questions.length).fill(null);
+
+const questionText = document.getElementById("questionText");
+const answersBox = document.getElementById("answers");
+const feedback = document.getElementById("feedback");
+const validateBtn = document.getElementById("validateBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[current];
+  document.getElementById("progressText").textContent = `Question ${current + 1} / ${questions.length}`;
+  document.getElementById("questionNumber").textContent = String(current + 1).padStart(2, "0");
+  document.querySelector(".question-category").textContent = q.category;
+  questionText.textContent = q.question;
+  document.getElementById("progressFill").style.width = `${(current / questions.length) * 100}%`;
+  answersBox.innerHTML = "";
+  feedback.className = "feedback";
+  feedback.innerHTML = "";
+  validateBtn.classList.remove("hidden");
+  validateBtn.disabled = true;
+  nextBtn.classList.add("hidden");
+
+  q.answers.forEach((answer, index) => {
+    const label = document.createElement("label");
+    label.className = "answer-option";
+    label.innerHTML = `<input type="radio" name="answer" value="${index}"><span class="answer-letter">${String.fromCharCode(65 + index)}</span><span class="answer-text"></span>`;
+    label.querySelector(".answer-text").textContent = answer;
+    label.addEventListener("click", () => {
+      if (answered) return;
+      answersBox.querySelectorAll(".answer-option").forEach(el => el.classList.remove("selected"));
+      label.classList.add("selected");
+      label.querySelector("input").checked = true;
+      selections[current] = index;
+      validateBtn.disabled = false;
+    });
+    answersBox.appendChild(label);
+  });
+  document.getElementById("liveScore").textContent = score;
+}
+
+function validateAnswer() {
+  if (answered || selections[current] === null) return;
+  answered = true;
+  const q = questions[current];
+  const selected = selections[current];
+  const isCorrect = selected === q.correct;
+  if (isCorrect) score++;
+
+  answersBox.querySelectorAll(".answer-option").forEach((el, index) => {
+    el.classList.remove("selected");
+    el.classList.add(index === q.correct ? "correct" : (index === selected ? "incorrect" : "dimmed"));
+    el.querySelector("input").disabled = true;
+  });
+
+  let details = q.why.map((reason, index) => {
+    const symbol = index === q.correct ? "✓" : "✕";
+    const cls = index === q.correct ? "why-correct" : "why-wrong";
+    return `<li class="${cls}"><strong>${String.fromCharCode(65 + index)}. ${index === q.correct ? "Bonne réponse" : "Pourquoi cette proposition est incorrecte"} :</strong> ${reason}</li>`;
+  }).join("");
+
+  feedback.className = `feedback show ${isCorrect ? "success" : "error"}`;
+  feedback.innerHTML = `
+    <div class="feedback-title">${isCorrect ? "✓ Bonne réponse !" : "✕ Pas tout à fait."}</div>
+    <p class="correct-answer"><strong>Réponse correcte : ${String.fromCharCode(65 + q.correct)}.</strong> ${q.answers[q.correct]}</p>
+    <p>${q.explanation}</p>
+    <details><summary>Comprendre les 4 propositions</summary><ul>${details}</ul></details>
+  `;
+  validateBtn.classList.add("hidden");
+  nextBtn.classList.remove("hidden");
+  nextBtn.textContent = current === questions.length - 1 ? "Voir mon résultat →" : "Question suivante →";
+  document.getElementById("liveScore").textContent = score;
+  document.getElementById("progressFill").style.width = `${((current + 1) / questions.length) * 100}%`;
+}
+
+function showResults() {
+  document.getElementById("quizContent").classList.add("hidden");
+  document.getElementById("finalResult").classList.remove("hidden");
+  document.getElementById("progressText").textContent = "Quiz terminé";
+  document.getElementById("progressFill").style.width = "100%";
+  document.getElementById("finalScore").textContent = score;
+
+  let title, message, icon;
+  if (score >= 9) {
+    title = "Excellent travail !";
+    message = "Tu maîtrises très bien les activités de test, le Testware et les rôles. Continue à consolider ces notions.";
+    icon = "🏆";
+  } else if (score >= 7) {
+    title = "Très bon résultat !";
+    message = "Tes connaissances sont solides. Revois les explications des questions manquées pour progresser encore.";
+    icon = "👏";
+  } else if (score >= 5) {
+    title = "Bon début !";
+    message = "Tu as compris plusieurs notions essentielles. Une révision du processus de test et des responsabilités t'aidera à progresser.";
+    icon = "💪";
+  } else {
+    title = "Continue tes efforts !";
+    message = "Reprends les notions du Skill 4, puis relance le quiz pour mesurer tes progrès.";
+    icon = "📚";
+  }
+  document.getElementById("resultTitle").textContent = title;
+  document.getElementById("resultMessage").textContent = message;
+  document.getElementById("resultIcon").textContent = icon;
+  document.getElementById("resultDetails").innerHTML = `
+    <div><strong>${score}</strong><span>Bonnes réponses</span></div>
+    <div><strong>${questions.length - score}</strong><span>À retravailler</span></div>
+    <div><strong>${Math.round(score / questions.length * 100)}%</strong><span>Réussite</span></div>
+  `;
+}
+
+validateBtn.addEventListener("click", validateAnswer);
+nextBtn.addEventListener("click", () => {
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+});
+document.getElementById("retryBtn").addEventListener("click", () => {
+  current = 0;
+  score = 0;
+  selections = Array(questions.length).fill(null);
+  document.getElementById("finalResult").classList.add("hidden");
+  document.getElementById("quizContent").classList.remove("hidden");
+  renderQuestion();
+  window.scrollTo({top: 0, behavior: "smooth"});
+});
+
+renderQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./section-1.css">
+<title>Défi Testeur – À la recherche des anomalies !</title>
+
+
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+<main class="container">
+
+    <div class="fil-ariane">
+        <a href="../index.html">Chapitre 1</a> / Travaux pratiques / Défi Testeur
+    </div>
+
+    <section class="hero">
+        <span class="tag">TRAVAUX PRATIQUES · DÉBUTANT</span>
+
+        <h1>Défi Testeur – À la recherche des anomalies !</h1>
+
+        <p>
+            Mets tes compétences en test logiciel en pratique !
+            Explore une application bancaire simulée, analyse son
+            comportement et identifie les résultats inattendus.
+        </p>
+    </section>
+
+    <!-- CONSIGNES -->
+     
+    <section class="carte-consignes">
+
+        <h2> Ta mission</h2>
+
+        <p style="color:#77758a;font-size:14px;margin-bottom:12px;">
+            Tu es un testeur logiciel chargé de vérifier une application
+            bancaire. Ta mission consiste à explorer ses fonctionnalités
+            et à identifier les éventuelles anomalies.
+        </p>
+
+        <ul class="liste-mission">
+            <li>Explore les différentes fonctionnalités de l'application.</li>
+            <li>Essaie différents scénarios et différentes valeurs.</li>
+            <li>Observe le comportement réel de l'application.</li>
+            <li>Identifie les comportements inattendus ou incohérents.</li>
+            <li>Documente les anomalies dans un rapport clair et précis.</li>
+        </ul>
+
+        <div class="conseil">
+            <strong>Conseil :</strong> ne suppose jamais que l'application
+            fonctionne correctement. Pense aux données valides, invalides
+            et aux situations inattendues.
+        </div>
+
+    </section>
+
+<section class="test-design">
+    <div class="design-header">
+        <span class="design-tag">MISSION QA · CONCEPTION</span>
+        <h2>Construis tes cas de test</h2>
+        <p>
+            À partir des spécifications SRS, conçois des cas de test
+            pour vérifier le bon fonctionnement de MaBanque.
+        </p>
+    </div>
+
+    <div class="test-form">
+        <h3>Nouveau cas de test</h3>
+
+        <label for="requirement">Exigence SRS associée</label>
+        <select id="requirement">
+            <option value="">Sélectionner une exigence</option>
+            <option value="SRS-01">SRS-01 – Effectuer un virement</option>
+            <option value="SRS-02">SRS-02 – Payer une facture</option>
+            <option value="SRS-05">SRS-03 – Historique des transactions</option>
+        </select>
+
+        <label for="testTitle">Titre du cas de test</label>
+        <input id="testTitle" type="text"
+               placeholder="Ex : Vérifier un virement avec un solde insuffisant">
+
+        <label for="preconditions">Préconditions</label>
+        <textarea id="preconditions"
+                  placeholder="Ex : Utilisateur connecté, solde disponible de 1 250 DT..."
+                  rows="2"></textarea>
+
+        <label for="testData">Données de test</label>
+        <textarea id="testData"
+                  placeholder="Ex : Bénéficiaire : Ahmed, Montant : 1 500 DT..."
+                  rows="2"></textarea>
+
+        <label for="testSteps">Étapes de test</label>
+        <textarea id="testSteps"
+                  placeholder="1. Accéder à l'application&#10;2. Sélectionner un bénéficiaire&#10;3. Saisir le montant..."
+                  rows="4"></textarea>
+
+        <label for="expectedResult">Résultat attendu</label>
+        <textarea id="expectedResult"
+                  placeholder="Décrire le comportement attendu selon le SRS..."
+                  rows="3"></textarea>
+
+        <button type="button" id="addTestCase">
+            + Ajouter le cas de test
+        </button>
+    </div>
+
+    <div class="test-cases-list">
+        <h3>Mes cas de test conçus</h3>
+
+        <p id="emptyMessage">
+            Aucun cas de test pour le moment. Commence ta conception !
+        </p>
+
+        <div class="table-wrapper">
+            <table id="testCasesTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Exigence</th>
+                        <th>Cas de test</th>
+                        <th>Résultat attendu</th>
+                    </tr>
+                </thead>
+                <tbody id="testCasesBody"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+    <!-- APPLICATION BANCAIRE -->
+
+    <section class="application">
+
+        <div class="entete-banque">
+
+            <div>
+                <div class="logo-banque">MaBanque</div>
+                <div class="sous-titre-banque">
+                    Votre argent, votre contrôle.
+                </div>
+            </div>
+
+            <div class="infos-compte">
+                <div>COMPTE PERSONNEL</div>
+                <strong>•••• •••• •••• 4582</strong>
+            </div>
+
+        </div>
+
+        <div class="contenu-application">
+
+            <div class="bienvenue">
+                <h2>Bienvenue, Alex 👋</h2>
+                <p>Voici un aperçu de votre compte bancaire.</p>
+            </div>
+
+            <!-- SOLDE -->
+
+            <div class="carte-solde">
+
+                <div class="libelle-solde">Solde disponible</div>
+
+                <div class="montant-solde">
+                    <span id="solde">1 250,00</span> DT
+                </div>
+
+                <div class="pied-solde">
+                    Compte se terminant par 4582
+                </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+
+            <h3 class="titre-section">Actions rapides</h3>
+
+            <div class="actions">
+
+                <button class="bouton-action" onclick="allerAuVirement()">
+                    <span class="icone-action">💸</span>
+                    Effectuer un virement
+                </button>
+
+                <button class="bouton-action" onclick="afficherFactures()">
+                    <span class="icone-action">🧾</span>
+                    Payer une facture
+                </button>
+
+                <button class="bouton-action" onclick="allerHistorique()">
+                    <span class="icone-action">📊</span>
+                    Voir l'historique
+                </button>
+
+            </div>
+
+            <div class="grille-tableau">
+
+                <!-- FORMULAIRE DE VIREMENT -->
+
+                <div class="carte-virement" id="sectionVirement">
+
+                    <h3>Effectuer un virement</h3>
+
+                    <p class="description-carte">
+                        Envoyez de l'argent vers un autre compte.
+                    </p>
+
+                    <form id="formulaireVirement">
+
+                        <div class="champ">
+
+                            <label for="beneficiaire">Bénéficiaire</label>
+
+                            <select id="beneficiaire" required>
+                                <option value="">Choisir un bénéficiaire</option>
+                                <option value="Sarah Johnson">Sarah Johnson</option>
+                                <option value="Michael Smith">Michael Smith</option>
+                                <option value="Emma Wilson">Emma Wilson</option>
+                            </select>
+
+                        </div>
+
+                        <div class="champ">
+
+                            <label for="numeroCompte">Numéro de compte</label>
+
+                            <input
+                                type="text"
+                                id="numeroCompte"
+                                value="TN59 1000 0000 1234"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="champ">
+
+                            <label for="montant">Montant du virement (DT)</label>
+
+                            <input
+                                type="number"
+                                id="montant"
+                                placeholder="Saisir le montant"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="champ">
+
+                            <label for="description">Motif du virement (facultatif)</label>
+
+                            <input
+                                type="text"
+                                id="description"
+                                placeholder="Ex. : Paiement mensuel"
+                            >
+
+                        </div>
+
+                        <button type="submit" class="bouton-principal">
+                            Confirmer le virement
+                        </button>
+
+                    </form>
+
+                    <div id="messageVirement" class="message"></div>
+
+                </div>
+
+                <!-- HISTORIQUE -->
+
+                <div class="carte-historique" id="sectionHistorique">
+
+                    <h3>Dernières transactions</h3>
+
+                    <p class="description-carte">
+                        Consultez les dernières opérations de votre compte.
+                    </p>
+
+                    <div id="listeTransactions">
+
+                        <div class="transaction">
+                            <div>
+                                <div class="nom-transaction">Carrefour</div>
+                                <div class="date-transaction">Aujourd'hui · 10h30</div>
+                            </div>
+                            <div class="montant-transaction negatif">
+                                -85,00 DT
+                            </div>
+                        </div>
+
+                        <div class="transaction">
+                            <div>
+                                <div class="nom-transaction">Salaire mensuel</div>
+                                <div class="date-transaction">Hier · 09h00</div>
+                            </div>
+                            <div class="montant-transaction positif">
+                                +2 000,00 DT
+                            </div>
+                        </div>
+
+                        <div class="transaction">
+                            <div>
+                                <div class="nom-transaction">Facture d'électricité</div>
+                                <div class="date-transaction">20 nov. · 14h15</div>
+                            </div>
+                            <div class="montant-transaction negatif">
+                                -120,00 DT
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="pied-application">
+            Simulation MaBanque · Environnement pédagogique · Aucune transaction réelle
+        </div>
+
+    </section>
+
+    <!-- RAPPORT D'ANOMALIE -->
+
+    <section class="section-rapport">
+
+        <h2>📝 Rédige ton rapport de défaut</h2>
+
+        <p>
+            Tu as identifié un comportement inattendu ?
+            Décris-le ci-dessous. Un bon rapport de défaut doit être
+            clair, précis et reproductible.
+        </p>
+
+        <div class="champs-rapport">
+
+            <div>
+                <label for="titreAnomalie">Titre de l'anomalie</label>
+                <input
+                    id="titreAnomalie"
+                    type="text"
+                    placeholder="Donne un titre descriptif"
+                >
+            </div>
+
+            <div>
+                <label for="gravite">Niveau de gravité</label>
+                <select id="gravite">
+                    <option value="">Choisir un niveau</option>
+                    <option>Critique</option>
+                    <option>Élevé</option>
+                    <option>Moyen</option>
+                    <option>Faible</option>
+                </select>
+            </div>
+
+            <div class="largeur-complete">
+                <label for="etapes">Étapes pour reproduire l'anomalie</label>
+                <textarea
+                    id="etapes"
+                    placeholder="1. Ouvrir l'application...&#10;2. ...">
+                </textarea>
+            </div>
+
+            <div>
+                <label for="resultatAttendu">Résultat attendu</label>
+                <textarea
+                    id="resultatAttendu"
+                    placeholder="Quel comportement devrait se produire ?">
+                </textarea>
+            </div>
+
+            <div>
+                <label for="resultatObtenu">Résultat obtenu</label>
+                <textarea
+                    id="resultatObtenu"
+                    placeholder="Quel comportement s'est réellement produit ?">
+                </textarea>
+            </div>
+
+        </div>
+
+        <button
+            class="bouton-principal"
+            onclick="telechargerRapport()"
+            style="margin-top:17px;max-width:280px;">
+            Télécharger mon rapport
+        </button>
+
+    </section>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;margin-top:25px;">
+
+        <button class="bouton-secondaire" onclick="reinitialiserApplication()">
+            ↻ Réinitialiser l'application
+        </button>
+
+        <a
+            href="../index.html"
+            style="text-decoration:none;color:#5b35d5;font-size:13px;">
+            Retour au chapitre 1 →
+        </a>
+
+    </div>
+
+</main>
+
+<script>
+
+/* DONNÉES INITIALES */
+
+const soldeInitial = 1250;
+
+let solde = soldeInitial;
+
+let transactions = [
+    {
+        nom: "Carrefour",
+        date: "Aujourd'hui · 10h30",
+        montant: -85
+    },
+    {
+        nom: "Salaire mensuel",
+        date: "Hier · 09h00",
+        montant: 2000
+    },
+    {
+        nom: "Facture d'électricité",
+        date: "20 nov. · 14h15",
+        montant: -120
+    }
+];
+
+
+/* AFFICHER LE SOLDE */
+
+function mettreAJourSolde() {
+
+    document.getElementById("solde").textContent =
+        solde.toLocaleString("fr-FR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+}
+
+
+/* AFFICHER L'HISTORIQUE */
+
+function afficherTransactions() {
+
+    const liste = document.getElementById("listeTransactions");
+
+    liste.innerHTML = "";
+
+    transactions.forEach(transaction => {
+
+        const element = document.createElement("div");
+
+        element.className = "transaction";
+
+        const classeMontant =
+            transaction.montant >= 0 ? "positif" : "negatif";
+
+        const signe =
+            transaction.montant >= 0 ? "+" : "";
+
+        element.innerHTML = `
+            <div>
+                <div class="nom-transaction">${transaction.nom}</div>
+                <div class="date-transaction">${transaction.date}</div>
+            </div>
+
+            <div class="montant-transaction ${classeMontant}">
+                ${signe}${transaction.montant.toLocaleString("fr-FR", {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                })} DT
+            </div>
+        `;
+
+        liste.appendChild(element);
+
+    });
+
+}
+
+
+/* TRAITEMENT DU VIREMENT */
+
+document.getElementById("formulaireVirement")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const beneficiaire =
+        document.getElementById("beneficiaire").value;
+
+    const numeroCompte =
+        document.getElementById("numeroCompte").value.trim();
+
+    const montant =
+        parseFloat(document.getElementById("montant").value);
+
+    const description =
+        document.getElementById("description").value.trim();
+
+    const message =
+        document.getElementById("messageVirement");
+
+    message.className = "message";
+    message.textContent = "";
+
+    if (
+        !beneficiaire ||
+        !numeroCompte ||
+        !Number.isFinite(montant) ||
+        montant <= 0
+    ) {
+
+        message.textContent =
+            "Veuillez saisir des informations de virement valides.";
+
+        message.className = "message erreur";
+
+        return;
+
+    }
+
+    /*
+       DÉFAUT VOLONTAIRE POUR L'EXERCICE DE TEST :
+
+       L'application ne vérifie pas si le montant du virement
+       dépasse le solde disponible.
+
+       Cette vérification est volontairement absente afin
+       de permettre aux apprenants de découvrir l'anomalie.
+    */
+
+    solde = solde - montant;
+
+    transactions.unshift({
+
+        nom: description || "Virement à " + beneficiaire,
+
+        date: "À l'instant",
+
+        montant: -montant
+
+    });
+
+    mettreAJourSolde();
+
+    afficherTransactions();
+
+    message.textContent =
+        "Virement effectué avec succès ! Votre transaction a été traitée.";
+
+    message.className = "message succes";
+
+    document.getElementById("formulaireVirement").reset();
+
+});
+
+
+/* ACTIONS RAPIDES */
+
+function allerAuVirement() {
+
+    document.getElementById("sectionVirement")
+        .scrollIntoView({ behavior: "smooth" });
+
+    document.getElementById("beneficiaire").focus();
+
+}
+
+function allerHistorique() {
+
+    document.getElementById("sectionHistorique")
+        .scrollIntoView({ behavior: "smooth" });
+
+}
+
+function afficherFactures() {
+
+    alert(
+        "Le service de paiement des factures sera disponible dans une prochaine version."
+    );
+
+}
+
+
+/* RÉINITIALISER L'APPLICATION */
+
+function reinitialiserApplication() {
+
+    solde = soldeInitial;
+
+    transactions = [
+        {
+            nom: "Carrefour",
+            date: "Aujourd'hui · 10h30",
+            montant: -85
+        },
+        {
+            nom: "Salaire mensuel",
+            date: "Hier · 09h00",
+            montant: 2000
+        },
+        {
+            nom: "Facture d'électricité",
+            date: "20 nov. · 14h15",
+            montant: -120
+        }
+    ];
+
+    mettreAJourSolde();
+
+    afficherTransactions();
+
+    document.getElementById("formulaireVirement").reset();
+
+    const message = document.getElementById("messageVirement");
+
+    message.textContent = "";
+
+    message.className = "message";
+
+}
+
+
+/* TÉLÉCHARGER LE RAPPORT */
+
+function telechargerRapport() {
+
+    const titre =
+        document.getElementById("titreAnomalie").value.trim();
+
+    const gravite =
+        document.getElementById("gravite").value;
+
+    const etapes =
+        document.getElementById("etapes").value.trim();
+
+    const attendu =
+        document.getElementById("resultatAttendu").value.trim();
+
+    const obtenu =
+        document.getElementById("resultatObtenu").value.trim();
+
+    if (!titre || !gravite || !etapes || !attendu || !obtenu) {
+
+        alert(
+            "Veuillez compléter tous les champs du rapport avant de le télécharger."
+        );
+
+        return;
+
+    }
+
+    const rapport = `
+RAPPORT D'ANOMALIE
+================================
+
+Titre :
+${titre}
+
+Gravité :
+${gravite}
+
+Étapes pour reproduire :
+${etapes}
+
+Résultat attendu :
+${attendu}
+
+Résultat obtenu :
+${obtenu}
+
+Application :
+Simulation MaBanque
+
+Contexte :
+ISTQB CTFL v4.0.1 - Chapitre 1
+`;
+
+    const fichier = new Blob(
+        [rapport],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(fichier);
+
+    const lien = document.createElement("a");
+
+    lien.href = url;
+
+    lien.download = "Rapport_Anomalie_MaBanque.txt";
+
+    lien.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+const addTestCaseButton = document.getElementById("addTestCase");
+
+let testCaseCounter = 1;
+
+addTestCaseButton.addEventListener("click", function () {
+
+    const requirement = document.getElementById("requirement").value;
+    const title = document.getElementById("testTitle").value.trim();
+    const preconditions = document.getElementById("preconditions").value.trim();
+    const testData = document.getElementById("testData").value.trim();
+    const steps = document.getElementById("testSteps").value.trim();
+    const expected = document.getElementById("expectedResult").value.trim();
+
+    if (!requirement || !title || !steps || !expected) {
+        alert("Complète au minimum l'exigence, le titre, les étapes et le résultat attendu.");
+        return;
+    }
+
+    const tbody = document.getElementById("testCasesBody");
+    const row = document.createElement("tr");
+
+    const values = [
+        "TC-" + String(testCaseCounter).padStart(3, "0"),
+        requirement,
+        title,
+        expected
+    ];
+
+    values.forEach(function(value) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+    });
+
+    tbody.appendChild(row);
+
+    testCaseCounter++;
+
+    document.getElementById("emptyMessage").style.display = "none";
+
+    // Réinitialiser le formulaire
+    document.getElementById("requirement").value = "";
+    document.getElementById("testTitle").value = "";
+    document.getElementById("preconditions").value = "";
+    document.getElementById("testData").value = "";
+    document.getElementById("testSteps").value = "";
+    document.getElementById("expectedResult").value = "";
+
+    alert("Ton cas de test a été ajouté !");
+});
+
+
+/* INITIALISATION */
+
+mettreAJourSolde();
+
+afficherTransactions();
+
+</script>
+
+</body>
+</html>

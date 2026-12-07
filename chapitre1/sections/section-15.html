@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section 15 - Quiz Skill 5 | ISTQB</title>
+  <link rel="stylesheet" href="./section-15.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="section-kicker">SECTION 15 · QUIZ FINAL</span>
+    <h1>Compétences essentielles et bonnes pratiques en test</h1>
+    <p>
+      Vérifiez votre compréhension des compétences du testeur,
+      de l'approche « équipe entière » et de l'indépendance des tests.
+    </p>
+    <div class="hero-meta">
+      <span>10 questions</span>
+      <span>10 points</span>
+      <span>FL-1.5</span>
+    </div>
+  </section>
+
+  <section class="brief card">
+    <h2>Votre mission</h2>
+    <p>
+      Répondez aux 10 questions. Après chaque validation,
+      découvrez la bonne réponse et les explications détaillées.
+    </p>
+    <p class="instruction">
+      Une seule réponse correcte par question.
+    </p>
+  </section>
+
+  <section class="progress-wrap">
+    <div class="progress-info">
+      <span id="progressText">Question 1 sur 10</span>
+      <span id="progressPercent">0 %</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </section>
+
+  <section class="quiz-area" id="quizArea"></section>
+
+  <section class="result card" id="result" hidden>
+    <span class="section-kicker">RÉSULTAT DU QUIZ</span>
+    <h2>Quiz terminé !</h2>
+    <div class="final-score" id="finalScore">0 / 10</div>
+    <p id="resultMessage"></p>
+    <button class="primary" onclick="restartQuiz()">
+      Recommencer le quiz
+    </button>
+  </section>
+
+  <div class="quiz-navigation">
+    <button class="secondary" id="previousBtn" onclick="previousQuestion()" disabled>
+      ← Précédente
+    </button>
+    <button class="primary" id="validateBtn" onclick="validateAnswer()">
+      Valider ma réponse
+    </button>
+    <button class="primary" id="nextBtn" onclick="nextQuestion()" hidden>
+      Question suivante →
+    </button>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <p>ISTQB Foundation Level V4 · Skill 5</p>
+</footer>
+
+<script>
+const questions = [
+  {
+    q: "Pourquoi les compétences en communication sont-elles particulièrement importantes pour les testeurs selon le syllabus ?",
+    options: [
+      "Parce que les testeurs doivent expliquer aux développeurs comment écrire du code.",
+      "Parce que les testeurs sont souvent porteurs de mauvaises nouvelles et que leurs résultats peuvent être perçus comme des critiques.",
+      "Parce que les testeurs sont généralement les seuls à communiquer avec les parties prenantes.",
+      "Parce que les tests sont une activité destructrice qui nécessite une communication agressive."
+    ],
+    answer: 1,
+    explanation: "Les testeurs communiquent régulièrement des défauts, des risques et des défaillances. Ces constats peuvent être interprétés comme des critiques du travail d'une personne. Ils doivent donc communiquer de manière constructive, objective et professionnelle.",
+    wrong: [
+      "Les développeurs sont responsables de l'écriture du code. Les testeurs communiquent les problèmes de qualité, pas la manière de programmer.",
+      "",
+      "Les autres membres du projet communiquent également avec les parties prenantes.",
+      "Les tests révèlent des problèmes, mais la communication doit toujours rester constructive et respectueuse."
+    ]
+  },
+  {
+    q: "Quelle compétence générique aide un testeur à identifier des défauts difficiles à détecter ?",
+    options: [
+      "Avoir des attentes salariales élevées.",
+      "Être capable d'ignorer les petits détails.",
+      "Faire preuve de minutie, de curiosité et de méthode.",
+      "Savoir taper rapidement au clavier."
+    ],
+    answer: 2,
+    explanation: "Le syllabus ISTQB cite plusieurs compétences génériques utiles au testeur : curiosité, esprit critique, attention aux détails, rigueur, méthode et bonne communication. Elles contribuent à détecter des défauts parfois difficiles à repérer.",
+    wrong: [
+      "Les attentes salariales n'ont aucun impact direct sur l'efficacité des tests.",
+      "Ignorer les détails augmente le risque de ne pas détecter certains défauts.",
+      "",
+      "La vitesse de frappe n'est pas une compétence déterminante pour identifier des défauts."
+    ]
+  },
+  {
+    q: "Qu'est-ce que l'approche « équipe entière » (Whole Team Approach) ?",
+    options: [
+      "Une pratique dans laquelle tous les membres sont responsables de la qualité et collaborent au sein de l'équipe.",
+      "Une méthode dans laquelle seul le responsable des tests prend les décisions pour toute l'équipe.",
+      "Une approche dans laquelle les testeurs n'ont pas le droit de communiquer avec les développeurs.",
+      "Une obligation pour chaque personne de l'entreprise d'exécuter les mêmes cas de test."
+    ],
+    answer: 0,
+    explanation: "L'approche équipe entière considère que la qualité est la responsabilité de tous. Développeurs, testeurs, responsables produit, analystes métier et autres membres collaborent tout au long du projet. Le partage d'un même espace de travail, physique ou virtuel, peut faciliter cette collaboration.",
+    wrong: [
+      "",
+      "Cette approche encourage la collaboration et non une prise de décision centralisée.",
+      "Elle favorise au contraire la communication entre testeurs et développeurs.",
+      "Tous les membres contribuent à la qualité, mais ils n'exécutent pas nécessairement les mêmes cas de test."
+    ]
+  },
+  {
+    q: "Quel est un avantage majeur de l'approche « équipe entière » ?",
+    options: [
+      "Elle permet aux testeurs d'arrêter de travailler et de laisser les développeurs effectuer tous les tests.",
+      "Elle crée une synergie en mettant à profit différentes compétences au bénéfice du projet.",
+      "Elle garantit qu'une seule personne sera tenue responsable en cas d'échec du projet.",
+      "Elle réduit le besoin de connaissances techniques."
+    ],
+    answer: 1,
+    explanation: "La collaboration permet de combiner les compétences et les expériences des différents membres de l'équipe. Cette synergie améliore la qualité du produit et limite les malentendus.",
+    wrong: [
+      "Les testeurs continuent à réaliser leurs activités de test. La qualité est une responsabilité partagée.",
+      "",
+      "L'approche équipe entière encourage la responsabilité collective, pas la recherche d'un responsable unique.",
+      "Les compétences techniques restent importantes pour les activités de développement et de test."
+    ]
+  },
+  {
+    q: "Pourquoi l'indépendance des tests peut-elle être efficace pour détecter des défauts ?",
+    options: [
+      "Parce que les testeurs indépendants sont plus intelligents que les auteurs du code.",
+      "Parce que les testeurs indépendants n'ont pas besoin de comprendre les exigences.",
+      "En raison des différences de biais cognitifs entre l'auteur et le testeur.",
+      "Parce qu'il est moins coûteux de recruter des testeurs externes."
+    ],
+    answer: 2,
+    explanation: "L'auteur d'un produit peut être influencé par un biais de confirmation et par ses propres hypothèses. Un testeur indépendant apporte un regard différent et peut détecter des défauts que l'auteur n'a pas remarqués.",
+    wrong: [
+      "L'indépendance repose sur la différence de perspective, pas sur le niveau d'intelligence.",
+      "Les testeurs indépendants doivent toujours comprendre les exigences et le produit.",
+      ""
+    ]
+  },
+  {
+    q: "Quel niveau d'indépendance est généralement considéré comme le plus élevé ?",
+    options: [
+      "Les tests réalisés par l'auteur du code.",
+      "Les tests réalisés par un collègue de la même équipe.",
+      "Les tests réalisés par un testeur d'une autre équipe de la même organisation.",
+      "Les tests réalisés par des testeurs externes à l'organisation."
+    ],
+    answer: 3,
+    explanation: "Le niveau d'indépendance le plus élevé est atteint lorsque les tests sont réalisés par des personnes extérieures à l'organisation. Elles sont généralement moins influencées par les habitudes et les hypothèses internes au projet.",
+    wrong: [
+      "L'auteur teste son propre travail : il n'y a pas d'indépendance.",
+      "Un collègue de la même équipe apporte une certaine indépendance, mais elle reste limitée.",
+      "Une autre équipe de la même organisation offre davantage d'indépendance, mais moins qu'une équipe externe."
+    ]
+  },
+  {
+    q: "Quel est un inconvénient potentiel de tests réalisés par des testeurs très indépendants ?",
+    options: [
+      "Ils trouvent trop de défauts, ce qui donne une mauvaise image aux développeurs.",
+      "Ils peuvent être isolés de l'équipe de développement, ce qui entraîne des problèmes de communication.",
+      "Ils sont plus susceptibles de partager les mêmes biais que les développeurs.",
+      "Ils deviennent automatiquement les responsables du projet."
+    ],
+    answer: 1,
+    explanation: "Une indépendance excessive peut créer une séparation entre les testeurs et les développeurs. Cela peut entraîner un manque de collaboration, des difficultés de communication et des retards dans le traitement des défauts.",
+    wrong: [
+      "La détection des défauts est l'un des objectifs des tests.",
+      "",
+      "L'indépendance permet justement d'apporter une perspective différente et de limiter certains biais communs.",
+      "L'indépendance des tests ne modifie pas automatiquement les responsabilités organisationnelles."
+    ]
+  },
+  {
+    q: "Qu'est-ce que le biais de confirmation (Confirmation Bias) dans le contexte des tests ?",
+    options: [
+      "L'habitude de toujours confirmer qu'un défaut est corrigé.",
+      "Une tendance humaine à avoir du mal à accepter les informations qui contredisent ses convictions.",
+      "Le processus de confirmation du planning des tests avec les parties prenantes.",
+      "Un outil technique utilisé pour vérifier l'intégrité d'une base de données."
+    ],
+    answer: 1,
+    explanation: "Le biais de confirmation est une tendance cognitive qui pousse une personne à rechercher ou interpréter les informations qui confirment ses croyances existantes, tout en négligeant les éléments contradictoires. Les tests indépendants peuvent aider à réduire l'influence de ce biais.",
+    wrong: [
+      "Cela correspond plutôt à la vérification d'une correction (confirmation testing).",
+      "",
+      "La confirmation d'un planning n'a aucun lien avec un biais cognitif.",
+      "Le biais de confirmation est un phénomène psychologique, pas un outil logiciel."
+    ]
+  },
+  {
+    q: "Dans un projet classique, quelle est généralement la meilleure manière d'organiser les tests en matière d'indépendance ?",
+    options: [
+      "Utiliser uniquement les développeurs pour réduire les coûts.",
+      "Utiliser uniquement des testeurs externes pour garantir une indépendance totale.",
+      "Combiner plusieurs niveaux d'indépendance, par exemple les développeurs, l'équipe de test et les utilisateurs.",
+      "Laisser les utilisateurs effectuer tous les tests après la mise en production."
+    ],
+    answer: 2,
+    explanation: "Combiner plusieurs niveaux d'indépendance permet de bénéficier de perspectives complémentaires. Les développeurs, les testeurs indépendants et les utilisateurs peuvent détecter différents types de défauts. Le niveau d'indépendance doit être adapté au contexte du projet.",
+    wrong: [
+      "Les développeurs peuvent manquer certains défauts en raison de leur familiarité avec le produit.",
+      "Les testeurs externes peuvent manquer de connaissances sur le produit et être moins intégrés à l'équipe.",
+      "",
+      "Les tests doivent être réalisés tout au long du cycle de développement, et non uniquement après la mise en production."
+    ]
+  },
+  {
+    q: "Comment les testeurs doivent-ils communiquer les informations relatives aux défauts pour éviter que les tests soient perçus comme une activité destructrice ?",
+    options: [
+      "En utilisant un jargon technique que les autres ne comprennent pas.",
+      "En communiquant les défauts et les défaillances de manière constructive.",
+      "En signalant les anomalies uniquement au chef de projet, de manière confidentielle.",
+      "En évitant les rapports de défauts et en corrigeant eux-mêmes le code."
+    ],
+    answer: 1,
+    explanation: "Les testeurs doivent présenter leurs constats de manière objective, claire, respectueuse et constructive. Cela favorise la collaboration et montre que les tests contribuent à améliorer la qualité du produit plutôt qu'à critiquer les personnes.",
+    wrong: [
+      "Une communication claire et compréhensible est plus efficace qu'un jargon inutile.",
+      "",
+      "Les informations pertinentes doivent être communiquées aux parties prenantes concernées.",
+      "Les développeurs sont responsables de la modification du code. Les testeurs signalent les défauts et apportent les éléments nécessaires à leur analyse."
+    ]
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answers = Array(questions.length).fill(null);
+let validated = Array(questions.length).fill(false);
+
+const quizArea = document.getElementById("quizArea");
+
+function renderQuestion() {
+  const q = questions[currentQuestion];
+  const wasValidated = validated[currentQuestion];
+
+  document.getElementById("progressText").textContent =
+    `Question ${currentQuestion + 1} sur ${questions.length}`;
+
+  document.getElementById("progressPercent").textContent =
+    `${Math.round((currentQuestion / questions.length) * 100)} %`;
+
+  document.getElementById("progressBar").style.width =
+    `${(currentQuestion / questions.length) * 100}%`;
+
+  let html = `
+    <article class="mission card">
+      <div class="question-header">
+        <span class="question-number">QUESTION ${currentQuestion + 1}</span>
+        <span class="question-points">1 point</span>
+      </div>
+      <h2>${q.q}</h2>
+      <div class="options">
+  `;
+
+  q.options.forEach((option, index) => {
+    let className = "option";
+
+    if (wasValidated && index === q.answer) {
+      className += " correct";
+    } else if (wasValidated && index === answers[currentQuestion]) {
+      className += " incorrect";
+    } else if (!wasValidated && index === answers[currentQuestion]) {
+      className += " selected";
+    }
+
+    html += `
+      <label class="${className}">
+        <input type="radio" name="answer" value="${index}"
+          ${answers[currentQuestion] === index ? "checked" : ""}
+          ${wasValidated ? "disabled" : ""}>
+        <span class="option-letter">${String.fromCharCode(65 + index)}</span>
+        <span>${option}</span>
+      </label>
+    `;
+  });
+
+  html += `</div>`;
+
+  if (wasValidated) {
+    const correct = answers[currentQuestion] === q.answer;
+
+    html += `
+      <div class="feedback ${correct ? "success" : "error"}">
+        ${correct ? "✓ Bonne réponse !" : "✗ Réponse incorrecte"}
+      </div>
+
+      <div class="explanation">
+        <h3>Bonne réponse : ${String.fromCharCode(65 + q.answer)}</h3>
+        <p>${q.explanation}</p>
+        <h3>Pourquoi les autres réponses sont incorrectes ?</h3>
+        <ul>
+          ${q.options.map((option, index) => {
+            if (index === q.answer) return "";
+            return `<li><strong>${String.fromCharCode(65 + index)}.</strong> ${q.wrong[index]}</li>`;
+          }).join("")}
+        </ul>
+      </div>
+    `;
+  }
+
+  html += `</article>`;
+  quizArea.innerHTML = html;
+
+  document.getElementById("previousBtn").disabled = currentQuestion === 0;
+  document.getElementById("validateBtn").hidden = wasValidated;
+  document.getElementById("nextBtn").hidden = !wasValidated;
+
+  if (currentQuestion === questions.length - 1 && wasValidated) {
+    document.getElementById("nextBtn").textContent = "Voir mon résultat →";
+  } else {
+    document.getElementById("nextBtn").textContent = "Question suivante →";
+  }
+
+  quizArea.querySelectorAll('input[name="answer"]').forEach(input => {
+    input.addEventListener("change", () => {
+      answers[currentQuestion] = Number(input.value);
+      renderQuestion();
+    });
+  });
+}
+
+function validateAnswer() {
+  if (answers[currentQuestion] === null) {
+    alert("Veuillez sélectionner une réponse avant de valider.");
+    return;
+  }
+
+  validated[currentQuestion] = true;
+
+  if (answers[currentQuestion] === questions[currentQuestion].answer) {
+    score++;
+  }
+
+  renderQuestion();
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  quizArea.hidden = true;
+  document.querySelector(".progress-wrap").hidden = true;
+  document.querySelector(".quiz-navigation").hidden = true;
+
+  document.getElementById("result").hidden = false;
+  document.getElementById("finalScore").textContent = `${score} / 10`;
+
+  let message = "";
+
+  if (score === 10) {
+    message = "Excellent ! Vous maîtrisez parfaitement les compétences essentielles et les bonnes pratiques en test.";
+  } else if (score >= 8) {
+    message = "Très bon travail ! Vous avez une très bonne compréhension du Skill 5.";
+  } else if (score >= 6) {
+    message = "Bon travail ! Quelques notions méritent encore d'être révisées.";
+  } else {
+    message = "Continuez à vous entraîner. Relisez les explications et recommencez le quiz pour progresser.";
+  }
+
+  document.getElementById("resultMessage").textContent = message;
+  document.getElementById("progressBar").style.width = "100%";
+  document.getElementById("progressPercent").textContent = "100 %";
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  answers = Array(questions.length).fill(null);
+  validated = Array(questions.length).fill(false);
+
+  quizArea.hidden = false;
+  document.querySelector(".progress-wrap").hidden = false;
+  document.querySelector(".quiz-navigation").hidden = false;
+  document.getElementById("result").hidden = true;
+
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>

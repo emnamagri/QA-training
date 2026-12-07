@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exercice pratique interactif sur les sept principes fondamentaux des tests ISTQB.">
+  <title>Mission 8 – Les sept principes du test | ISTQB</title>
+  <link rel="stylesheet" href="./section-8.css">
+</head>
+<body>
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="eyebrow">CHAPITRE 1 · FL-1.3 · SKILL 3</div>
+      <h1>Mission 8 : À la découverte des 7 principes du test</h1>
+      <p class="hero-intro">Tu rejoins une équipe QA qui travaille sur plusieurs projets. Analyse chaque situation et identifie le principe de test qui s’applique.</p>
+      <div class="hero-meta">
+        <span>7 situations professionnelles</span><span>·</span>
+        <span>7 principes à identifier</span><span>·</span>
+        <span>Correction expliquée</span>
+      </div>
+    </section>
+
+    <section class="mission-brief">
+      <div class="brief-icon">🧭</div>
+      <div>
+        <strong>Ta mission</strong>
+        <p>Pour chaque situation, sélectionne le principe qui explique le mieux la décision ou le problème rencontré. Chaque principe est utilisé une seule fois.</p>
+      </div>
+    </section>
+
+    <section class="quiz-card" id="quizCard" aria-live="polite">
+      <div class="quiz-topline">
+        <div>
+          <span class="small-label">AVANCEMENT DE LA MISSION</span>
+          <strong id="progressText">Situation 1 / 7</strong>
+        </div>
+        <div class="score-pill">Score <strong id="scoreText">0 / 7</strong></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="scenario-tag" id="scenarioTag">DOSSIER 01 · ANALYSE QA</div>
+      <h2 id="scenarioTitle"></h2>
+      <p class="scenario-description" id="scenarioDescription"></p>
+
+      <div class="question-prompt">Quel principe du test cette situation illustre-t-elle ?</div>
+      <div class="principles-list" id="principlesList"></div>
+      <div class="feedback" id="feedback" hidden></div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-secondary" id="previousBtn" type="button">← Précédente</button>
+        <button class="btn btn-primary" id="validateBtn" type="button" disabled>Valider mon choix</button>
+        <button class="btn btn-primary" id="nextBtn" type="button" hidden>Situation suivante →</button>
+      </div>
+    </section>
+
+    <section class="result-card" id="resultCard" hidden>
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <div class="eyebrow">MISSION TERMINÉE</div>
+      <h2 id="resultTitle">Bien joué !</h2>
+      <p id="resultMessage"></p>
+      <div class="final-score"><strong id="finalScore">0 / 7</strong><span>situations correctement analysées</span></div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="retryBtn" type="button">Recommencer la mission</button>
+        <a class="btn btn-secondary" href="../index.html">Retour au chapitre</a>
+      </div>
+    </section>
+
+    <section class="principles-reminder">
+      <h2>Les 7 principes à connaître</h2>
+      <div class="reminder-grid">
+        <div><span>01</span><p>Les tests montrent la présence de défauts, pas leur absence.</p></div>
+        <div><span>02</span><p>Les tests exhaustifs sont impossibles.</p></div>
+        <div><span>03</span><p>Tester tôt permet d’économiser du temps et de l’argent.</p></div>
+        <div><span>04</span><p>Les défauts se regroupent.</p></div>
+        <div><span>05</span><p>Les tests s’usent.</p></div>
+        <div><span>06</span><p>Les tests dépendent du contexte.</p></div>
+        <div><span>07</span><p>L’illusion de l’absence de défauts.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const principles = [
+      "Les tests montrent la présence de défauts, pas leur absence.",
+      "Les tests exhaustifs sont impossibles.",
+      "Tester tôt permet d’économiser du temps et de l’argent.",
+      "Les défauts se regroupent.",
+      "Les tests s’usent.",
+      "Les tests dépendent du contexte.",
+      "L’illusion de l’absence de défauts."
+    ];
+
+    const scenarios = [
+      {
+        title: "Le lancement rassurant… mais pas garanti",
+        tag: "DOSSIER 01 · APPLICATION BANCAIRE",
+        description: "L’équipe QA a exécuté tous les tests prévus pour la fonctionnalité de virement. Aucun défaut n’a été détecté. Le responsable produit affirme alors : « Nous avons testé sans trouver de bug, donc le système ne contient plus aucun défaut. »",
+        correct: 0,
+        explanation: "Même si les tests n’ont révélé aucun défaut, cela ne prouve pas qu’il n’en existe plus. Les tests peuvent montrer la présence de défauts, mais ne peuvent pas prouver leur absence. Ils réduisent la probabilité que des défauts restent cachés."
+      },
+      {
+        title: "Des millions de combinaisons",
+        tag: "DOSSIER 02 · SITE E-COMMERCE",
+        description: "Une boutique en ligne permet de choisir plusieurs moyens de paiement, devises, pays de livraison, codes promotionnels et types de comptes. L’équipe estime qu’il lui faudrait plusieurs années pour tester toutes les combinaisons. Elle décide donc d’analyser les risques et de prioriser les scénarios les plus importants.",
+        correct: 1,
+        explanation: "Il est généralement impossible de tester toutes les combinaisons d’entrées et de préconditions, sauf dans des cas très simples. L’analyse des risques, les techniques de test et la priorisation permettent de concentrer les efforts là où ils sont les plus utiles."
+      },
+      {
+        title: "Une erreur détectée avant le développement",
+        tag: "DOSSIER 03 · APPLICATION DE RÉSERVATION",
+        description: "Pendant une revue des exigences, une testeuse remarque que la règle d’annulation d’une réservation est ambiguë. L’équipe clarifie la règle avant le développement. Elle évite ainsi de modifier plus tard le code, les tests et la documentation.",
+        correct: 2,
+        explanation: "Détecter un défaut tôt permet de réduire le coût et l’effort des corrections. Les activités de test statique et dynamique doivent commencer aussi tôt que possible, dès que les produits d’activités peuvent être examinés."
+      },
+      {
+        title: "Toujours les mêmes modules en difficulté",
+        tag: "DOSSIER 04 · PLATEFORME DE PAIEMENT",
+        description: "Après plusieurs campagnes de test, l’équipe constate que la majorité des défauts provient de deux composants : le calcul des frais et le traitement des remboursements. Elle décide de renforcer les tests sur ces composants lors de la prochaine campagne.",
+        correct: 3,
+        explanation: "Un petit nombre de composants contient souvent la majorité des défauts découverts ou est responsable de la plupart des défaillances en exploitation. Les regroupements de défauts observés constituent une information importante pour les tests basés sur les risques."
+      },
+      {
+        title: "Une campagne qui ne découvre plus rien",
+        tag: "DOSSIER 05 · APPLICATION MOBILE",
+        description: "Depuis plusieurs versions, l’équipe exécute exactement les mêmes cas de test avec les mêmes données. Les tests passent systématiquement et ne détectent plus de nouveaux défauts. La responsable QA propose de revoir les cas existants, de varier les données et de créer de nouveaux tests.",
+        correct: 4,
+        explanation: "La répétition des mêmes tests finit par devenir moins efficace pour détecter de nouveaux défauts. Pour contrer cette usure, il faut modifier les tests et les données de test, et en créer de nouveaux."
+      },
+      {
+        title: "Un seul projet, une seule approche ?",
+        tag: "DOSSIER 06 · DEUX PROJETS DIFFÉRENTS",
+        description: "Une équipe teste à la fois une application médicale critique et un site vitrine. Pour l’application médicale, elle privilégie une approche rigoureuse et une forte traçabilité. Pour le site vitrine, elle adapte les tests aux fonctionnalités, aux risques et aux attentes des parties prenantes. Elle ne copie pas exactement la même stratégie pour les deux projets.",
+        correct: 5,
+        explanation: "Il n’existe pas une approche de test universelle. Les méthodes, les types de tests, les priorités et le déroulement des activités varient selon le contexte du logiciel ou du système, les risques et les attentes des parties prenantes."
+      },
+      {
+        title: "Un produit sans défaut… mais inutilisable",
+        tag: "DOSSIER 07 · APPLICATION DE LIVRAISON",
+        description: "L’équipe a testé toutes les exigences spécifiées et corrigé tous les défauts détectés. Pourtant, après livraison, les utilisateurs trouvent l’application difficile à utiliser : le parcours de commande est confus et ne répond pas à leurs besoins réels. Le produit ne rencontre pas le succès attendu.",
+        correct: 6,
+        explanation: "L’absence de défauts connus ne garantit pas le succès du système. Un logiciel peut respecter les exigences spécifiées et rester difficile à utiliser, ne pas répondre aux besoins et attentes des utilisateurs ou être moins efficace que ses concurrents."
+      }
+    ];
+
+    let current = 0;
+    let selected = null;
+    const responses = Array(scenarios.length).fill(null);
+
+    const list = document.getElementById("principlesList");
+    const feedback = document.getElementById("feedback");
+    const validateBtn = document.getElementById("validateBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const previousBtn = document.getElementById("previousBtn");
+
+    function score() {
+      return responses.reduce((sum, value, index) =>
+        sum + (value === scenarios[index].correct ? 1 : 0), 0);
+    }
+
+    function render() {
+      const item = scenarios[current];
+      selected = responses[current];
+      document.getElementById("progressText").textContent = `Situation ${current + 1} / ${scenarios.length}`;
+      document.getElementById("scoreText").textContent = `${score()} / ${scenarios.length}`;
+      document.getElementById("progressFill").style.width = `${((current + 1) / scenarios.length) * 100}%`;
+      document.getElementById("scenarioTag").textContent = item.tag;
+      document.getElementById("scenarioTitle").textContent = item.title;
+      document.getElementById("scenarioDescription").textContent = item.description;
+      list.innerHTML = "";
+      feedback.hidden = true;
+      feedback.innerHTML = "";
+
+      principles.forEach((principle, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "principle-option";
+        button.innerHTML = `<span class="principle-number">${String(index + 1).padStart(2, "0")}</span><span class="principle-text"></span>`;
+        button.querySelector(".principle-text").textContent = principle;
+        button.addEventListener("click", () => {
+          if (responses[current] !== null) return;
+          selected = index;
+          document.querySelectorAll(".principle-option").forEach(el => el.classList.remove("selected"));
+          button.classList.add("selected");
+          validateBtn.disabled = false;
+        });
+        list.appendChild(button);
+      });
+
+      previousBtn.disabled = current === 0;
+      if (responses[current] !== null) {
+        showFeedback(responses[current]);
+      } else {
+        validateBtn.hidden = false;
+        validateBtn.disabled = true;
+        nextBtn.hidden = true;
+      }
+    }
+
+    function showFeedback(answer) {
+      const item = scenarios[current];
+      const correct = answer === item.correct;
+      document.querySelectorAll(".principle-option").forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.correct) button.classList.add("correct");
+        if (index === answer && !correct) button.classList.add("incorrect");
+      });
+
+      feedback.hidden = false;
+      feedback.innerHTML = `
+        <div class="feedback-heading ${correct ? "is-correct" : "is-incorrect"}">
+          <span>${correct ? "✓ Bonne analyse !" : "✕ Ce n’est pas le principe attendu."}</span>
+          <span class="answer-label">Principe ${item.correct + 1}</span>
+        </div>
+        <h3>${principles[item.correct]}</h3>
+        <p>${item.explanation}</p>`;
+      validateBtn.hidden = true;
+      nextBtn.hidden = false;
+      nextBtn.textContent = current === scenarios.length - 1 ? "Voir mon bilan →" : "Situation suivante →";
+      document.getElementById("scoreText").textContent = `${score()} / ${scenarios.length}`;
+    }
+
+    validateBtn.addEventListener("click", () => {
+      if (selected === null || responses[current] !== null) return;
+      responses[current] = selected;
+      showFeedback(selected);
+    });
+
+    previousBtn.addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        render();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < scenarios.length - 1) {
+        current++;
+        render();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      document.getElementById("quizCard").hidden = true;
+      document.getElementById("principles-reminder");
+      document.getElementById("resultCard").hidden = false;
+      const total = score();
+      document.getElementById("finalScore").textContent = `${total} / ${scenarios.length}`;
+
+      let title, message, icon;
+      if (total === 7) {
+        title = "Mission accomplie !";
+        message = "Excellent : tu sais reconnaître les sept principes du test dans des situations concrètes.";
+        icon = "🏆";
+      } else if (total >= 5) {
+        title = "Très bon travail !";
+        message = "Tu identifies correctement la plupart des principes. Revois les explications des situations manquées pour consolider tes acquis.";
+        icon = "👏";
+      } else if (total >= 3) {
+        title = "Bonne progression !";
+        message = "Tu as compris plusieurs principes. Relis le rappel et recommence la mission pour mieux distinguer les situations.";
+        icon = "📘";
+      } else {
+        title = "Continue l'entraînement !";
+        message = "Prends le temps de revoir les sept principes et leurs exemples, puis recommence la mission.";
+        icon = "💪";
+      }
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("resultMessage").textContent = message;
+      document.getElementById("resultIcon").textContent = icon;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      current = 0;
+      selected = null;
+      responses.fill(null);
+      document.getElementById("resultCard").hidden = true;
+      document.getElementById("quizCard").hidden = false;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    render();
+  </script>
+</body>
+</html>

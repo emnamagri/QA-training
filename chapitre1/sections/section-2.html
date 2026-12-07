@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission QA – Objectifs du test | ISTQB</title>
+
+<link rel="stylesheet" href="./section-2.css">
+
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+<main class="container">
+
+    <div class="breadcrumb">
+        <a href="../index.html">Chapitre 1</a> / Section 2 / Objectifs du test
+    </div>
+
+    <span class="tag">ACTIVITÉ INTERACTIVE · MISSION QA</span>
+
+    <h1>Mission QA – Quel est l'objectif du test ?</h1>
+
+    <p class="intro">
+        Un test logiciel ne sert pas uniquement à trouver des anomalies.
+        Selon le contexte, il peut répondre à différents objectifs.
+        À toi de déterminer l'objectif principal de chaque mission !
+    </p>
+
+    <section class="context-card">
+        <h2>🏢 Ton environnement de travail</h2>
+
+        <p>
+            Tu viens de rejoindre l'équipe QA de <strong>ShopNow</strong>,
+            une plateforme de commerce électronique qui prépare son lancement.
+            L'équipe doit tester plusieurs fonctionnalités avant la mise
+            en production.
+        </p>
+
+        <ul class="context-list">
+            <li>Une équipe de développement travaille sur les nouvelles fonctionnalités.</li>
+            <li>Le responsable produit définit les besoins métier.</li>
+            <li>L'équipe QA analyse les exigences et prépare les tests.</li>
+            <li>La direction attend des informations fiables avant le lancement.</li>
+        </ul>
+    </section>
+
+    <section class="progress-card">
+        <div class="progress-top">
+            <span id="progressText">Mission 1 sur 8</span>
+            <span id="scoreText">Score : 0 / 8</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </section>
+
+    <section class="mission-card" id="missionCard">
+
+        <div class="mission-number" id="missionNumber">
+            MISSION 01
+        </div>
+
+        <h2 id="missionTitle"></h2>
+
+        <div class="scenario" id="scenario"></div>
+
+        <p class="question" id="question"></p>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+
+        <div class="controls">
+            <button class="secondary" onclick="resetMission()">
+                ↻ Recommencer cette mission
+            </button>
+
+            <button class="primary" id="nextButton"
+                onclick="nextMission()" disabled>
+                Mission suivante →
+            </button>
+        </div>
+
+    </section>
+
+    <section class="result-card" id="resultCard">
+
+        <h2>🏆 Mission terminée !</h2>
+
+        <p>Tu as terminé les 8 missions de ShopNow.</p>
+
+        <div class="score" id="finalScore">0 / 8</div>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <div class="result-details" id="resultDetails"></div>
+
+        <button class="primary" onclick="restartExercise()">
+            Refaire l'exercice
+        </button>
+
+    </section>
+
+    <div class="footer-nav">
+        <a href="../index.html">← Retour au chapitre 1</a>
+        <a href="section-3.html">Section suivante →</a>
+    </div>
+
+</main>
+
+<script>
+
+/* MISSIONS */
+
+const missions = [
+
+{
+    title: "Analyser les exigences avant le développement",
+
+    scenario:
+    "Avant de développer la fonctionnalité de paiement, le Product Owner rédige une User Story : « L'utilisateur doit pouvoir payer sa commande par carte bancaire ». Tu remarques que les critères d'acceptation ne précisent pas le comportement attendu lorsque le paiement est refusé.",
+
+    question:
+    "Quel est l'objectif principal du test dans cette situation ?",
+
+    options: [
+        "Évaluer les produits d'activités tels que les exigences et les User Stories.",
+        "Vérifier la conformité aux obligations légales.",
+        "Construire la confiance dans la qualité du produit.",
+        "Mesurer les performances de l'application."
+    ],
+
+    correct: 0,
+
+    explanation:
+    "L'analyse des User Stories et des critères d'acceptation permet de détecter les ambiguïtés, les omissions et les incohérences avant le développement. Les exigences sont elles-mêmes des produits d'activités qui peuvent être testés.",
+
+    objective:
+    "Évaluer les produits d'activités : exigences, User Stories, conceptions et code."
+},
+
+{
+    title: "Détecter un comportement incorrect",
+
+    scenario:
+    "Pendant un test dynamique, tu effectues une commande de 3 articles. L'application affiche un total de 250 DT alors que le calcul réel devrait donner 300 DT. Tu répètes le scénario et constates le même résultat.",
+
+    question:
+    "Quel est l'objectif principal de cette activité de test ?",
+
+    options: [
+        "Fournir des informations aux parties prenantes.",
+        "Provoquer des défaillances et trouver des défauts.",
+        "Vérifier la conformité réglementaire.",
+        "Construire la confiance dans la qualité du produit."
+    ],
+
+    correct: 1,
+
+    explanation:
+    "En exécutant le scénario, le testeur a provoqué une défaillance observable et mis en évidence un défaut potentiel dans le calcul du montant de la commande. Le test permet ainsi de révéler des problèmes dans le logiciel.",
+
+    objective:
+    "Provoquer des défaillances et trouver des défauts."
+},
+
+{
+    title: "Vérifier la couverture des tests",
+
+    scenario:
+    "L'équipe QA prépare les tests de la fonctionnalité de connexion. Les exigences prévoient trois possibilités : connexion réussie, mot de passe incorrect et compte bloqué. Le responsable QA constate que seuls les deux premiers cas sont couverts par les tests.",
+
+    question:
+    "Quel est l'objectif principal du test dans cette situation ?",
+
+    options: [
+        "Réduire le coût de développement.",
+        "Valider l'interface graphique.",
+        "Assurer la couverture requise de l'objet de test.",
+        "Vérifier les obligations contractuelles."
+    ],
+
+    correct: 2,
+
+    explanation:
+    "Le responsable QA cherche à s'assurer que tous les éléments ou scénarios exigés par le périmètre de test sont couverts. Le cas du compte bloqué manque encore dans la couverture des tests.",
+
+    objective:
+    "Assurer la couverture requise d'un objet de test."
+},
+
+{
+    title: "Réduire les risques avant le lancement",
+
+    scenario:
+    "ShopNow prévoit une forte augmentation du nombre d'utilisateurs pendant une campagne promotionnelle. Une panne du système de paiement pourrait empêcher les clients de finaliser leurs commandes et entraîner une perte importante de revenus. L'équipe décide de prioriser les tests de cette fonctionnalité.",
+
+    question:
+    "Quel est l'objectif principal de cette décision ?",
+
+    options: [
+        "Réduire le niveau de risque lié à une qualité logicielle insuffisante.",
+        "Vérifier uniquement les exigences graphiques.",
+        "Évaluer les User Stories.",
+        "Augmenter le nombre de fonctionnalités."
+    ],
+
+    correct: 0,
+
+    explanation:
+    "Le système de paiement présente un risque métier important. En donnant la priorité à ses tests, l'équipe cherche à réduire la probabilité de défaillances et leur impact sur l'activité de l'entreprise.",
+
+    objective:
+    "Réduire le niveau de risque d'une qualité logicielle insuffisante."
+},
+
+{
+    title: "Contrôler le respect des exigences",
+
+    scenario:
+    "Une exigence spécifie que le client doit recevoir un e-mail de confirmation après chaque commande validée. Tu exécutes plusieurs tests et vérifies si cet e-mail est effectivement envoyé après la validation de la commande.",
+
+    question:
+    "Quel est l'objectif principal du test ?",
+
+    options: [
+        "Construire la confiance des utilisateurs.",
+        "Provoquer des défaillances.",
+        "Fournir une estimation du budget.",
+        "Vérifier si les exigences spécifiées ont été satisfaites."
+    ],
+
+    correct: 3,
+
+    explanation:
+    "Le test compare le comportement réel de l'application avec le comportement défini dans l'exigence. Il permet de déterminer si la fonctionnalité demandée a été correctement implémentée.",
+
+    objective:
+    "Vérifier si les exigences spécifiées ont été satisfaites."
+},
+
+{
+    title: "Vérifier la conformité réglementaire",
+
+    scenario:
+    "ShopNow collecte les données personnelles de ses clients. Avant le lancement, l'équipe doit vérifier que les règles applicables à la protection des données sont respectées, notamment concernant le consentement et le traitement des informations personnelles.",
+
+    question:
+    "Quel est l'objectif principal de cette activité de test ?",
+
+    options: [
+        "Améliorer uniquement l'expérience utilisateur.",
+        "Vérifier la conformité aux exigences légales et réglementaires.",
+        "Assurer la couverture des écrans.",
+        "Provoquer des défaillances dans le panier."
+    ],
+
+    correct: 1,
+
+    explanation:
+    "Le test doit vérifier que l'objet testé respecte les exigences applicables, notamment les obligations légales et réglementaires relatives aux données personnelles.",
+
+    objective:
+    "Vérifier la conformité aux exigences contractuelles, légales et réglementaires."
+},
+
+{
+    title: "Aider la direction à prendre une décision",
+
+    scenario:
+    "À quelques jours du lancement, le directeur demande un bilan à l'équipe QA. Il souhaite connaître le nombre de tests exécutés, les anomalies ouvertes, leur gravité et les risques encore présents afin de décider si le produit peut être mis en production.",
+
+    question:
+    "Quel est l'objectif principal du travail de l'équipe QA ?",
+
+    options: [
+        "Modifier les exigences métier.",
+        "Développer de nouvelles fonctionnalités.",
+        "Fournir des informations aux parties prenantes pour leur permettre de prendre des décisions éclairées.",
+        "Remplacer les tests par une inspection visuelle."
+    ],
+
+    correct: 2,
+
+    explanation:
+    "Les résultats des tests fournissent aux parties prenantes des informations objectives sur l'état du produit, les anomalies et les risques. Ces informations facilitent une décision éclairée concernant la mise en production.",
+
+    objective:
+    "Fournir des informations aux parties prenantes pour leur permettre de prendre des décisions éclairées."
+},
+
+{
+    title: "Confirmer que le produit répond aux attentes",
+
+    scenario:
+    "La plateforme ShopNow a passé les tests fonctionnels prévus. Les représentants métier réalisent maintenant des tests d'acceptation pour vérifier que les clients peuvent rechercher des produits, commander facilement et finaliser leurs achats conformément à leurs attentes.",
+
+    question:
+    "Quel est l'objectif principal de cette activité ?",
+
+    options: [
+        "Valider que l'objet de test est complet et fonctionne comme attendu par les parties prenantes.",
+        "Vérifier uniquement la syntaxe du code.",
+        "Mesurer uniquement le nombre de défauts.",
+        "Évaluer exclusivement les documents de conception."
+    ],
+
+    correct: 0,
+
+    explanation:
+    "La validation consiste à vérifier que le produit répond aux besoins et aux attentes des parties prenantes dans son contexte d'utilisation. Elle permet également de renforcer la confiance dans la qualité du produit.",
+
+    objective:
+    "Valider que l'objet de test est complet et fonctionne comme attendu par les parties prenantes."
+}
+
+];
+
+
+/* ÉTAT DE L'EXERCICE */
+
+let currentMission = 0;
+let score = 0;
+let answered = false;
+let results = [];
+
+
+/* AFFICHER UNE MISSION */
+
+function displayMission() {
+
+    answered = false;
+
+    const mission = missions[currentMission];
+
+    document.getElementById("missionCard").style.display = "block";
+    document.getElementById("resultCard").style.display = "none";
+
+    document.getElementById("missionNumber").textContent =
+        "MISSION " + String(currentMission + 1).padStart(2, "0");
+
+    document.getElementById("missionTitle").textContent =
+        mission.title;
+
+    document.getElementById("scenario").textContent =
+        mission.scenario;
+
+    document.getElementById("question").textContent =
+        mission.question;
+
+    document.getElementById("progressText").textContent =
+        "Mission " + (currentMission + 1) + " sur " + missions.length;
+
+    document.getElementById("scoreText").textContent =
+        "Score : " + score + " / " + missions.length;
+
+    document.getElementById("progressBar").style.width =
+        ((currentMission) / missions.length * 100) + "%";
+
+    document.getElementById("feedback").className = "feedback";
+
+    document.getElementById("feedback").innerHTML = "";
+
+    document.getElementById("nextButton").disabled = true;
+
+    document.getElementById("nextButton").textContent =
+        currentMission === missions.length - 1
+        ? "Voir mon résultat →"
+        : "Mission suivante →";
+
+    const optionsContainer = document.getElementById("options");
+
+    optionsContainer.innerHTML = "";
+
+    mission.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        button.innerHTML = `
+            <span class="option-letter">${String.fromCharCode(65 + index)}</span>
+            <span>${option}</span>
+        `;
+
+        button.addEventListener("click", () => checkAnswer(index));
+
+        optionsContainer.appendChild(button);
+
+    });
+
+}
+
+
+/* VÉRIFIER LA RÉPONSE */
+
+function checkAnswer(selectedIndex) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const mission = missions[currentMission];
+
+    const correct = selectedIndex === mission.correct;
+
+    if (correct) {
+        score++;
+    }
+
+    results.push({
+        title: mission.title,
+        correct: correct
+    });
+
+    const options =
+        document.querySelectorAll(".option");
+
+    options.forEach((option, index) => {
+
+        option.disabled = true;
+
+        if (index === mission.correct) {
+            option.classList.add("correct");
+        }
+
+        if (index === selectedIndex && !correct) {
+            option.classList.add("incorrect");
+        }
+
+    });
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.className =
+        correct ? "feedback success" : "feedback error";
+
+    feedback.innerHTML = `
+        <strong>
+            ${correct ? "✓ Bonne réponse !" : "✗ Ce n'est pas la bonne réponse."}
+        </strong>
+
+        <p>${mission.explanation}</p>
+
+        <div class="objective-label">
+            Objectif : ${mission.objective}
+        </div>
+    `;
+
+    document.getElementById("scoreText").textContent =
+        "Score : " + score + " / " + missions.length;
+
+    document.getElementById("nextButton").disabled = false;
+
+}
+
+
+/* PASSER À LA MISSION SUIVANTE */
+
+function nextMission() {
+
+    if (!answered) return;
+
+    currentMission++;
+
+    if (currentMission >= missions.length) {
+        showFinalResult();
+        return;
+    }
+
+    displayMission();
+
+}
+
+
+/* AFFICHER LE RÉSULTAT FINAL */
+
+function showFinalResult() {
+
+    document.getElementById("missionCard").style.display = "none";
+
+    document.getElementById("resultCard").style.display = "block";
+
+    document.getElementById("progressBar").style.width = "100%";
+
+    document.getElementById("progressText").textContent =
+        "8 missions terminées";
+
+    document.getElementById("scoreText").textContent =
+        "Score final : " + score + " / " + missions.length;
+
+    document.getElementById("finalScore").textContent =
+        score + " / " + missions.length;
+
+    let message = "";
+
+    if (score === 8) {
+        message = "Excellent ! Tu maîtrises les objectifs du test.";
+    } else if (score >= 6) {
+        message = "Très bon travail ! Tu as bien compris la majorité des objectifs.";
+    } else if (score >= 4) {
+        message = "Bon début ! Révise les explications pour consolider tes connaissances.";
+    } else {
+        message = "Continue à t'entraîner ! Reprends les notions et essaie à nouveau.";
+    }
+
+    document.getElementById("resultMessage").textContent = message;
+
+    const details = document.getElementById("resultDetails");
+
+    details.innerHTML = "<strong>Récapitulatif de tes missions :</strong><br><br>";
+
+    results.forEach((result, index) => {
+
+        const line = document.createElement("p");
+
+        line.style.marginBottom = "8px";
+
+        line.textContent =
+            (result.correct ? "✓ " : "✗ ") +
+            "Mission " + (index + 1) + " : " + result.title;
+
+        details.appendChild(line);
+
+    });
+
+}
+
+
+/* RECOMMENCER UNE MISSION */
+
+function resetMission() {
+
+    if (!answered) {
+        displayMission();
+        return;
+    }
+
+    if (results.length > currentMission) {
+        if (results[currentMission].correct) {
+            score--;
+        }
+
+        results.splice(currentMission, 1);
+    }
+
+    displayMission();
+
+}
+
+
+/* RECOMMENCER TOUT L'EXERCICE */
+
+function restartExercise() {
+
+    currentMission = 0;
+    score = 0;
+    answered = false;
+    results = [];
+
+    displayMission();
+
+}
+
+
+/* INITIALISATION */
+
+displayMission();
+
+</script>
+
+</body>
+</html>

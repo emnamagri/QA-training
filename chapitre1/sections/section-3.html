@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section 3 — Mission QA : Testing, Debugging, Verification et Validation</title>
+  <link rel="stylesheet" href="./section-3.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+  <main class="page-container">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">SECTION 3 · MISE EN SITUATION PROFESSIONNELLE</span>
+        <h1>Mission QA : de la détection d'une anomalie à sa résolution</h1>
+        <p>Intègre une équipe QA, teste une fonctionnalité, signale une anomalie et collabore avec le développeur jusqu'à sa correction.</p>
+        <div class="hero-tags">
+          <span>Exercice pratique</span><span>Niveau K2</span><span>Testing &amp; Debugging</span>
+        </div>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="screen-card">
+          <div class="screen-top"><i></i><i></i><i></i><span>Équipe projet · QA</span></div>
+          <div class="screen-body">
+            <div class="screen-line long"></div><div class="screen-line medium"></div>
+            <div class="screen-check"><b>✓</b><span>Test exécuté</span></div>
+            <div class="screen-alert"><b>!</b><span>Anomalie détectée</span></div>
+            <div class="screen-line short"></div>
+          </div>
+        </div>
+        <div class="floating-badge">QA</div>
+      </div>
+    </section>
+
+    <section class="context-panel">
+      <div class="context-icon">⌘</div>
+      <div>
+        <h2>Contexte professionnel</h2>
+        <p>Tu viens d'intégrer une équipe QA qui travaille sur une plateforme e-commerce. Une nouvelle fonctionnalité de gestion des coupons de réduction vient d'être livrée par l'équipe de développement.</p>
+        <p>Le Product Owner demande à l'équipe de vérifier que la fonctionnalité fonctionne correctement avant sa mise en production.</p>
+      </div>
+    </section>
+
+    <div class="progress-wrap">
+      <div class="progress-heading"><span>Progression de ta mission</span><strong id="progressText">0 / 6 missions terminées</strong></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <section class="mission-section" id="mission1">
+      <div class="section-heading">
+        <span class="section-number">01</span>
+        <div><span class="section-kicker">ANALYSE DES EXIGENCES</span><h2>Comprendre le besoin : Verification ou Validation ?</h2></div>
+      </div>
+      <p class="section-intro">Avant de tester, tu reçois les exigences fonctionnelles de la nouvelle fonctionnalité.</p>
+      <div class="requirements-card">
+        <div class="card-title"><span class="small-icon">▤</span><div><h3>Spécifications fonctionnelles</h3><p>Extrait des exigences du projet e-commerce</p></div></div>
+        <div class="requirement-list">
+          <div><b>REQ-01</b><span>Le client peut ajouter un ordinateur portable au panier.</span></div>
+          <div><b>REQ-02</b><span>Le client peut appliquer un coupon de réduction valide de 10 %.</span></div>
+          <div><b>REQ-03</b><span>Le montant de la réduction doit être déduit du prix initial.</span></div>
+          <div><b>REQ-04</b><span>Le total affiché doit inclure la réduction et les taxes applicables.</span></div>
+          <div><b>REQ-05</b><span>Un coupon invalide doit être refusé avec un message explicatif.</span></div>
+        </div>
+      </div>
+      <div class="task-box">
+        <div class="task-heading"><span>🎯</span><div><h3>Mission du testeur</h3><p>Classe chaque activité selon son objectif.</p></div></div>
+        <div id="verificationQuiz" class="quiz-list">
+          <div class="quiz-item" data-answer="Verification">
+            <p><b>1.</b> Comparer le calcul de la réduction avec REQ-03.</p>
+            <div class="choice-row"><label><input type="radio" name="v1" value="Verification"> Verification</label><label><input type="radio" name="v1" value="Validation"> Validation</label></div>
+            <div class="feedback"></div>
+          </div>
+          <div class="quiz-item" data-answer="Verification">
+            <p><b>2.</b> Contrôler le message d'erreur par rapport à REQ-05.</p>
+            <div class="choice-row"><label><input type="radio" name="v2" value="Verification"> Verification</label><label><input type="radio" name="v2" value="Validation"> Validation</label></div>
+            <div class="feedback"></div>
+          </div>
+          <div class="quiz-item" data-answer="Validation">
+            <p><b>3.</b> Demander à un utilisateur si le parcours d'achat répond à son besoin.</p>
+            <div class="choice-row"><label><input type="radio" name="v3" value="Verification"> Verification</label><label><input type="radio" name="v3" value="Validation"> Validation</label></div>
+            <div class="feedback"></div>
+          </div>
+          <div class="quiz-item" data-answer="Validation">
+            <p><b>4.</b> Vérifier si le montant affiché correspond à ce que le client s'attend à payer.</p>
+            <div class="choice-row"><label><input type="radio" name="v4" value="Verification"> Verification</label><label><input type="radio" name="v4" value="Validation"> Validation</label></div>
+            <div class="feedback"></div>
+          </div>
+        </div>
+        <button class="primary-btn" id="checkVerification">Vérifier mes réponses</button>
+        <p class="result-message" id="verificationResult" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="mission-section" id="mission2">
+      <div class="section-heading">
+        <span class="section-number">02</span>
+        <div><span class="section-kicker">EXÉCUTION DES TESTS</span><h2>Tester comme un vrai QA</h2></div>
+      </div>
+      <p class="section-intro">Le développeur annonce que la fonctionnalité est prête pour les tests. Tu prépares les données et exécutes le scénario.</p>
+      <div class="two-column">
+        <div class="data-card">
+          <div class="card-title"><span class="small-icon">🛒</span><div><h3>Données de test</h3><p>Panier du client</p></div></div>
+          <div class="product-line"><div class="product-thumb">💻</div><div><b>Ordinateur portable</b><small>Produit disponible</small></div></div>
+          <div class="price-row"><span>Prix initial</span><b>1 000 DT</b></div>
+          <div class="price-row"><span>Coupon</span><b class="coupon">PROMO10</b></div>
+          <div class="price-row"><span>Réduction attendue</span><b class="positive">−100 DT</b></div>
+          <div class="price-total"><span>Total attendu</span><strong>900 DT</strong></div>
+        </div>
+        <div class="scenario-card">
+          <div class="card-title"><span class="small-icon">☷</span><div><h3>Scénario de test</h3><p>À exécuter dans l'application</p></div></div>
+          <ol class="steps-list">
+            <li>Se connecter à la plateforme.</li>
+            <li>Ajouter un ordinateur portable au panier.</li>
+            <li>Saisir le coupon <code>PROMO10</code>.</li>
+            <li>Cliquer sur « Appliquer ».</li>
+            <li>Cliquer sur « Commander ».</li>
+            <li>Vérifier le montant final.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="failure-card">
+        <div class="failure-top"><span class="status-pill fail">ÉCHEC DU TEST · FAIL</span><span class="muted">Résultat observé</span></div>
+        <div class="failure-values"><div><small>Prix initial</small><b>1 000 DT</b></div><div><small>Réduction appliquée</small><b class="negative">0 DT</b></div><div class="actual-total"><small>Total affiché</small><b>1 000 DT</b></div></div>
+        <p>Le coupon semble accepté, mais la réduction n'est pas appliquée au total de la commande.</p>
+      </div>
+
+      <div class="task-box">
+        <div class="task-heading"><span>📝</span><div><h3>Créer un rapport d'anomalie (Bug Report)</h3><p>Rédige un rapport clair et exploitable par l'équipe de développement, comme dans Jira, Xray ou Zephyr.</p></div></div>
+        <div class="form-grid">
+          <label class="field full">Titre de l'anomalie<input id="bugTitle" value="La réduction du coupon PROMO10 n'est pas appliquée au total de la commande"></label>
+          <fieldset class="field full severity-field"><legend>Gravité (Severity)</legend><label><input type="radio" name="severity" value="Minor"> Minor</label><label><input type="radio" name="severity" value="Major" checked> Major</label><label><input type="radio" name="severity" value="Critical"> Critical</label></fieldset>
+          <label class="field">Résultat attendu<textarea id="expected" rows="3">Le total doit être de 900 DT après application de la réduction de 10 %.</textarea></label>
+          <label class="field">Résultat réel<textarea id="actual" rows="3">Le total affiché reste à 1 000 DT malgré l'acceptation du coupon.</textarea></label>
+          <label class="field full">Preuves / éléments à joindre<textarea id="evidence" rows="2">Capture d'écran du panier et de la commande montrant le total de 1 000 DT.</textarea></label>
+        </div>
+        <button class="primary-btn" id="copyBug">Copier le rapport d'anomalie</button>
+        <span class="inline-feedback" id="copyFeedback" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="mission-section" id="mission3">
+      <div class="section-heading">
+        <span class="section-number">03</span>
+        <div><span class="section-kicker">COLLABORATION AVEC LE DÉVELOPPEUR</span><h2>Passage au développeur : Débogage</h2></div>
+      </div>
+      <div class="notice-box"><b>À retenir :</b> le testeur signale l'échec et fournit les informations nécessaires. Le développeur prend en charge le Débogage pour trouver et corriger la cause du défaut.</div>
+      <div class="debug-steps">
+        <article class="debug-step"><span class="debug-number">1</span><div><h3>Reproduction de l'échec</h3><p>Le développeur reprend les mêmes étapes que le testeur :</p><ul><li>Se connecter.</li><li>Ajouter le produit.</li><li>Appliquer PROMO10.</li><li>Vérifier le total.</li></ul><span class="status-pill fail">L'échec est reproduit</span></div></article>
+        <article class="debug-step"><span class="debug-number">2</span><div><h3>Diagnostic : localiser le défaut</h3><p>Le développeur examine le code et découvre une erreur dans le calcul de la réduction.</p><div class="code-comparison"><div><small>Code incorrect</small><pre><code>const total = price;</code></pre></div><div><small>Code corrigé</small><pre><code>const discount = price * 0.10;
+const total = price - discount;</code></pre></div></div><span class="status-pill pass">Cause identifiée</span></div></article>
+        <article class="debug-step"><span class="debug-number">3</span><div><h3>Correction du défaut</h3><p>Le développeur corrige le calcul, puis réalise un test unitaire sur le composant affecté.</p><span class="status-pill pass">Correction effectuée</span></div></article>
+      </div>
+      <div class="task-box">
+        <div class="task-heading"><span>👥</span><div><h3>Qui est responsable ?</h3><p>Associe chaque activité au bon rôle dans l'équipe.</p></div></div>
+        <div class="quiz-list" id="rolesQuiz">
+          <div class="quiz-item" data-answer="Testeur"><p><b>1.</b> Exécuter le scénario de test et détecter l'échec.</p><div class="choice-row"><label><input type="radio" name="r1" value="Testeur"> Testeur</label><label><input type="radio" name="r1" value="Développeur"> Développeur</label></div><div class="feedback"></div></div>
+          <div class="quiz-item" data-answer="Développeur"><p><b>2.</b> Reproduire l'échec et localiser le défaut dans le code.</p><div class="choice-row"><label><input type="radio" name="r2" value="Testeur"> Testeur</label><label><input type="radio" name="r2" value="Développeur"> Développeur</label></div><div class="feedback"></div></div>
+          <div class="quiz-item" data-answer="Développeur"><p><b>3.</b> Corriger le code et effectuer un test unitaire du composant concerné.</p><div class="choice-row"><label><input type="radio" name="r3" value="Testeur"> Testeur</label><label><input type="radio" name="r3" value="Développeur"> Développeur</label></div><div class="feedback"></div></div>
+          <div class="quiz-item" data-answer="Testeur"><p><b>4.</b> Vérifier que la correction résout l'anomalie.</p><div class="choice-row"><label><input type="radio" name="r4" value="Testeur"> Testeur</label><label><input type="radio" name="r4" value="Développeur"> Développeur</label></div><div class="feedback"></div></div>
+        </div>
+        <button class="primary-btn" id="checkRoles">Vérifier les rôles</button>
+        <p class="result-message" id="rolesResult" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="mission-section" id="mission4">
+      <div class="section-heading"><span class="section-number">04</span><div><span class="section-kicker">APRÈS LA CORRECTION</span><h2>Test de confirmation : vérifier la correction</h2></div></div>
+      <p class="section-intro">Le développeur annonce que le défaut est corrigé et déplace l'anomalie vers le statut « Ready for Retest ». Le testeur reprend le scénario initial.</p>
+      <div class="table-wrap"><table><thead><tr><th>Étape</th><th>Résultat attendu</th><th>Résultat obtenu</th></tr></thead><tbody><tr><td>Appliquer PROMO10</td><td>Coupon accepté</td><td><span class="status-pill pass">✓ OK</span></td></tr><tr><td>Calculer la réduction</td><td>100 DT</td><td><span class="status-pill pass">✓ OK</span></td></tr><tr><td>Afficher le total</td><td>900 DT</td><td><span class="status-pill pass">✓ OK</span></td></tr></tbody></table></div>
+      <div class="success-banner"><span>✓</span><div><b>Test de confirmation : PASS</b><p>Le testeur confirme que le défaut signalé a été corrigé.</p></div></div>
+      <div class="question-card"><h3>Pourquoi le testeur doit-il refaire le test initial ?</h3><p>Choisis la meilleure réponse.</p><div class="choice-stack" id="confirmationChoices"><label><input type="radio" name="confirmation" value="a"> Pour vérifier toutes les fonctionnalités de l'application.</label><label><input type="radio" name="confirmation" value="b"> Pour confirmer que la correction a bien résolu le défaut signalé.</label><label><input type="radio" name="confirmation" value="c"> Pour rechercher la cause technique du défaut dans le code.</label></div><button class="secondary-btn" id="checkConfirmation">Valider ma réponse</button><p class="result-message" id="confirmationResult" aria-live="polite"></p></div>
+    </section>
+
+    <section class="mission-section" id="mission5">
+      <div class="section-heading"><span class="section-number">05</span><div><span class="section-kicker">VÉRIFICATION DES EFFETS DE BORD</span><h2>Test de régression : vérifier les autres fonctionnalités</h2></div></div>
+      <p class="section-intro">La correction fonctionne, mais est-ce que les autres fonctionnalités fonctionnent toujours ? Le testeur exécute des tests supplémentaires pour vérifier que la modification n'a pas introduit de nouveaux défauts.</p>
+      <div class="regression-list">
+        <label><input type="checkbox" class="regression-check"> <span><b>Appliquer un coupon de 20 %</b><small>La réduction doit être calculée correctement.</small></span></label>
+        <label><input type="checkbox" class="regression-check"> <span><b>Commander sans coupon</b><small>Le prix initial doit être conservé.</small></span></label>
+        <label><input type="checkbox" class="regression-check"> <span><b>Appliquer un coupon invalide</b><small>Le coupon doit être refusé avec un message explicatif.</small></span></label>
+        <label><input type="checkbox" class="regression-check"> <span><b>Appliquer deux coupons</b><small>La combinaison doit être refusée si elle n'est pas autorisée.</small></span></label>
+        <label><input type="checkbox" class="regression-check"> <span><b>Vérifier les taxes</b><small>Les taxes doivent être calculées correctement.</small></span></label>
+      </div>
+      <div class="task-box compact-task"><div class="task-heading"><span>💡</span><div><h3>À retenir : quelle est la différence ?</h3><p>Ces deux activités ont des objectifs différents.</p></div></div><div class="comparison-grid"><div><span class="comparison-label blue-label">CONFIRMATION TESTING</span><h3>Le défaut corrigé a-t-il disparu ?</h3><p>On réexécute le test qui avait échoué afin de confirmer la correction.</p></div><div><span class="comparison-label purple-label">REGRESSION TESTING</span><h3>La correction a-t-elle cassé autre chose ?</h3><p>On teste les zones impactées ou liées pour détecter d'éventuels effets de bord.</p></div></div></div>
+    </section>
+
+    <section class="mission-section" id="mission6">
+      <div class="section-heading"><span class="section-number">06</span><div><span class="section-kicker">SYNTHÈSE ET PRISE DE DÉCISION</span><h2>Challenge final : anomalie ou besoin utilisateur ?</h2></div></div>
+      <p class="section-intro">Analyse les deux situations et détermine si elles concernent principalement la Verification ou la Validation.</p>
+      <div class="situation-grid">
+        <article class="situation-card"><span class="situation-tag">SITUATION A</span><p>Le cahier des charges indique que le coupon doit appliquer une réduction de 10 %, mais l'application affiche le prix initial.</p><div class="choice-stack"><label><input type="radio" name="situationA" value="Verification"> Verification</label><label><input type="radio" name="situationA" value="Validation"> Validation</label></div><p class="feedback" id="feedbackA"></p></article>
+        <article class="situation-card"><span class="situation-tag">SITUATION B</span><p>Toutes les exigences sont respectées, mais les utilisateurs trouvent que le parcours pour appliquer un coupon est trop compliqué.</p><div class="choice-stack"><label><input type="radio" name="situationB" value="Verification"> Verification</label><label><input type="radio" name="situationB" value="Validation"> Validation</label></div><p class="feedback" id="feedbackB"></p></article>
+      </div>
+      <button class="primary-btn" id="checkFinal">Vérifier le challenge final</button>
+      <div class="final-result" id="finalResult" aria-live="polite"></div>
+    </section>
+
+    <section class="takeaway">
+      <div class="takeaway-icon">✓</div><div><span class="section-kicker">MISSION TERMINÉE</span><h2>Ce que tu dois retenir</h2><p>Tu viens de simuler le cycle de travail d'une équipe QA, depuis l'analyse des exigences jusqu'à la vérification de la correction.</p><div class="takeaway-grid"><div><b>Testing</b><span>Exécuter les tests et détecter les défaillances.</span></div><div><b>Debugging</b><span>Reproduire, diagnostiquer et corriger le défaut.</span></div><div><b>Confirmation Testing</b><span>Confirmer que le défaut corrigé ne se reproduit plus.</span></div><div><b>Regression Testing</b><span>Vérifier que la correction n'a pas affecté d'autres fonctionnalités.</span></div><div><b>Verification</b><span>Vérifier la conformité aux exigences spécifiées.</span></div><div><b>Validation</b><span>Vérifier que le produit répond aux besoins des utilisateurs.</span></div></div></div>
+    </section>
+
+    <footer class="page-footer"><a href="../index.html">← Retour au chapitre 1</a><span>ISTQB® Certified Tester · Foundation Level V4.0.1</span></footer>
+  </main>
+
+  <script>
+    const completed = new Set();
+    function markMission(id) {
+      completed.add(id);
+      document.querySelectorAll('.section-number').forEach((el, index) => {
+        if (completed.has(index + 1)) el.classList.add('completed');
+      });
+      document.getElementById('progressText').textContent = `${completed.size} / 6 missions terminées`;
+      document.getElementById('progressFill').style.width = `${completed.size / 6 * 100}%`;
+    }
+    function gradeQuiz(containerId, resultId, missionId) {
+      const items = [...document.querySelectorAll(`#${containerId} .quiz-item`)];
+      let score = 0;
+      let answered = 0;
+      items.forEach((item, index) => {
+        const selected = item.querySelector('input:checked');
+        const feedback = item.querySelector('.feedback');
+        if (!selected) { feedback.textContent = 'Choisis une réponse.'; feedback.className = 'feedback incorrect'; return; }
+        answered++;
+        const correct = selected.value === item.dataset.answer;
+        if (correct) score++;
+        feedback.textContent = correct ? 'Bonne réponse !' : `Réponse attendue : ${item.dataset.answer}.`;
+        feedback.className = `feedback ${correct ? 'correct' : 'incorrect'}`;
+      });
+      const result = document.getElementById(resultId);
+      result.textContent = `Résultat : ${score} / ${items.length} bonne(s) réponse(s).`;
+      result.className = `result-message ${score === items.length ? 'correct' : 'incorrect'}`;
+      if (score === items.length && answered === items.length) markMission(missionId);
+    }
+    document.getElementById('checkVerification').addEventListener('click', () => gradeQuiz('verificationQuiz', 'verificationResult', 1));
+    document.getElementById('checkRoles').addEventListener('click', () => gradeQuiz('rolesQuiz', 'rolesResult', 3));
+
+    document.getElementById('copyBug').addEventListener('click', async () => {
+      const severity = document.querySelector('input[name="severity"]:checked')?.value || 'Non précisée';
+      const report = `RAPPORT D'ANOMALIE\nTitre : ${document.getElementById('bugTitle').value}\nGravité : ${severity}\nRésultat attendu : ${document.getElementById('expected').value}\nRésultat réel : ${document.getElementById('actual').value}\nPreuves : ${document.getElementById('evidence').value}`;
+      try {
+        await navigator.clipboard.writeText(report);
+        document.getElementById('copyFeedback').textContent = 'Rapport copié !';
+        markMission(2);
+      } catch {
+        const area = document.createElement('textarea'); area.value = report; document.body.appendChild(area); area.select();
+        document.execCommand('copy'); area.remove();
+        document.getElementById('copyFeedback').textContent = 'Rapport copié !';
+        markMission(2);
+      }
+    });
+
+    document.getElementById('checkConfirmation').addEventListener('click', () => {
+      const selected = document.querySelector('input[name="confirmation"]:checked');
+      const result = document.getElementById('confirmationResult');
+      if (!selected) { result.textContent = 'Sélectionne une réponse.'; result.className = 'result-message incorrect'; return; }
+      const correct = selected.value === 'b';
+      result.textContent = correct ? 'Exact ! Le testeur confirme que le défaut signalé a bien été corrigé.' : 'Pas tout à fait. Le Confirmation Testing vérifie la correction du défaut signalé.';
+      result.className = `result-message ${correct ? 'correct' : 'incorrect'}`;
+      if (correct) markMission(4);
+    });
+
+    document.querySelectorAll('.regression-check').forEach(input => input.addEventListener('change', () => {
+      if ([...document.querySelectorAll('.regression-check')].every(item => item.checked)) markMission(5);
+    }));
+
+    document.getElementById('checkFinal').addEventListener('click', () => {
+      const a = document.querySelector('input[name="situationA"]:checked');
+      const b = document.querySelector('input[name="situationB"]:checked');
+      const fa = document.getElementById('feedbackA');
+      const fb = document.getElementById('feedbackB');
+      if (!a || !b) {
+        document.getElementById('finalResult').textContent = 'Réponds aux deux situations avant de vérifier.';
+        return;
+      }
+      const ca = a.value === 'Verification', cb = b.value === 'Validation';
+      fa.textContent = ca ? 'Correct : une exigence spécifiée n’est pas respectée.' : 'Réponse attendue : Verification. Il faut comparer le résultat à l’exigence.';
+      fa.className = `feedback ${ca ? 'correct' : 'incorrect'}`;
+      fb.textContent = cb ? 'Correct : il faut évaluer si le produit répond au besoin des utilisateurs.' : 'Réponse attendue : Validation. Le sujet concerne le besoin réel des utilisateurs.';
+      fb.className = `feedback ${cb ? 'correct' : 'incorrect'}`;
+      const score = Number(ca) + Number(cb);
+      document.getElementById('finalResult').textContent = `Résultat : ${score} / 2. ${score === 2 ? 'Bravo, mission accomplie !' : 'Relis les explications puis réessaie.'}`;
+      if (score === 2) markMission(6);
+    });
+  </script>
+</body>
+</html>

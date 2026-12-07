@@ -1,0 +1,1204 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Section 14 – Compétences et bonnes pratiques en test | ISTQB</title>
+  <link rel="stylesheet" href="./section-14.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+<main class="container">
+
+  <!-- INTRODUCTION -->
+
+  <section class="hero">
+    <span class="eyebrow">COMPÉTENCE 5 · MISSION PRATIQUE</span>
+
+    <h1>Dans la peau d'un testeur professionnel</h1>
+
+    <p>
+      Une banque prépare une nouvelle version de son application mobile.
+      Tu rejoins l'équipe QA pour tester les virements bancaires,
+      collaborer avec les développeurs et contribuer à la qualité du produit.
+    </p>
+
+    <div class="meta">
+      <span>⏱ 20–25 min</span>
+      <span>5 missions</span>
+      <span>Compétences et bonnes pratiques</span>
+    </div>
+  </section>
+
+
+  <!-- ETUDE DE CAS -->
+
+  <section class="brief card">
+
+    <div class="section-kicker">ÉTUDE DE CAS</div>
+
+    <h2>🏦 BankPlus – Application bancaire</h2>
+
+    <p>
+      BankPlus permet aux clients de consulter leur solde,
+      effectuer des virements, gérer leurs bénéficiaires et
+      consulter leur historique de transactions.
+
+      Une nouvelle version doit être livrée prochainement.
+      L'équipe est composée de testeurs, de développeurs,
+      d'un responsable produit et de représentants métier.
+    </p>
+
+    <div class="facts">
+      <div>
+        <small>Équipe</small>
+        <strong>2 testeurs, 3 développeurs</strong>
+      </div>
+
+      <div>
+        <small>Fonctionnalité critique</small>
+        <strong>Virement bancaire</strong>
+      </div>
+
+      <div>
+        <small>Environnement</small>
+        <strong>Application mobile et Web</strong>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- PROGRESSION -->
+
+  <div class="progress-wrap">
+
+    <div class="progress-label">
+      <span id="progressText">Mission 1 sur 5</span>
+      <span id="progressPercent">0 %</span>
+    </div>
+
+    <div class="progress">
+      <span id="progressBar"></span>
+    </div>
+
+  </div>
+
+
+  <!-- MISSION 1 -->
+
+  <section class="mission card active" id="mission1">
+
+    <div class="section-kicker">MISSION 1 · FL-1.5.1</div>
+
+    <h2>Identifie les compétences essentielles du testeur</h2>
+
+    <p>
+      Tu participes aux tests de l'application BankPlus.
+      Chaque situation nécessite une compétence particulière.
+      Identifie la compétence principalement utilisée.
+    </p>
+
+    <div id="skillQuestions" class="question-list"></div>
+
+    <button class="primary" onclick="checkSkills()">
+      Vérifier mes réponses
+    </button>
+
+    <div id="skillFeedback" class="feedback" aria-live="polite"></div>
+
+  </section>
+
+
+  <!-- MISSION 2 -->
+
+  <section class="mission card" id="mission2">
+
+    <div class="section-kicker">MISSION 2 · FL-1.5.1</div>
+
+    <h2>Communiquer un défaut sans créer de conflit</h2>
+
+    <p>
+      Un testeur est souvent le porteur de mauvaises nouvelles.
+      Certains développeurs peuvent mal réagir lorsqu'un défaut
+      est signalé, notamment à cause du biais de confirmation.
+      À toi de choisir la meilleure manière de communiquer.
+    </p>
+
+    <div class="alert">
+      <strong>Contexte :</strong>
+      Tu découvres qu'un virement de 1 500 € est accepté alors
+      que le solde disponible du client est de seulement 1 000 €.
+      Le développeur affirme que la fonctionnalité fonctionne correctement.
+    </div>
+
+    <div id="communicationQuestions" class="question-list"></div>
+
+    <button class="primary" onclick="checkCommunication()">
+      Valider mes décisions
+    </button>
+
+    <div id="communicationFeedback" class="feedback" aria-live="polite"></div>
+
+  </section>
+
+
+  <!-- MISSION 3 -->
+
+  <section class="mission card" id="mission3">
+
+    <div class="section-kicker">MISSION 3 · FL-1.5.2</div>
+
+    <h2>Construis une équipe orientée qualité</h2>
+
+    <p>
+      BankPlus adopte une approche d'équipe intégrée
+      (Whole Team Approach).
+      Les testeurs, développeurs et représentants métier
+      doivent collaborer pour atteindre les objectifs de qualité.
+    </p>
+
+    <div class="alert">
+      <strong>Rappel :</strong>
+      Dans cette approche, chaque membre possédant les compétences
+      nécessaires peut contribuer aux différentes tâches.
+      La qualité est une responsabilité partagée.
+    </div>
+
+    <div id="teamQuestions" class="question-list"></div>
+
+    <button class="primary" onclick="checkTeam()">
+      Vérifier mes choix
+    </button>
+
+    <div id="teamFeedback" class="feedback" aria-live="polite"></div>
+
+  </section>
+
+
+  <!-- MISSION 4 -->
+
+  <section class="mission card" id="mission4">
+
+    <div class="section-kicker">MISSION 4 · FL-1.5.3</div>
+
+    <h2>Choisis le bon niveau d'indépendance</h2>
+
+    <p>
+      Différentes personnes peuvent tester un produit logiciel.
+      Leur niveau d'indépendance dépend de leur relation avec
+      l'auteur du produit de travail.
+    </p>
+
+    <div class="alert">
+      <strong>Les quatre niveaux à connaître :</strong>
+      <ul>
+        <li>Aucune indépendance</li>
+        <li>Faible indépendance</li>
+        <li>Forte indépendance</li>
+        <li>Très forte indépendance</li>
+      </ul>
+    </div>
+
+    <div id="independenceQuestions" class="question-list"></div>
+
+    <button class="primary" onclick="checkIndependence()">
+      Vérifier mes associations
+    </button>
+
+    <div id="independenceFeedback" class="feedback" aria-live="polite"></div>
+
+  </section>
+
+
+  <!-- MISSION 5 -->
+
+  <section class="mission card" id="mission5">
+
+    <div class="section-kicker">MISSION 5 · DÉCISION PROFESSIONNELLE</div>
+
+    <h2>Quelle approche choisir pour BankPlus ?</h2>
+
+    <p>
+      Tu dois conseiller le responsable du projet.
+      Plusieurs situations nécessitent de trouver un équilibre
+      entre collaboration et indépendance des tests.
+    </p>
+
+    <div class="alert">
+      <strong>Situation :</strong>
+
+      BankPlus développe une fonctionnalité de transfert d'argent
+      utilisée par plusieurs milliers de clients.
+
+      L'équipe travaille en Agile et les testeurs collaborent
+      quotidiennement avec les développeurs.
+
+      Cependant, une nouvelle fonctionnalité concerne également
+      un système bancaire critique pour lequel un niveau élevé
+      d'indépendance des tests est exigé.
+    </div>
+
+    <p>
+      <strong>
+        Quelle recommandation est la plus appropriée ?
+      </strong>
+    </p>
+
+    <div id="finalOptions" class="options"></div>
+
+    <button class="primary" onclick="checkFinalDecision()">
+      Soumettre ma décision
+    </button>
+
+    <div id="finalFeedback" class="feedback" aria-live="polite"></div>
+
+  </section>
+
+
+  <!-- RESULTAT FINAL -->
+
+  <section class="result card" id="finalResult" hidden>
+
+    <div class="result-icon">🏁</div>
+
+    <div class="section-kicker">MISSION TERMINÉE</div>
+
+    <h2>Ton bilan de testeur</h2>
+
+    <p id="finalScore"></p>
+
+    <p id="finalMessage"></p>
+
+    <button class="primary" onclick="restart()">
+      Recommencer la mission
+    </button>
+
+  </section>
+
+
+  <!-- NAVIGATION -->
+
+  <nav class="mission-nav">
+
+    <button class="secondary" id="prevBtn" onclick="move(-1)" disabled>
+      ← Précédent
+    </button>
+
+    <span id="stepLabel">1 / 5</span>
+
+    <button class="primary" id="nextBtn" onclick="move(1)" disabled>
+      Mission suivante →
+    </button>
+
+  </nav>
+
+</main>
+
+<footer>
+  ISTQB® Foundation Level · V4.0.1 · Compétence 5
+</footer>
+
+
+<script>
+
+// ==================================================
+// MISSION 1 : COMPÉTENCES ESSENTIELLES
+// FL-1.5.1
+// ==================================================
+
+const skills = [
+
+  {
+    q: "Le testeur utilise la technique d'analyse des valeurs limites pour tester le montant d'un virement. Il vérifie notamment les valeurs 0 €, 1 €, 10 000 € et 10 001 €.",
+
+    a: "Connaissances en test",
+
+    why: "Les connaissances en test permettent de choisir et d'appliquer des techniques de test adaptées, comme l'analyse des valeurs limites, afin d'améliorer l'efficacité des tests."
+  },
+
+  {
+    q: "En testant un virement, le testeur remarque que le solde du compte diminue deux fois lorsque le bouton « Transférer » est cliqué deux fois. Il examine attentivement le comportement et signale le défaut.",
+
+    a: "Minutie, rigueur et attention aux détails",
+
+    why: "La minutie, la rigueur, la curiosité et l'attention aux détails permettent de détecter des défauts, notamment ceux qui sont difficiles à identifier."
+  },
+
+  {
+    q: "Le testeur explique clairement au développeur qu'un virement supérieur au solde disponible est accepté. Il écoute également les explications du développeur pour comprendre le problème.",
+
+    a: "Compétences en communication",
+
+    why: "La communication, l'écoute active et l'esprit d'équipe permettent de transmettre les informations efficacement et de collaborer avec les différentes parties prenantes."
+  },
+
+  {
+    q: "Le testeur se demande : « Que se passe-t-il si la connexion Internet est interrompue pendant un virement ? » Il imagine ce scénario et découvre que le virement peut être effectué deux fois.",
+
+    a: "Pensée analytique, critique et créativité",
+
+    why: "La pensée analytique, la pensée critique et la créativité permettent d'examiner différentes situations, de remettre en question les hypothèses et d'imaginer des scénarios de test pertinents."
+  },
+
+  {
+    q: "Le testeur utilise Selenium pour automatiser les tests de connexion et de virement. Il exécute les tests automatiquement à chaque nouvelle version.",
+
+    a: "Connaissances techniques",
+
+    why: "Les connaissances techniques permettent d'utiliser efficacement les outils de test et les technologies, notamment pour automatiser les tests."
+  },
+
+  {
+    q: "Le testeur connaît les règles bancaires et sait qu'un client ne doit pas pouvoir transférer plus que son solde disponible. Il crée des tests pour vérifier cette règle métier.",
+
+    a: "Connaissances du domaine métier",
+
+    why: "Les connaissances du domaine permettent de comprendre les règles métier, les besoins des utilisateurs et de communiquer efficacement avec les représentants métier."
+  }
+
+];
+
+const skillNames = [
+
+  "Connaissances en test",
+
+  "Minutie, rigueur et attention aux détails",
+
+  "Compétences en communication",
+
+  "Pensée analytique, critique et créativité",
+
+  "Connaissances techniques",
+
+  "Connaissances du domaine métier"
+
+];
+
+
+// ==================================================
+// MISSION 2 : COMMUNICATION
+// FL-1.5.1
+// ==================================================
+
+const communication = [
+
+  {
+    q: "Le développeur affirme que le virement fonctionne correctement et refuse de reconnaître le défaut. Quelle est la meilleure réaction du testeur ?",
+
+    a: "Présenter des preuves objectives, expliquer les étapes de reproduction et discuter du comportement attendu.",
+
+    options: [
+      "Présenter des preuves objectives, expliquer les étapes de reproduction et discuter du comportement attendu.",
+
+      "Accuser le développeur de ne pas avoir correctement réalisé son travail.",
+
+      "Supprimer le rapport de défaut pour éviter un conflit.",
+
+      "Envoyer immédiatement un message négatif à toute l'entreprise."
+    ],
+
+    why: "Un testeur doit communiquer les défauts de manière constructive, objective et factuelle. Les preuves facilitent la compréhension et la résolution du problème."
+  },
+
+  {
+    q: "Le responsable produit affirme que les virements sont toujours sécurisés parce qu'aucun problème n'a été signalé auparavant. Quel phénomène peut influencer son jugement ?",
+
+    a: "Le biais de confirmation",
+
+    options: [
+      "Le biais de confirmation",
+
+      "L'automatisation des tests",
+
+      "L'indépendance des tests",
+
+      "La régression des tests"
+    ],
+
+    why: "Le biais de confirmation consiste à privilégier les informations qui confirment les croyances existantes et à minimiser celles qui les contredisent."
+  },
+
+  {
+    q: "Tu dois annoncer à l'équipe qu'un défaut critique bloque la mise en production. Comment présenter cette information ?",
+
+    a: "Expliquer clairement le risque, les conséquences pour les utilisateurs et les éléments observés, puis proposer une discussion sur les actions à entreprendre.",
+
+    options: [
+      "Expliquer clairement le risque, les conséquences pour les utilisateurs et les éléments observés, puis proposer une discussion sur les actions à entreprendre.",
+
+      "Annoncer que l'équipe de développement est responsable du retard.",
+
+      "Attendre la mise en production pour communiquer le problème.",
+
+      "Exagérer les conséquences du défaut pour convaincre le responsable."
+    ],
+
+    why: "Les mauvaises nouvelles doivent être communiquées de manière constructive. Le testeur doit transmettre des faits, expliquer les risques et faciliter la prise de décision."
+  },
+
+  {
+    q: "Un développeur ne comprend pas pourquoi tu considères un comportement comme un défaut. Quelle attitude est la plus adaptée ?",
+
+    a: "Écouter son point de vue, reformuler le problème et comparer le comportement observé aux exigences.",
+
+    options: [
+      "Écouter son point de vue, reformuler le problème et comparer le comportement observé aux exigences.",
+
+      "Répéter que le testeur a toujours raison.",
+
+      "Refuser toute discussion avec le développeur.",
+
+      "Fermer le défaut sans vérifier les exigences."
+    ],
+
+    why: "L'écoute active et la communication permettent de comprendre les différents points de vue et de résoudre les désaccords de manière professionnelle."
+  }
+
+];
+
+
+// ==================================================
+// MISSION 3 : WHOLE TEAM APPROACH
+// FL-1.5.2
+// ==================================================
+
+const teamQuestions = [
+
+  {
+    q: "Dans l'approche Whole Team, qui est responsable de la qualité du produit ?",
+
+    a: "Tous les membres de l'équipe",
+
+    options: [
+      "Uniquement les testeurs",
+
+      "Uniquement les développeurs",
+
+      "Tous les membres de l'équipe",
+
+      "Uniquement le responsable du projet"
+    ],
+
+    why: "Dans l'approche d'équipe intégrée, tous les membres de l'équipe partagent la responsabilité de la qualité du produit."
+  },
+
+  {
+    q: "Un représentant métier souhaite définir des critères d'acceptation pour la fonctionnalité de virement. Quel est le rôle du testeur ?",
+
+    a: "Collaborer avec le représentant métier pour définir des tests d'acceptation pertinents.",
+
+    options: [
+      "Laisser le représentant métier travailler seul.",
+
+      "Collaborer avec le représentant métier pour définir des tests d'acceptation pertinents.",
+
+      "Demander au développeur de définir seul les critères d'acceptation.",
+
+      "Attendre la fin du développement pour intervenir."
+    ],
+
+    why: "Le testeur collabore avec les représentants métier pour les aider à définir des tests d'acceptation adaptés aux besoins et aux critères d'acceptation."
+  },
+
+  {
+    q: "L'équipe souhaite automatiser les tests de régression. Avec qui le testeur doit-il collaborer pour définir l'approche d'automatisation ?",
+
+    a: "Avec les développeurs et les autres membres de l'équipe concernés.",
+
+    options: [
+      "Uniquement avec le client.",
+
+      "Avec les développeurs et les autres membres de l'équipe concernés.",
+
+      "Uniquement avec le responsable des ressources humaines.",
+
+      "Avec aucune autre personne."
+    ],
+
+    why: "Dans l'approche Whole Team, les testeurs collaborent avec les développeurs pour définir la stratégie de test et les approches d'automatisation."
+  },
+
+  {
+    q: "Une équipe travaille dans des bureaux différents. Quel élément facilite la communication dans l'approche Whole Team ?",
+
+    a: "Un espace de travail partagé, physique ou virtuel.",
+
+    options: [
+      "Des équipes qui ne communiquent jamais entre elles.",
+
+      "Un espace de travail partagé, physique ou virtuel.",
+
+      "Une séparation stricte entre testeurs et développeurs.",
+
+      "Une communication uniquement à la fin du projet."
+    ],
+
+    why: "Un espace de travail partagé, physique ou virtuel, facilite la communication et les interactions entre les membres de l'équipe."
+  }
+
+];
+
+
+// ==================================================
+// MISSION 4 : INDÉPENDANCE DES TESTS
+// FL-1.5.3
+// ==================================================
+
+const independence = [
+
+  {
+    q: "Un développeur teste lui-même le code qu'il vient d'écrire.",
+
+    a: "Aucune indépendance",
+
+    why: "L'auteur du produit de travail teste son propre travail. Il s'agit du niveau d'indépendance le plus faible : aucune indépendance."
+  },
+
+  {
+    q: "Un développeur fait tester son code par un collègue appartenant à la même équipe.",
+
+    a: "Faible indépendance",
+
+    why: "Un collègue de la même équipe teste le travail de l'auteur. Il existe une certaine indépendance, mais elle reste faible."
+  },
+
+  {
+    q: "Une équipe de test indépendante, appartenant à la même entreprise mais extérieure à l'équipe de développement, teste la fonctionnalité.",
+
+    a: "Forte indépendance",
+
+    why: "Les testeurs appartiennent à la même organisation, mais ils sont extérieurs à l'équipe de développement. Le niveau d'indépendance est élevé."
+  },
+
+  {
+    q: "Une société spécialisée externe est chargée de tester l'application bancaire.",
+
+    a: "Très forte indépendance",
+
+    why: "Les tests sont réalisés par des personnes extérieures à l'organisation. Cela représente le niveau d'indépendance le plus élevé parmi les quatre niveaux."
+  }
+
+];
+
+const independenceNames = [
+
+  "Aucune indépendance",
+
+  "Faible indépendance",
+
+  "Forte indépendance",
+
+  "Très forte indépendance"
+
+];
+
+
+// ==================================================
+// MISSION 5 : DÉCISION PROFESSIONNELLE
+// FL-1.5.2 / FL-1.5.3
+// ==================================================
+
+const finalChoices = [
+
+  "Supprimer toute collaboration avec les développeurs et confier tous les tests à une équipe externe.",
+
+  "Utiliser l'approche Whole Team pour favoriser la collaboration quotidienne, tout en prévoyant des tests indépendants pour les fonctionnalités critiques lorsque le contexte l'exige.",
+
+  "Demander aux développeurs de tester seuls toutes les fonctionnalités, y compris les fonctionnalités critiques.",
+
+  "Confier tous les tests au testeur qui a développé la fonctionnalité afin de gagner du temps."
+
+];
+
+
+// ==================================================
+// INITIALISATION
+// ==================================================
+
+let scores = [0, 0, 0, 0, 0];
+
+let checked = [false, false, false, false, false];
+
+let current = 0;
+
+
+// ==================================================
+// AFFICHAGE DES QUESTIONS À LISTE DÉROULANTE
+// ==================================================
+
+function renderSelectQuestions(target, data, names, prefix) {
+
+  document.getElementById(target).innerHTML = data.map((x, i) => `
+
+    <article class="q-item">
+
+      <label for="${prefix}${i}">
+        <b>${i + 1}.</b> ${x.q}
+      </label>
+
+      <select id="${prefix}${i}">
+
+        <option value="">— Choisir une réponse —</option>
+
+        ${names.map(n => `
+          <option value="${n}">${n}</option>
+        `).join("")}
+
+      </select>
+
+      <div class="explanation" id="${prefix}exp${i}"></div>
+
+    </article>
+
+  `).join("");
+
+}
+
+
+// ==================================================
+// AFFICHAGE DES QUESTIONS À CHOIX MULTIPLES
+// ==================================================
+
+function renderChoiceQuestions(target, data, prefix) {
+
+  document.getElementById(target).innerHTML = data.map((x, i) => `
+
+    <article class="q-item">
+
+      <p>
+        <b>${i + 1}.</b> ${x.q}
+      </p>
+
+      <div class="options">
+
+        ${x.options.map((option, j) => `
+
+          <label class="option">
+
+            <input
+              type="radio"
+              name="${prefix}${i}"
+              value="${j}"
+            >
+
+            <span>
+              ${String.fromCharCode(65 + j)}. ${option}
+            </span>
+
+          </label>
+
+        `).join("")}
+
+      </div>
+
+      <div class="explanation" id="${prefix}exp${i}"></div>
+
+    </article>
+
+  `).join("");
+
+}
+
+
+// ==================================================
+// AFFICHAGE DES DIFFÉRENTES MISSIONS
+// ==================================================
+
+renderSelectQuestions(
+  "skillQuestions",
+  skills,
+  skillNames,
+  "skill"
+);
+
+renderChoiceQuestions(
+  "communicationQuestions",
+  communication,
+  "comm"
+);
+
+renderChoiceQuestions(
+  "teamQuestions",
+  teamQuestions,
+  "team"
+);
+
+renderSelectQuestions(
+  "independenceQuestions",
+  independence,
+  independenceNames,
+  "ind"
+);
+
+
+// MISSION 5
+
+document.getElementById("finalOptions").innerHTML =
+
+  finalChoices.map((x, i) => `
+
+    <label class="option">
+
+      <input
+        type="radio"
+        name="finalDecision"
+        value="${i}"
+      >
+
+      <span>
+        ${String.fromCharCode(65 + i)}. ${x}
+      </span>
+
+    </label>
+
+  `).join("");
+
+
+// ==================================================
+// ÉVALUATION GÉNÉRALE DES QUESTIONS
+// ==================================================
+
+function evaluate(data, prefix, feedbackId, index, type) {
+
+  let score = 0;
+
+  let missing = 0;
+
+  data.forEach((x, i) => {
+
+    let selected = "";
+
+    if (type === "select") {
+
+      selected = document.getElementById(prefix + i).value;
+
+    } else {
+
+      const chosen = document.querySelector(
+        `input[name="${prefix}${i}"]:checked`
+      );
+
+      selected = chosen ? x.options[Number(chosen.value)] : "";
+
+    }
+
+    const ok = selected === x.a;
+
+    if (!selected) {
+      missing++;
+    }
+
+    const exp = document.getElementById(prefix + "exp" + i);
+
+    if (type === "select") {
+
+      const el = document.getElementById(prefix + i);
+
+      el.classList.toggle("correct", ok);
+
+      el.classList.toggle("wrong", !ok);
+
+    }
+
+    if (ok) {
+
+      score++;
+
+      exp.innerHTML = `
+        <strong>✓ Bonne réponse : ${x.a}</strong>
+        <br>
+        ${x.why}
+      `;
+
+    } else {
+
+      exp.innerHTML = `
+        <strong>✗ Bonne réponse : ${x.a}</strong>
+        <br>
+        <strong>Ta réponse :</strong>
+        ${selected || "Aucune réponse sélectionnée"}
+        <br>
+        ${x.why}
+      `;
+
+    }
+
+    exp.classList.add("show");
+
+  });
+
+  scores[index] = score;
+
+  checked[index] = true;
+
+  const feedback = document.getElementById(feedbackId);
+
+  feedback.innerHTML = `
+    <strong>${score} / ${data.length} bonnes réponses.</strong>
+    <br>
+    ${missing > 0 ? missing + " question(s) sans réponse. " : ""}
+    Consulte les corrections pour comprendre les notions.
+  `;
+
+  feedback.className =
+    "feedback show " + (score === data.length ? "success" : "");
+
+  updateNav();
+
+}
+
+
+// ==================================================
+// VALIDATION MISSION 1
+// ==================================================
+
+function checkSkills() {
+
+  evaluate(
+    skills,
+    "skill",
+    "skillFeedback",
+    0,
+    "select"
+  );
+
+}
+
+
+// ==================================================
+// VALIDATION MISSION 2
+// ==================================================
+
+function checkCommunication() {
+
+  evaluate(
+    communication,
+    "comm",
+    "communicationFeedback",
+    1,
+    "radio"
+  );
+
+}
+
+
+// ==================================================
+// VALIDATION MISSION 3
+// ==================================================
+
+function checkTeam() {
+
+  evaluate(
+    teamQuestions,
+    "team",
+    "teamFeedback",
+    2,
+    "radio"
+  );
+
+}
+
+
+// ==================================================
+// VALIDATION MISSION 4
+// ==================================================
+
+function checkIndependence() {
+
+  evaluate(
+    independence,
+    "ind",
+    "independenceFeedback",
+    3,
+    "select"
+  );
+
+}
+
+
+// ==================================================
+// VALIDATION MISSION 5
+// ==================================================
+
+function checkFinalDecision() {
+
+  const chosen = document.querySelector(
+    'input[name="finalDecision"]:checked'
+  );
+
+  const fb = document.getElementById("finalFeedback");
+
+  if (!chosen) {
+
+    fb.textContent =
+      "Choisis une réponse avant de valider.";
+
+    fb.className = "feedback show";
+
+    return;
+
+  }
+
+  const ok = chosen.value === "1";
+
+  scores[4] = ok ? 1 : 0;
+
+  checked[4] = true;
+
+  if (ok) {
+
+    fb.innerHTML = `
+      <strong>✓ Bonne réponse : B</strong>
+      <br>
+      L'approche Whole Team favorise la collaboration et
+      la responsabilité collective de la qualité.
+      Cependant, cette approche ne signifie pas que
+      l'indépendance des tests est inutile.
+      Dans certains contextes, notamment pour les systèmes
+      critiques pour la sécurité, un niveau élevé d'indépendance
+      peut être nécessaire.
+    `;
+
+  } else {
+
+    fb.innerHTML = `
+      <strong>✗ Bonne réponse : B</strong>
+      <br>
+      L'approche Whole Team encourage la collaboration entre
+      les testeurs, les développeurs et les représentants métier.
+      Toutefois, le contexte du projet peut nécessiter
+      des tests indépendants, notamment pour les fonctionnalités
+      critiques.
+    `;
+
+  }
+
+  fb.className =
+    "feedback show " + (ok ? "success" : "");
+
+  updateNav();
+
+}
+
+
+// ==================================================
+// BARRE DE PROGRESSION
+// ==================================================
+
+function updateNav() {
+
+  document.getElementById("nextBtn").disabled =
+    !checked[current];
+
+  const done = checked.filter(Boolean).length;
+
+  document.getElementById("progressText").textContent =
+    `Mission ${current + 1} sur 5`;
+
+  document.getElementById("progressPercent").textContent =
+    Math.round(done / 5 * 100) + " %";
+
+  document.getElementById("progressBar").style.width =
+    (done / 5 * 100) + "%";
+
+}
+
+
+// ==================================================
+// NAVIGATION
+// ==================================================
+
+function showMission() {
+
+  document.querySelectorAll(".mission").forEach((m, i) => {
+
+    m.classList.toggle("active", i === current);
+
+  });
+
+  document.getElementById("prevBtn").disabled =
+    current === 0;
+
+  document.getElementById("nextBtn").textContent =
+    current === 4
+      ? "Voir mon résultat →"
+      : "Mission suivante →";
+
+  document.getElementById("stepLabel").textContent =
+    (current + 1) + " / 5";
+
+  updateNav();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+function move(dir) {
+
+  if (dir === 1 && !checked[current]) {
+    return;
+  }
+
+  if (dir === 1 && current === 4) {
+
+    finish();
+
+    return;
+
+  }
+
+  current = Math.max(
+    0,
+    Math.min(4, current + dir)
+  );
+
+  showMission();
+
+}
+
+
+// ==================================================
+// RÉSULTAT FINAL
+// ==================================================
+
+function finish() {
+
+  document.querySelectorAll(
+    ".mission, .mission-nav"
+  ).forEach(x => x.hidden = true);
+
+  document.getElementById("finalResult").hidden = false;
+
+  const total = scores.reduce((a, b) => a + b, 0);
+
+  const max =
+    skills.length +
+    communication.length +
+    teamQuestions.length +
+    independence.length +
+    1;
+
+  const percentage = Math.round(total / max * 100);
+
+  document.getElementById("finalScore").innerHTML = `
+    Tu as obtenu
+    <strong>${total} / ${max}</strong>
+    points (${percentage} %).
+  `;
+
+  let message = "";
+
+  if (percentage >= 85) {
+
+    message =
+      "Excellent travail ! Tu maîtrises les compétences essentielles du testeur, la communication, l'approche Whole Team et les différents niveaux d'indépendance.";
+
+  } else if (percentage >= 60) {
+
+    message =
+      "Bon travail ! Tu comprends les principales bonnes pratiques. Revois les explications pour consolider tes connaissances.";
+
+  } else {
+
+    message =
+      "Continue à t'entraîner ! Revois les compétences du testeur, la responsabilité collective de la qualité et les niveaux d'indépendance.";
+
+  }
+
+  document.getElementById("finalMessage").textContent =
+    message;
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+// ==================================================
+// RECOMMENCER
+// ==================================================
+
+function restart() {
+
+  scores = [0, 0, 0, 0, 0];
+
+  checked = [false, false, false, false, false];
+
+  current = 0;
+
+  document.querySelectorAll("select").forEach(x => {
+
+    x.value = "";
+
+    x.classList.remove("correct", "wrong");
+
+  });
+
+  document.querySelectorAll(".explanation").forEach(x => {
+
+    x.innerHTML = "";
+
+    x.classList.remove("show");
+
+  });
+
+  document.querySelectorAll(".feedback").forEach(x => {
+
+    x.innerHTML = "";
+
+    x.className = "feedback";
+
+  });
+
+  document.querySelectorAll('input[type="radio"]').forEach(x => {
+
+    x.checked = false;
+
+  });
+
+  document.querySelectorAll(
+    ".mission, .mission-nav"
+  ).forEach(x => {
+
+    x.hidden = false;
+
+  });
+
+  document.getElementById("finalResult").hidden = true;
+
+  showMission();
+
+}
+
+
+// ==================================================
+// DÉMARRAGE
+// ==================================================
+
+showMission();
+
+</script>
+
+</body>
+</html>

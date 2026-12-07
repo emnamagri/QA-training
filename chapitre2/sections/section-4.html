@@ -1,0 +1,1235 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exercice pratique ISTQB : DevOps, CI/CD et Shift-Left Approach.">
+    <title>DevOps and Testing | ISTQB Foundation V4.0</title>
+
+    <link rel="stylesheet" href="section-4.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+<header class="entete">
+    <a href="../../index.html" class="logo">
+        ISTQB <span>V4.0</span>
+    </a>
+
+    <a href="../index.html" class="retour">
+        ← Retour au chapitre 2
+    </a>
+</header>
+
+
+
+    <main class="container">
+
+        <!-- INTRODUCTION -->
+        <section class="intro-section">
+            <div class="intro-content">
+                <span class="section-tag">EXERCICE PRATIQUE</span>
+
+                <h2>Bienvenue dans l'équipe DevOps !</h2>
+
+                <p>
+                    Vous venez de rejoindre l'équipe QA de
+                    <strong>ShopNow</strong>, une application e-commerce.
+                    Votre mission est de participer à la livraison d'une
+                    nouvelle version de l'application.
+                </p>
+
+                <p>
+                    Vous allez analyser une pipeline CI/CD, détecter des
+                    problèmes, préparer des tests en amont et prendre
+                    des décisions en tant que QA Tester.
+                </p>
+
+                <div class="mission-info">
+                    <div>
+                        <span class="info-icon">🎯</span>
+                        <strong>Objectif</strong>
+                        <p>Comprendre DevOps et Shift-Left en pratique.</p>
+                    </div>
+
+                    <div>
+                        <span class="info-icon">🧪</span>
+                        <strong>Votre rôle</strong>
+                        <p>QA Tester dans une équipe DevOps.</p>
+                    </div>
+
+                    <div>
+                        <span class="info-icon">🚀</span>
+                        <strong>Votre mission</strong>
+                        <p>Analyser et sécuriser une livraison.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CONTEXTE DU PROJET -->
+        <section class="activity-section">
+            <div class="section-heading">
+                <span class="step-number">01</span>
+                <div>
+                    <h2>Découvrez votre environnement</h2>
+                    <p>Comprendre le projet et les responsabilités de l'équipe.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">🛒</div>
+
+                <div>
+                    <h3>Projet ShopNow</h3>
+                    <p>
+                        Une application e-commerce permettant aux clients
+                        de consulter des produits, gérer leur panier
+                        et passer des commandes.
+                    </p>
+                    <span class="status-badge">Nouvelle version en préparation</span>
+                </div>
+            </div>
+
+            <div class="problem-card">
+                <h3>⚠️ Problème signalé</h3>
+                <p>
+                    Un développeur vient de modifier la fonctionnalité
+                    du panier. Depuis cette modification, certains
+                    utilisateurs rencontrent des erreurs lorsqu'ils
+                    ajoutent plusieurs produits au panier.
+                </p>
+
+                <strong>Votre mission :</strong>
+                <p>
+                    Vérifier que les changements n'ont pas cassé
+                    les fonctionnalités existantes.
+                </p>
+            </div>
+
+            <h3 class="subsection-title">Les membres de votre équipe</h3>
+
+            <div class="team-grid">
+                <article class="team-card">
+                    <div class="team-icon">👨‍💻</div>
+                    <h4>Développeur</h4>
+                    <p>Modifie le code et envoie ses changements dans Git.</p>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-icon">🧪</div>
+                    <h4>QA Tester</h4>
+                    <p>Prépare les tests, analyse les résultats et explore l'application.</p>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-icon">⚙️</div>
+                    <h4>Ingénieur DevOps</h4>
+                    <p>Configure et maintient la pipeline CI/CD.</p>
+                </article>
+
+                <article class="team-card">
+                    <div class="team-icon">📋</div>
+                    <h4>Product Owner</h4>
+                    <p>Définit les besoins métier et les conditions de livraison.</p>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- PIPELINE -->
+        <section class="activity-section">
+            <div class="section-heading">
+                <span class="step-number">02</span>
+                <div>
+                    <h2>Découvrez la pipeline CI/CD</h2>
+                    <p>Suivez le parcours du code jusqu'à l'environnement de test.</p>
+                </div>
+            </div>
+
+            <div class="pipeline">
+                <div class="pipeline-step">
+                    <span class="pipeline-icon">📤</span>
+                    <h4>1. Commit</h4>
+                    <p>Le développeur envoie son code dans Git.</p>
+                </div>
+
+                <div class="pipeline-arrow">→</div>
+
+                <div class="pipeline-step">
+                    <span class="pipeline-icon">🏗️</span>
+                    <h4>2. Build</h4>
+                    <p>La nouvelle version est construite.</p>
+                </div>
+
+                <div class="pipeline-arrow">→</div>
+
+                <div class="pipeline-step">
+                    <span class="pipeline-icon">🔍</span>
+                    <h4>3. Tests initiaux</h4>
+                    <p>Analyse statique et tests de composants.</p>
+                </div>
+
+                <div class="pipeline-arrow">→</div>
+
+                <div class="pipeline-step">
+                    <span class="pipeline-icon">🧪</span>
+                    <h4>4. Tests avancés</h4>
+                    <p>Tests d'intégration et de régression.</p>
+                </div>
+
+                <div class="pipeline-arrow">→</div>
+
+                <div class="pipeline-step">
+                    <span class="pipeline-icon">🚀</span>
+                    <h4>5. Déploiement</h4>
+                    <p>Déploiement dans l'environnement de test.</p>
+                </div>
+
+                <div class="pipeline-arrow">→</div>
+
+                <div class="pipeline-step">
+                    <span class="pipeline-icon">👀</span>
+                    <h4>6. Tests QA</h4>
+                    <p>Tests exploratoires et d'utilisabilité.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MISSION 1 -->
+        <section class="activity-section mission-section" id="mission-1">
+
+            <div class="section-heading">
+                <span class="step-number">03</span>
+                <div>
+                    <span class="mission-label">MISSION 1</span>
+                    <h2>Analyser les résultats de la pipeline</h2>
+                    <p>La pipeline vient de terminer son exécution.</p>
+                </div>
+            </div>
+
+            <div class="pipeline-report">
+                <div class="report-header">
+                    <h3>Rapport CI #128</h3>
+                    <span class="status-badge status-warning">Échec partiel</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Build</span>
+                    <span class="result-pass">✓ PASS</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Analyse statique</span>
+                    <span class="result-pass">✓ PASS</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Tests de composants</span>
+                    <span class="result-pass">✓ PASS</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Tests d'intégration</span>
+                    <span class="result-pass">✓ PASS</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Tests de régression</span>
+                    <span class="result-fail">✗ FAIL</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Déploiement en test</span>
+                    <span class="result-pending">En attente</span>
+                </div>
+
+                <div class="test-details">
+                    <h4>Détail des tests de régression</h4>
+
+                    <div class="test-line">
+                        <span>Ajouter un produit au panier</span>
+                        <span class="result-pass">PASS</span>
+                    </div>
+
+                    <div class="test-line">
+                        <span>Modifier la quantité</span>
+                        <span class="result-pass">PASS</span>
+                    </div>
+
+                    <div class="test-line">
+                        <span>Supprimer un produit</span>
+                        <span class="result-pass">PASS</span>
+                    </div>
+
+                    <div class="test-line">
+                        <span>Ajouter deux produits différents</span>
+                        <span class="result-fail">FAIL</span>
+                    </div>
+
+                    <div class="test-line">
+                        <span>Calculer le total du panier</span>
+                        <span class="result-fail">FAIL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <h3>Question 1</h3>
+                <p>La pipeline doit-elle poursuivre automatiquement vers le déploiement ?</p>
+
+                <label class="answer-option">
+                    <input type="radio" name="q1" value="a">
+                    Oui, car le build est réussi.
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q1" value="b">
+                    Non, car les tests de régression ont échoué.
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q1" value="c">
+                    Oui, car les tests de composants sont réussis.
+                </label>
+
+                <div class="feedback" id="feedback-q1"></div>
+            </div>
+
+            <div class="question-card">
+                <h3>Question 2</h3>
+                <p>Quel est l'objectif des tests de régression dans cette situation ?</p>
+
+                <label class="answer-option">
+                    <input type="radio" name="q2" value="a">
+                    Vérifier uniquement le nouveau code.
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q2" value="b">
+                    Vérifier que les modifications n'ont pas cassé les fonctionnalités existantes.
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q2" value="c">
+                    Remplacer les tests exploratoires.
+                </label>
+
+                <div class="feedback" id="feedback-q2"></div>
+            </div>
+
+            <div class="question-card">
+                <h3>Question 3</h3>
+                <p>Qui doit être informé rapidement de cet échec ?</p>
+
+                <label class="answer-option">
+                    <input type="radio" name="q3" value="a">
+                    Uniquement le Product Owner.
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q3" value="b">
+                    Uniquement le client final.
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q3" value="c">
+                    L'équipe concernée : développeur, QA et DevOps.
+                </label>
+
+                <div class="feedback" id="feedback-q3"></div>
+            </div>
+
+            <button class="validate-btn" onclick="checkMission1()">
+                Vérifier mes réponses
+            </button>
+
+            <div class="score-result" id="score-mission-1"></div>
+        </section>
+
+
+        <!-- MISSION 2 : SHIFT LEFT -->
+        <section class="activity-section mission-section" id="mission-2">
+
+            <div class="section-heading">
+                <span class="step-number">04</span>
+                <div>
+                    <span class="mission-label">MISSION 2</span>
+                    <h2>Appliquer le Shift-Left</h2>
+                    <p>Détecter une ambiguïté avant le début du développement.</p>
+                </div>
+            </div>
+
+            <div class="requirement-card">
+                <span class="requirement-label">EXIGENCE REQ-25</span>
+                <h3>Règle de remise du panier</h3>
+                <p>
+                    « Le système doit appliquer une remise lorsque le client
+                    achète plusieurs produits. »
+                </p>
+                <span class="status-badge status-warning">Exigence à clarifier</span>
+            </div>
+
+            <div class="instruction-box">
+                <strong>Situation :</strong>
+                <p>
+                    Le développeur souhaite commencer à coder.
+                    Mais en tant que QA, vous remarquez que l'exigence
+                    est ambiguë.
+                </p>
+                <p>
+                    Sélectionnez les questions pertinentes à poser
+                    au Product Owner avant le développement.
+                </p>
+            </div>
+
+            <div class="question-card">
+                <label class="answer-option">
+                    <input type="checkbox" name="clarification" value="a">
+                    À partir de combien de produits la remise est-elle appliquée ?
+                </label>
+
+                <label class="answer-option">
+                    <input type="checkbox" name="clarification" value="b">
+                    Quel est le pourcentage de remise ?
+                </label>
+
+                <label class="answer-option">
+                    <input type="checkbox" name="clarification" value="c">
+                    La remise s'applique-t-elle avant ou après les frais de livraison ?
+                </label>
+
+                <label class="answer-option">
+                    <input type="checkbox" name="clarification" value="d">
+                    Quelle couleur doit avoir le bouton du panier ?
+                </label>
+
+                <label class="answer-option">
+                    <input type="checkbox" name="clarification" value="e">
+                    La remise peut-elle être cumulée avec un code promotionnel ?
+                </label>
+
+                <div class="feedback" id="feedback-clarification"></div>
+            </div>
+
+            <button class="validate-btn" onclick="checkClarification()">
+                Valider mon analyse
+            </button>
+
+            <div class="score-result" id="score-mission-2"></div>
+
+            <div class="requirement-card resolved-card">
+                <h3>Après clarification avec le Product Owner</h3>
+
+                <ul>
+                    <li>La remise est de 10 % à partir de trois produits.</li>
+                    <li>Elle est appliquée avant les frais de livraison.</li>
+                    <li>Elle n'est pas cumulable avec un code promotionnel.</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Préparer les tests avant le développement</h3>
+
+            <p>
+                À partir de l'exigence clarifiée, identifiez les résultats
+                attendus pour les différents cas de test.
+            </p>
+
+            <div class="test-table-wrapper">
+                <table class="test-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Situation</th>
+                            <th>Résultat attendu</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>TC01</td>
+                            <td>2 produits</td>
+                            <td>Pas de remise</td>
+                        </tr>
+
+                        <tr>
+                            <td>TC02</td>
+                            <td>3 produits</td>
+                            <td>Remise de 10 %</td>
+                        </tr>
+
+                        <tr>
+                            <td>TC03</td>
+                            <td>4 produits</td>
+                            <td>Remise de 10 %</td>
+                        </tr>
+
+                        <tr>
+                            <td>TC04</td>
+                            <td>3 produits + code promo</td>
+                            <td>Pas de cumul</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="concept-note">
+                <strong>À retenir :</strong>
+                Le Shift-Left consiste à commencer les activités de test
+                le plus tôt possible. Il ne signifie pas que les tests
+                réalisés plus tard dans le cycle de vie peuvent être supprimés.
+            </div>
+        </section>
+
+
+        <!-- MISSION 3 : AUTOMATISATION -->
+        <section class="activity-section mission-section" id="mission-3">
+
+            <div class="section-heading">
+                <span class="step-number">05</span>
+                <div>
+                    <span class="mission-label">MISSION 3</span>
+                    <h2>Automatisation ou test manuel ?</h2>
+                    <p>Choisir la meilleure approche selon le besoin de test.</p>
+                </div>
+            </div>
+
+            <div class="instruction-box">
+                <p>
+                    Tous les tests ne doivent pas nécessairement être automatisés.
+                    Analysez chaque situation et sélectionnez l'approche adaptée.
+                </p>
+            </div>
+
+            <div class="question-card">
+                <h3>Situation 1</h3>
+                <p>
+                    Vérifier automatiquement que le total du panier est
+                    correctement recalculé après chaque modification.
+                </p>
+
+                <label class="answer-option">
+                    <input type="radio" name="q4" value="a">
+                    Test automatisé
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q4" value="b">
+                    Test manuel
+                </label>
+
+                <div class="feedback" id="feedback-q4"></div>
+            </div>
+
+            <div class="question-card">
+                <h3>Situation 2</h3>
+                <p>
+                    Explorer le parcours d'achat pour découvrir
+                    des comportements inattendus.
+                </p>
+
+                <label class="answer-option">
+                    <input type="radio" name="q5" value="a">
+                    Test automatisé uniquement
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q5" value="b">
+                    Test exploratoire manuel
+                </label>
+
+                <div class="feedback" id="feedback-q5"></div>
+            </div>
+
+            <div class="question-card">
+                <h3>Situation 3</h3>
+                <p>
+                    Exécuter les mêmes contrôles de régression
+                    à chaque nouvelle intégration.
+                </p>
+
+                <label class="answer-option">
+                    <input type="radio" name="q6" value="a">
+                    Test automatisé
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q6" value="b">
+                    Test manuel uniquement
+                </label>
+
+                <div class="feedback" id="feedback-q6"></div>
+            </div>
+
+            <div class="question-card">
+                <h3>Situation 4</h3>
+                <p>
+                    Évaluer si le processus de paiement est facile
+                    à comprendre pour un nouvel utilisateur.
+                </p>
+
+                <label class="answer-option">
+                    <input type="radio" name="q7" value="a">
+                    Test automatisé uniquement
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q7" value="b">
+                    Test d'utilisabilité avec intervention humaine
+                </label>
+
+                <div class="feedback" id="feedback-q7"></div>
+            </div>
+
+            <div class="question-card">
+                <h3>Situation 5</h3>
+                <p>
+                    Mesurer le temps de réponse du panier avec
+                    1 000 utilisateurs simultanés.
+                </p>
+
+                <label class="answer-option">
+                    <input type="radio" name="q8" value="a">
+                    Test de performance automatisé
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q8" value="b">
+                    Test exploratoire manuel uniquement
+                </label>
+
+                <div class="feedback" id="feedback-q8"></div>
+            </div>
+
+            <button class="validate-btn" onclick="checkMission3()">
+                Corriger mes réponses
+            </button>
+
+            <div class="score-result" id="score-mission-3"></div>
+        </section>
+
+
+        <!-- MISSION 4 : AVANTAGES ET DEFIS -->
+        <section class="activity-section mission-section" id="mission-4">
+
+            <div class="section-heading">
+                <span class="step-number">06</span>
+                <div>
+                    <span class="mission-label">MISSION 4</span>
+                    <h2>Avantages et défis de DevOps</h2>
+                    <p>Identifier les bénéfices et les difficultés de cette approche.</p>
+                </div>
+            </div>
+
+            <div class="matching-list">
+
+                <div class="matching-item">
+                    <p>Les tests sont exécutés automatiquement à chaque commit.</p>
+                    <span class="matching-answer">Retour rapide et automatisation</span>
+                </div>
+
+                <div class="matching-item">
+                    <p>Les défauts sont détectés dès les premiers développements.</p>
+                    <span class="matching-answer">Shift-Left</span>
+                </div>
+
+                <div class="matching-item">
+                    <p>Les mêmes tests de régression sont exécutés sans intervention répétitive.</p>
+                    <span class="matching-answer">Automatisation</span>
+                </div>
+
+                <div class="matching-item">
+                    <p>Les environnements de test nécessitent une configuration et une maintenance.</p>
+                    <span class="matching-answer">Défi DevOps</span>
+                </div>
+
+                <div class="matching-item">
+                    <p>Les scripts de test sont difficiles à maintenir.</p>
+                    <span class="matching-answer">Défi de l'automatisation</span>
+                </div>
+
+                <div class="matching-item">
+                    <p>Le système est surveillé pour détecter les problèmes de fiabilité.</p>
+                    <span class="matching-answer">Visibilité de la qualité non fonctionnelle</span>
+                </div>
+
+            </div>
+
+            <div class="discussion-card">
+                <h3>💬 Discussion en équipe</h3>
+                <p>
+                    Pourquoi une organisation DevOps ne peut-elle pas
+                    supprimer complètement les tests manuels ?
+                </p>
+
+                <button class="reveal-btn"
+                        onclick="toggleAnswer('manual-answer', this)">
+                    Voir la réponse
+                </button>
+
+                <div class="hidden-answer" id="manual-answer">
+                    <p>
+                        L'automatisation ne remplace pas le jugement humain.
+                        Les tests exploratoires, les tests d'utilisabilité
+                        et l'observation de comportements inattendus
+                        nécessitent encore une intervention humaine.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- DEFI FINAL -->
+        <section class="activity-section final-mission" id="final-challenge">
+
+            <div class="section-heading">
+                <span class="step-number">07</span>
+                <div>
+                    <span class="mission-label">DÉFI FINAL</span>
+                    <h2>Prenez votre décision de livraison</h2>
+                    <p>Vous êtes le QA responsable de donner votre avis avant la mise en production.</p>
+                </div>
+            </div>
+
+            <div class="pipeline-report">
+                <h3>Rapport final de validation</h3>
+
+                <div class="report-row">
+                    <span>Tests de composants</span>
+                    <span class="result-pass">100 % réussis</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Tests d'intégration</span>
+                    <span class="result-pass">100 % réussis</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Tests de régression</span>
+                    <span class="result-pass">100 % réussis après correction</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Analyse statique</span>
+                    <span class="result-pass">Aucun problème bloquant</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Tests de performance</span>
+                    <span class="result-pass">Temps de réponse acceptable</span>
+                </div>
+
+                <div class="report-row">
+                    <span>Tests exploratoires</span>
+                    <span class="result-warning">Un problème mineur d'affichage</span>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <h3>Quelle recommandation faites-vous à l'équipe ?</h3>
+
+                <label class="answer-option">
+                    <input type="radio" name="q9" value="a">
+                    Bloquer systématiquement la livraison à cause de tout problème,
+                    même mineur.
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q9" value="b">
+                    Recommander la livraison sans signaler le problème d'affichage.
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="q9" value="c">
+                    Signaler le problème mineur, évaluer son impact avec l'équipe
+                    et les critères de livraison, puis formuler une recommandation éclairée.
+                </label>
+
+                <div class="feedback" id="feedback-q9"></div>
+            </div>
+
+            <button class="validate-btn" onclick="checkFinalChallenge()">
+                Valider ma décision
+            </button>
+
+            <div class="score-result" id="score-final"></div>
+        </section>
+
+
+        <!-- SYNTHESE -->
+        <section class="summary-section">
+
+            <div class="section-heading">
+                <span class="step-number">08</span>
+                <div>
+                    <h2>Ce qu'il faut retenir</h2>
+                    <p>Les concepts essentiels de cette section.</p>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+                <article class="summary-card">
+                    <span>🤝</span>
+                    <h3>DevOps</h3>
+                    <p>Collaboration entre développement, test et opérations.</p>
+                </article>
+
+                <article class="summary-card">
+                    <span>🔄</span>
+                    <h3>CI</h3>
+                    <p>Intégration fréquente et exécution automatique des contrôles.</p>
+                </article>
+
+                <article class="summary-card">
+                    <span>🚀</span>
+                    <h3>CD</h3>
+                    <p>Automatisation des étapes de livraison et de déploiement.</p>
+                </article>
+
+                <article class="summary-card">
+                    <span>⬅️</span>
+                    <h3>Shift-Left</h3>
+                    <p>Commencer les activités de test le plus tôt possible.</p>
+                </article>
+
+                <article class="summary-card">
+                    <span>🤖</span>
+                    <h3>Test automation</h3>
+                    <p>Réduire les tâches répétitives et accélérer les vérifications.</p>
+                </article>
+
+                <article class="summary-card">
+                    <span>🔁</span>
+                    <h3>Regression testing</h3>
+                    <p>Vérifier que les changements n'ont pas introduit de défauts.</p>
+                </article>
+
+                <article class="summary-card">
+                    <span>🔍</span>
+                    <h3>Static analysis</h3>
+                    <p>Détecter des défauts sans exécuter le logiciel.</p>
+                </article>
+
+                <article class="summary-card">
+                    <span>👁️</span>
+                    <h3>Manual testing</h3>
+                    <p>Explorer, observer et évaluer l'expérience utilisateur.</p>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- CONCLUSION -->
+        <section class="completion-section">
+            <div class="completion-icon">🏆</div>
+            <h2>Mission terminée !</h2>
+            <p>
+                Vous avez participé à une livraison DevOps, analysé
+                une pipeline CI/CD et appliqué le Shift-Left.
+            </p>
+            <a href="../index.html" class="chapter-btn">
+                Retour au chapitre 2
+            </a>
+        </section>
+
+    </main>
+
+
+    <footer class="section-footer">
+        <p>ISTQB Foundation Level V4.0 · Software Testing Learning Platform</p>
+    </footer>
+
+    <script src="devops.js"></script>
+
+</body>
+</html>
+
+
+<script> 
+/* =========================================
+   ISTQB FOUNDATION V4.0
+   CHAPITRE 2 - DEVOPS AND TESTING
+========================================= */
+
+
+/* =========================================
+   FONCTIONS UTILITAIRES
+========================================= */
+
+function getSelectedRadio(name) {
+    const selected = document.querySelector(
+        `input[name="${name}"]:checked`
+    );
+
+    return selected ? selected.value : null;
+}
+
+function showFeedback(elementId, isCorrect, message) {
+    const element = document.getElementById(elementId);
+
+    if (!element) return;
+
+    element.textContent = message;
+    element.className = "feedback show " +
+        (isCorrect ? "correct" : "incorrect");
+}
+
+function showScore(elementId, score, total) {
+    const element = document.getElementById(elementId);
+
+    if (!element) return;
+
+    const percentage = Math.round((score / total) * 100);
+
+    let message = "";
+
+    if (percentage === 100) {
+        message = "Excellent ! Toutes les réponses sont correctes.";
+    } else if (percentage >= 60) {
+        message = "Bon travail ! Continuez à consolider vos connaissances.";
+    } else {
+        message = "Continuez vos efforts. Relisez les explications et réessayez.";
+    }
+
+    element.innerHTML = `
+        <strong>Votre score : ${score} / ${total}</strong>
+        <br>
+        ${percentage}% de réussite
+        <br>
+        ${message}
+    `;
+
+    element.classList.add("show");
+}
+
+
+/* =========================================
+   MISSION 1
+   ANALYSER LA PIPELINE CI/CD
+========================================= */
+
+function checkMission1() {
+
+    const questions = [
+        {
+            name: "q1",
+            correct: "b",
+            feedbackId: "feedback-q1",
+            success:
+                "Correct ! Les tests de régression ont échoué. " +
+                "L'équipe doit analyser les défauts avant de poursuivre.",
+            error:
+                "Incorrect. Un build réussi ne garantit pas que les " +
+                "fonctionnalités existantes fonctionnent correctement."
+        },
+        {
+            name: "q2",
+            correct: "b",
+            feedbackId: "feedback-q2",
+            success:
+                "Correct ! Les tests de régression vérifient que les " +
+                "modifications n'ont pas introduit de défauts dans " +
+                "les fonctionnalités existantes.",
+            error:
+                "Incorrect. Les tests de régression ne vérifient pas " +
+                "uniquement le nouveau code : ils contrôlent aussi " +
+                "les fonctionnalités déjà existantes."
+        },
+        {
+            name: "q3",
+            correct: "c",
+            feedbackId: "feedback-q3",
+            success:
+                "Correct ! DevOps encourage la collaboration et le " +
+                "partage rapide des informations entre les membres de l'équipe.",
+            error:
+                "Incorrect. Le développeur, le QA et le DevOps doivent " +
+                "collaborer pour comprendre et corriger le problème."
+        }
+    ];
+
+    let score = 0;
+    let unanswered = false;
+
+    questions.forEach(question => {
+
+        const answer = getSelectedRadio(question.name);
+
+        if (!answer) {
+            unanswered = true;
+            return;
+        }
+
+        const isCorrect = answer === question.correct;
+
+        if (isCorrect) score++;
+
+        showFeedback(
+            question.feedbackId,
+            isCorrect,
+            isCorrect ? question.success : question.error
+        );
+    });
+
+    if (unanswered) {
+        alert("Veuillez répondre à toutes les questions de la mission 1.");
+        return;
+    }
+
+    showScore("score-mission-1", score, questions.length);
+}
+
+
+/* =========================================
+   MISSION 2
+   SHIFT-LEFT : CLARIFICATION DES EXIGENCES
+========================================= */
+
+function checkClarification() {
+
+    const correctAnswers = ["a", "b", "c", "e"];
+
+    const selectedAnswers = Array.from(
+        document.querySelectorAll(
+            'input[name="clarification"]:checked'
+        )
+    ).map(input => input.value);
+
+    const feedback = document.getElementById(
+        "feedback-clarification"
+    );
+
+    if (!feedback) return;
+
+    const missing = correctAnswers.filter(
+        answer => !selectedAnswers.includes(answer)
+    );
+
+    const incorrect = selectedAnswers.filter(
+        answer => !correctAnswers.includes(answer)
+    );
+
+    const score =
+        correctAnswers.length - missing.length - incorrect.length;
+
+    const finalScore = Math.max(0, score);
+
+    const allCorrect =
+        missing.length === 0 && incorrect.length === 0;
+
+    if (allCorrect) {
+
+        feedback.textContent =
+            "Excellent ! Vous avez identifié toutes les questions " +
+            "nécessaires pour clarifier l'exigence avant le développement.";
+
+        feedback.className = "feedback show correct";
+
+    } else {
+
+        let explanation = "Analyse à améliorer. ";
+
+        if (missing.length > 0) {
+            explanation +=
+                "Certaines questions importantes ont été oubliées. ";
+        }
+
+        if (incorrect.length > 0) {
+            explanation +=
+                "La question sur la couleur du bouton n'est pas " +
+                "pertinente pour clarifier la règle métier de remise.";
+        }
+
+        feedback.textContent = explanation;
+        feedback.className = "feedback show incorrect";
+    }
+
+    showScore(
+        "score-mission-2",
+        finalScore,
+        correctAnswers.length
+    );
+}
+
+
+/* =========================================
+   MISSION 3
+   AUTOMATISATION OU TEST MANUEL
+========================================= */
+
+function checkMission3() {
+
+    const questions = [
+        {
+            name: "q4",
+            correct: "a",
+            feedbackId: "feedback-q4",
+            success:
+                "Correct ! Un contrôle répétitif et déterministe du " +
+                "calcul du panier est un bon candidat à l'automatisation.",
+            error:
+                "À revoir. Le recalcul du panier est répétitif et " +
+                "peut être vérifié automatiquement."
+        },
+        {
+            name: "q5",
+            correct: "b",
+            feedbackId: "feedback-q5",
+            success:
+                "Correct ! Le test exploratoire permet au testeur " +
+                "d'observer et de découvrir des comportements inattendus.",
+            error:
+                "À revoir. Le test exploratoire nécessite de la " +
+                "curiosité, de l'observation et du jugement humain."
+        },
+        {
+            name: "q6",
+            correct: "a",
+            feedbackId: "feedback-q6",
+            success:
+                "Correct ! L'automatisation facilite l'exécution " +
+                "répétée des tests de régression à chaque intégration.",
+            error:
+                "À revoir. Les tests de régression répétitifs sont " +
+                "de bons candidats à l'automatisation."
+        },
+        {
+            name: "q7",
+            correct: "b",
+            feedbackId: "feedback-q7",
+            success:
+                "Correct ! L'évaluation de l'utilisabilité nécessite " +
+                "notamment l'observation et le jugement humain.",
+            error:
+                "À revoir. L'utilisabilité ne peut pas être évaluée " +
+                "uniquement par des tests automatisés."
+        },
+        {
+            name: "q8",
+            correct: "a",
+            feedbackId: "feedback-q8",
+            success:
+                "Correct ! Un outil de test de performance peut " +
+                "simuler de nombreux utilisateurs et mesurer les temps de réponse.",
+            error:
+                "À revoir. La simulation de 1 000 utilisateurs " +
+                "nécessite une approche de test de performance adaptée."
+        }
+    ];
+
+    let score = 0;
+    let unanswered = false;
+
+    questions.forEach(question => {
+
+        const answer = getSelectedRadio(question.name);
+
+        if (!answer) {
+            unanswered = true;
+            return;
+        }
+
+        const isCorrect = answer === question.correct;
+
+        if (isCorrect) score++;
+
+        showFeedback(
+            question.feedbackId,
+            isCorrect,
+            isCorrect ? question.success : question.error
+        );
+    });
+
+    if (unanswered) {
+        alert("Veuillez répondre aux cinq situations de la mission 3.");
+        return;
+    }
+
+    showScore("score-mission-3", score, questions.length);
+}
+
+
+/* =========================================
+   MISSION 4
+   DISCUSSION EN ÉQUIPE
+========================================= */
+
+function toggleAnswer(answerId, button) {
+
+    const answer = document.getElementById(answerId);
+
+    if (!answer) return;
+
+    const isVisible = answer.classList.toggle("visible");
+
+    button.textContent = isVisible
+        ? "Masquer la réponse"
+        : "Voir la réponse";
+}
+
+
+/* =========================================
+   DÉFI FINAL
+   DÉCISION DE LIVRAISON
+========================================= */
+
+function checkFinalChallenge() {
+
+    const answer = getSelectedRadio("q9");
+
+    if (!answer) {
+        alert("Veuillez sélectionner une réponse avant de valider.");
+        return;
+    }
+
+    const isCorrect = answer === "c";
+
+    const successMessage =
+        "Bonne décision ! Vous devez signaler le problème, " +
+        "évaluer son impact avec l'équipe et prendre en compte " +
+        "les critères de livraison avant de formuler votre recommandation.";
+
+    const errorMessage =
+        "Pas tout à fait. Un QA doit communiquer les problèmes détectés " +
+        "et participer à l'évaluation de leur impact. Un défaut mineur " +
+        "ne signifie pas automatiquement que la livraison doit être bloquée, " +
+        "mais il ne doit pas être ignoré.";
+
+    showFeedback(
+        "feedback-q9",
+        isCorrect,
+        isCorrect ? successMessage : errorMessage
+    );
+
+    showScore(
+        "score-final",
+        isCorrect ? 1 : 0,
+        1
+    );
+}
+
+
+/* =========================================
+   INITIALISATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Évite que les formulaires ne se soumettent
+    // accidentellement si la page est enrichie plus tard.
+    document.querySelectorAll(".validate-btn, .reveal-btn")
+        .forEach(button => {
+            button.setAttribute("type", "button");
+        });
+
+    console.log(
+        "ISTQB V4.0 - Section DevOps and Testing chargée."
+    );
+
+});
+</script>

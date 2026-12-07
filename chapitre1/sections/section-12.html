@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Section 12 – Rôles dans les tests | ISTQB</title>
+<link rel="stylesheet" href="./section-12.css">
+</head>
+<body>
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+<main class="container">
+ <section class="hero"><span class="eyebrow">SKILL 4 · FL-1.4.5 · K2</span><h1>Qui fait quoi dans une équipe de test ?</h1><p>Une banque prépare le lancement d’une nouvelle fonctionnalité de virement. Identifie les responsabilités du Test Management et celles du Testing Role à travers des situations professionnelles.</p><div class="chips"><span>🏦 Cas bancaire</span><span>🧩 3 missions</span><span>⏱ 10–15 min</span></div></section>
+ <section class="case card"><div class="kicker">ÉTUDE DE CAS</div><h2>🏦 Banque Nova – Virement entre comptes</h2><p>La banque lance une fonctionnalité permettant à ses clients de transférer de l’argent entre leurs comptes. Une équipe de test doit vérifier la fonctionnalité avant sa mise en production.</p><div class="roles">
+  <article class="role management"><div class="role-icon">🧭</div><div><h3>Test Management Role</h3><p>Responsabilité globale du processus de test, de l’équipe et du pilotage des activités.</p><small>Principalement : Planning · Monitoring & Control · Completion</small></div></article>
+  <article class="role testing"><div class="role-icon">🧪</div><div><h3>Testing Role</h3><p>Responsabilité des aspects techniques et opérationnels du test.</p><small>Principalement : Analysis · Design · Implementation · Execution</small></div></article>
+ </div></section>
+ <div class="progress-wrap"><div><b id="progressText">Mission 1 sur 3</b><span id="progressPct">0 %</span></div><div class="progress"><span id="progressBar"></span></div></div>
+ <section class="mission card active" id="m0"><div class="kicker">MISSION 1 · IDENTIFIER LE RÔLE</div><h2>À qui confier cette responsabilité ?</h2><p>Pour chaque situation, sélectionne le rôle qui porte principalement la responsabilité décrite.</p><div id="roleQuestions" class="questions"></div><button class="primary" onclick="checkRoles()">Vérifier mes réponses</button><div class="feedback" id="fb0"></div></section>
+ <section class="mission card" id="m1"><div class="kicker">MISSION 2 · RELIER RÔLE ET ACTIVITÉ</div><h2>Qui intervient principalement dans ces activités ?</h2><p>Associe chaque activité de test au rôle correspondant selon le syllabus.</p><div id="activityQuestions" class="questions"></div><button class="primary" onclick="checkActivities()">Valider mes associations</button><div class="feedback" id="fb1"></div></section>
+ <section class="mission card" id="m2"><div class="kicker">MISSION 3 · SITUATION AGILE</div><h2>Une équipe Agile s’organise</h2><div class="notice"><strong>Contexte :</strong> Banque Nova travaille en Agile. L’équipe de développement et les testeurs collaborent au sein de la même équipe. Les tâches de planification et de suivi sont réparties entre les membres. Cependant, certaines activités communes à plusieurs équipes sont coordonnées à l’échelle de l’organisation.</div><p><strong>Question 1 :</strong> Dans une équipe Agile, comment peuvent être prises en charge certaines tâches de Test Management ?</p><div id="agile1" class="options"></div><p><strong>Question 2 :</strong> Qui peut prendre en charge les tâches qui concernent plusieurs équipes ou toute l’organisation ?</p><div id="agile2" class="options"></div><button class="primary" onclick="checkAgile()">Valider mes réponses</button><div class="feedback" id="fb2"></div></section>
+ <section class="result card" id="result" hidden><div class="trophy">🏁</div><div class="kicker">MISSION TERMINÉE</div><h2>Ton bilan</h2><p id="score"></p><p id="message"></p><div class="recap"><h3>À retenir</h3><div class="recap-grid"><div><b>Test Management</b><p>Responsabilité globale, leadership et pilotage : planifier, suivre/contrôler et clôturer.</p></div><div><b>Testing Role</b><p>Responsabilité technique : analyser, concevoir, implémenter et exécuter les tests.</p></div></div><p>En Agile, certaines tâches de management peuvent être assumées par l’équipe. Les tâches transverses peuvent être réalisées par des Test Managers en dehors de l’équipe de développement.</p></div><button class="primary" onclick="restart()">Recommencer</button></section>
+ <nav class="nav"><button class="secondary" id="prev" onclick="move(-1)" disabled>← Précédent</button><span id="step">1 / 3</span><button class="primary" id="next" onclick="move(1)" disabled>Mission suivante →</button></nav>
+</main><footer>ISTQB® Foundation Level · V4.0.1 · FL-1.4.5</footer>
+<script>
+const roles=[
+{q:"Préparer le plan de test, définir le calendrier de deux semaines et répartir les testeurs.",a:"Test Management Role",why:"La planification, l’organisation des ressources et du calendrier relèvent du Test Management."},
+{q:"Analyser l’exigence de virement et identifier les conditions à tester : compte valide, solde insuffisant, bénéficiaire invalide.",a:"Testing Role",why:"L’analyse de test identifie les caractéristiques et conditions qui doivent être testées."},
+{q:"Concevoir les cas de test avec les données et les résultats attendus pour un virement.",a:"Testing Role",why:"La conception des cas de test et des données relève de l’aspect technique du Testing Role."},
+{q:"Suivre l’avancement des tests, comparer le réalisé au planning et décider de réaffecter une ressource.",a:"Test Management Role",why:"Le suivi et le contrôle consistent à surveiller l’avancement et prendre les mesures nécessaires."},
+{q:"Préparer les comptes de test, les scripts automatisés et la suite de tests Virement.",a:"Testing Role",why:"L’implémentation prépare le Testware nécessaire à l’exécution."},
+{q:"Exécuter les tests, comparer les résultats obtenus aux résultats attendus et signaler un défaut.",a:"Testing Role",why:"L’exécution et le signalement des défauts observés relèvent du Testing Role."},
+{q:"Finaliser le rapport de synthèse et organiser l’archivage des éléments de test.",a:"Test Management Role",why:"La clôture et la communication du bilan sont des responsabilités principales du Test Management."}
+];
+const activities=[
+{q:"Test Planning – définir les objectifs, l’approche et les ressources.",a:"Test Management Role",why:"Le Test Management se concentre notamment sur la planification."},
+{q:"Test Monitoring and Control – suivre l’avancement et prendre des mesures correctives.",a:"Test Management Role",why:"Le suivi et le contrôle font partie des responsabilités principales du Test Management."},
+{q:"Test Completion – finaliser le rapport et clôturer les activités.",a:"Test Management Role",why:"La clôture du processus de test relève principalement du Test Management."},
+{q:"Test Analysis – identifier les conditions de test à partir des exigences.",a:"Testing Role",why:"L’analyse est une activité technique principalement portée par le Testing Role."},
+{q:"Test Design – élaborer les cas de test et les données nécessaires.",a:"Testing Role",why:"La conception des tests relève du Testing Role."},
+{q:"Test Implementation – préparer les scripts, suites et environnements.",a:"Testing Role",why:"L’implémentation du Testware fait partie des activités techniques."},
+{q:"Test Execution – lancer les tests et enregistrer les résultats.",a:"Testing Role",why:"L’exécution des tests relève du Testing Role."}
+];
+function renderQuestions(id,data,prefix){document.getElementById(id).innerHTML=data.map((x,i)=>`<article class="q"><label><b>${i+1}.</b> ${x.q}</label><select id="${prefix}${i}"><option value="">Choisir un rôle…</option><option>Test Management Role</option><option>Testing Role</option></select><div class="why" id="${prefix}why${i}"></div></article>`).join("")}
+renderQuestions("roleQuestions",roles,"r");renderQuestions("activityQuestions",activities,"a");
+function makeOptions(id,name,opts){document.getElementById(id).innerHTML=opts.map((x,i)=>`<label class="option"><input type="radio" name="${name}" value="${i}"><span>${String.fromCharCode(65+i)}. ${x}</span></label>`).join("")}
+makeOptions("agile1","ag1",["Elles peuvent être prises en charge par les membres de l’équipe Agile.","Elles doivent toujours être réalisées par un Test Manager externe.","Elles sont supprimées dans un contexte Agile."]);
+makeOptions("agile2","ag2",["Uniquement les développeurs.","Des Test Managers en dehors de l’équipe de développement.","Uniquement les utilisateurs finaux."]);
+let scores=[0,0,0],done=[false,false,false],current=0;
+function checkSet(data,prefix,idx,fb){let s=0;data.forEach((x,i)=>{let el=document.getElementById(prefix+i),ok=el.value===x.a;s+=ok?1:0;el.classList.toggle("right",ok);el.classList.toggle("wrong",!ok);let w=document.getElementById(prefix+"why"+i);w.innerHTML=`<b>${ok?"✓ Correct":"✗ Réponse attendue : "+x.a}</b><br>${x.why}`;w.classList.add("visible")});scores[idx]=s;done[idx]=true;showFeedback(fb,`<b>${s}/${data.length} bonnes réponses.</b> Consulte les explications pour bien distinguer les deux rôles.`,s===data.length);update()}
+function showFeedback(id,html,ok){let e=document.getElementById(id);e.innerHTML=html;e.className="feedback show "+(ok?"good":"")}
+function checkRoles(){checkSet(roles,"r",0,"fb0")}
+function checkActivities(){checkSet(activities,"a",1,"fb1")}
+function selected(n){let e=document.querySelector(`input[name="${n}"]:checked`);return e?+e.value:-1}
+function checkAgile(){let x=selected("ag1"),y=selected("ag2");if(x<0||y<0){showFeedback("fb2","Sélectionne une réponse pour chaque question.",false);return}let p=(x===0?1:0)+(y===1?1:0);scores[2]=p;done[2]=true;showFeedback("fb2",`${x===0?"✓":"✗"} <b>Équipe Agile :</b> certaines tâches de Test Management peuvent être prises en charge par l’équipe Agile.<br>${y===1?"✓":"✗"} <b>Activités transverses :</b> elles peuvent être réalisées par des Test Managers en dehors de l’équipe de développement.`,p===2);update()}
+function update(){let n=done.filter(Boolean).length;document.getElementById("progressText").textContent=`Mission ${current+1} sur 3`;document.getElementById("progressPct").textContent=Math.round(n/3*100)+" %";document.getElementById("progressBar").style.width=(n/3*100)+"%";document.getElementById("next").disabled=!done[current]}
+function move(d){if(d===1&&current===2){finish();return}current=Math.max(0,Math.min(2,current+d));document.querySelectorAll(".mission").forEach((x,i)=>x.classList.toggle("active",i===current));document.getElementById("prev").disabled=current===0;document.getElementById("next").textContent=current===2?"Voir mon résultat →":"Mission suivante →";document.getElementById("step").textContent=(current+1)+" / 3";update();window.scrollTo({top:0,behavior:"smooth"})}
+function finish(){document.querySelectorAll(".mission,.nav").forEach(x=>x.hidden=true);document.getElementById("result").hidden=false;let n=scores.reduce((a,b)=>a+b,0),max=roles.length+activities.length+2;document.getElementById("score").innerHTML=`Score : <b>${n} / ${max}</b> (${Math.round(n/max*100)} %)`;document.getElementById("message").textContent=n>=14?"Excellent ! Tu distingues clairement les responsabilités des deux rôles et leur adaptation en Agile.":n>=10?"Bon travail ! Revois les activités associées à chaque rôle.":"Continue à t’entraîner : retiens que le Test Management pilote le processus et que le Testing Role porte les aspects techniques."}
+function restart(){location.reload()}
+document.getElementById("prev").disabled=true;update();
+</script>
+</body></html>

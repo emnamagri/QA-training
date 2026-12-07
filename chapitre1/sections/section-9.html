@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quiz interactif ISTQB sur les sept principes fondamentaux du test.">
+  <title>Section 9 – Quiz sur les 7 principes du test | ISTQB</title>
+  <link rel="stylesheet" href="./section-9.css">
+</head>
+<body>
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="eyebrow">CHAPITRE 1 · FL-1.3 · SKILL 3</div>
+      <h1>Section 9 : Quiz – Les 7 principes du test</h1>
+      <p class="hero-intro">Vérifie ta compréhension des sept principes ISTQB à travers 9 questions inspirées de situations et de notions essentielles du syllabus.</p>
+      <div class="hero-meta">
+        <span>9 questions</span><span>·</span><span>Une seule bonne réponse</span><span>·</span><span>Explications détaillées</span>
+      </div>
+    </section>
+
+    <section class="quiz-card" id="quizCard" aria-live="polite">
+      <div class="quiz-topline">
+        <div>
+          <span class="small-label">PROGRESSION DU QUIZ</span>
+          <strong id="progressText">Question 1 / 9</strong>
+        </div>
+        <div class="score-pill">Score <strong id="scoreText">0 / 9</strong></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="question-number" id="questionNumber">QUESTION 01</div>
+      <h2 id="questionText"></h2>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" hidden></div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-secondary" id="previousBtn" type="button">← Précédente</button>
+        <button class="btn btn-primary" id="validateBtn" type="button" disabled>Valider ma réponse</button>
+        <button class="btn btn-primary" id="nextBtn" type="button" hidden>Question suivante →</button>
+      </div>
+    </section>
+
+    <section class="result-card" id="resultCard" hidden>
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <div class="eyebrow">QUIZ TERMINÉ</div>
+      <h2 id="resultTitle">Bravo !</h2>
+      <p id="resultMessage"></p>
+      <div class="final-score"><strong id="finalScore">0 / 9</strong><span>bonnes réponses</span></div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="retryBtn" type="button">Recommencer le quiz</button>
+        <a class="btn btn-secondary" href="../index.html">Retour au chapitre</a>
+      </div>
+    </section>
+
+    <aside class="learning-note">
+      <span class="note-icon">💡</span>
+      <p><strong>À retenir :</strong> les sept principes du test guident les décisions de test. Ils ne constituent pas une méthode unique à appliquer mécaniquement : leur mise en œuvre dépend notamment du contexte du projet.</p>
+    </aside>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "Pourquoi les « tests exhaustifs » sont-ils considérés comme impossibles ?",
+        options: [
+          "Tester toutes les combinaisons d’entrées et de préconditions n’est pas réalisable, sauf dans des cas très simples.",
+          "Parce que les testeurs ne disposent pas d’une formation suffisante.",
+          "Parce que les ordinateurs modernes ne sont pas assez rapides pour exécuter les tests.",
+          "Parce que les développeurs empêchent les testeurs d’accéder à tout le code."
+        ],
+        correct: 0,
+        explanation: "Les tests exhaustifs consistent à tester toutes les combinaisons possibles d’entrées, de préconditions et de chemins d’exécution. Dans presque tous les logiciels réels, le nombre de combinaisons est immense. Les tests exhaustifs ne sont donc possibles que dans des cas très simples.",
+        wrong: [
+          "",
+          "La limite ne vient pas des compétences des testeurs, mais du très grand nombre de combinaisons possibles.",
+          "Même des ordinateurs extrêmement rapides ne supprimeraient pas l’explosion combinatoire du nombre de cas de test.",
+          "L’accès au code source n’est pas lié à l’impossibilité de tester toutes les combinaisons."
+        ]
+      },
+      {
+        q: "Quelles approches faut-il utiliser pour concentrer les efforts de test au lieu d’essayer de tout tester ?",
+        options: [
+          "La chance et l’intuition.",
+          "Les techniques de test, la priorisation et les tests basés sur les risques.",
+          "Tester uniquement l’interface utilisateur.",
+          "Exécuter les mêmes tests plus rapidement."
+        ],
+        correct: 1,
+        explanation: "Puisque les tests exhaustifs sont impossibles, les testeurs sélectionnent les tests les plus utiles en s’appuyant sur les techniques de conception des tests, la priorisation et l’analyse des risques. Ces approches permettent d’optimiser la détection des défauts avec les ressources disponibles.",
+        wrong: [
+          "Les tests professionnels reposent sur des méthodes systématiques, et non sur la chance.",
+          "",
+          "Tester uniquement l’interface utilisateur laisse de côté de nombreuses parties importantes du système.",
+          "Exécuter les mêmes tests plus vite n’améliore pas, à lui seul, la couverture des tests."
+        ]
+      },
+      {
+        q: "Pourquoi les tests précoces permettent-ils d’économiser du temps et de l’argent ?",
+        options: [
+          "Parce qu’ils permettent aux testeurs de terminer leur journée plus tôt.",
+          "Parce qu’ils empêchent les développeurs de commettre des erreurs.",
+          "Parce que les défauts corrigés tôt ne provoqueront pas de défauts ultérieurs dans les produits d’activités qui en découlent.",
+          "Parce que les tests statiques sont toujours gratuits."
+        ],
+        correct: 2,
+        explanation: "La détection précoce des défauts empêche leur propagation vers les produits d’activités des étapes suivantes. Corriger un défaut au niveau des exigences ou de la conception coûte généralement moins cher que le corriger après l’implémentation ou la livraison.",
+        wrong: [
+          "Le fait de terminer plus tôt la journée des testeurs n’a aucun rapport avec la qualité du logiciel.",
+          "Les tests précoces ne peuvent pas empêcher les développeurs de commettre des erreurs.",
+          "",
+          "Les tests statiques sont utiles, mais ils nécessitent du temps et des efforts."
+        ]
+      },
+      {
+        q: "Le principe « Les défauts se regroupent » illustre quel principe connu ?",
+        options: [
+          "Les lois de Newton.",
+          "Le principe de Pareto.",
+          "Le paradoxe du pesticide.",
+          "L’illusion de l’absence de défauts."
+        ],
+        correct: 1,
+        explanation: "Le principe de Pareto, souvent résumé par la règle des 80/20, suggère qu’environ 80 % des défauts peuvent être concentrés dans environ 20 % des composants du logiciel. Les défauts ont donc tendance à se regrouper dans un petit nombre de modules.",
+        wrong: [
+          "Les lois de Newton décrivent des phénomènes physiques, et non la répartition des défauts logiciels.",
+          "",
+          "Le paradoxe du pesticide concerne la diminution de l’efficacité des tests répétés.",
+          "L’illusion de l’absence de défauts concerne la satisfaction des besoins des utilisateurs, et non la concentration des défauts."
+        ]
+      },
+      {
+        q: "Que se passe-t-il lorsque les tests « s’usent » ?",
+        options: [
+          "L’ordinateur qui exécute les tests devient plus lent.",
+          "Les mêmes tests, répétés de nombreuses fois, deviennent moins efficaces pour détecter de nouveaux défauts.",
+          "Les scripts de test se suppriment automatiquement.",
+          "Le logiciel devient immunisé contre tous les futurs défauts."
+        ],
+        correct: 1,
+        explanation: "La répétition des mêmes tests finit par détecter de moins en moins de nouveaux défauts, notamment parce que les défauts précédemment détectés ont été corrigés. La découverte de nouveaux défauts nécessite souvent de nouveaux cas de test ou la modification des cas existants.",
+        wrong: [
+          "Le problème concerne l’efficacité des tests, et non la vitesse de l’ordinateur.",
+          "Les scripts de test ne disparaissent pas automatiquement.",
+          "Un logiciel ne devient jamais totalement immunisé contre les défauts."
+        ]
+      },
+      {
+        q: "Comment peut-on surmonter l’effet d’usure des tests ?",
+        options: [
+          "En modifiant les tests et les données existants, et en créant de nouveaux tests.",
+          "En exécutant exactement les mêmes tests plus fréquemment.",
+          "En recrutant de nouveaux testeurs pour exécuter les mêmes anciens tests.",
+          "En arrêtant tous les tests pendant un mois."
+        ],
+        correct: 0,
+        explanation: "Pour maintenir l’efficacité des tests, les testeurs doivent concevoir de nouveaux cas de test, modifier les tests existants, utiliser différentes données de test et explorer de nouveaux scénarios.",
+        wrong: [
+          "",
+          "Répéter davantage les mêmes tests n’augmente pas leur efficacité pour détecter de nouveaux défauts.",
+          "De nouveaux testeurs qui exécutent les mêmes tests obtiennent généralement les mêmes résultats.",
+          "Arrêter les tests augmente les risques du projet au lieu de résoudre le problème."
+        ]
+      },
+      {
+        q: "Le principe 6 indique que « les tests dépendent du contexte ». Quel exemple illustre ce principe ?",
+        options: [
+          "Utiliser le même plan de test pour un jeu mobile et un système de sécurité de réacteur nucléaire.",
+          "Tester un site e-commerce différemment d’un dispositif médical critique pour la sécurité.",
+          "Effectuer les tests uniquement les lundis et mardis.",
+          "Tester uniquement les parties du code que le testeur comprend."
+        ],
+        correct: 1,
+        explanation: "Les systèmes présentent des risques et des exigences de qualité différents. Un site e-commerce met notamment l’accent sur l’ergonomie et les transactions, tandis qu’un dispositif médical doit accorder une attention particulière à la sécurité et à la conformité réglementaire. L’approche de test doit donc être adaptée au contexte.",
+        wrong: [
+          "Des contextes différents nécessitent des approches de test différentes.",
+          "",
+          "Le choix des jours de test n’illustre pas la dépendance des tests au contexte du produit.",
+          "Le périmètre des tests doit être déterminé selon les risques et les exigences, et non selon les préférences du testeur."
+        ]
+      },
+      {
+        q: "Qu’est-ce que « l’illusion de l’absence de défauts » ?",
+        options: [
+          "La croyance selon laquelle les tests peuvent trouver tous les bogues.",
+          "L’idée erronée que corriger tous les défauts détectés garantit le succès d’un système.",
+          "L’idée que la documentation ne peut pas contenir de défauts.",
+          "La croyance selon laquelle les utilisateurs ne se soucient pas de la qualité."
+        ],
+        correct: 1,
+        explanation: "Un produit peut contenir très peu de défauts, voire aucun défaut connu, et néanmoins échouer parce qu’il ne répond pas aux besoins des utilisateurs ou aux exigences métier. Un produit sans défauts connus n’est pas nécessairement un produit réussi.",
+        wrong: [
+          "Cette idée est davantage liée à l’impossibilité des tests exhaustifs.",
+          "",
+          "La documentation peut également contenir des défauts.",
+          "Les utilisateurs accordent de l’importance à la qualité et à l’ergonomie du produit."
+        ]
+      },
+      {
+        q: "Pour éviter l’illusion de l’absence de défauts, quelle activité faut-il réaliser en complément de la vérification ?",
+        options: [
+          "Le débogage.",
+          "Les tests exhaustifs.",
+          "La validation, qui consiste à vérifier si le système répond aux besoins des utilisateurs.",
+          "Uniquement les tests unitaires."
+        ],
+        correct: 2,
+        explanation: "La vérification répond à la question : « Construisons-nous le produit correctement ? » La validation répond à la question : « Construisons-nous le bon produit ? » Le système doit respecter les spécifications (vérification), mais aussi satisfaire les besoins et les attentes des utilisateurs (validation).",
+        wrong: [
+          "Le débogage permet de diagnostiquer et de corriger des défauts, mais ne confirme pas que le bon produit a été construit.",
+          "Les tests exhaustifs sont impossibles pour les systèmes non triviaux.",
+          "Les tests unitaires vérifient des composants isolés et ne peuvent pas garantir, à eux seuls, que le système complet répond aux besoins des utilisateurs."
+        ]
+      }
+    ];
+
+    let current = 0;
+    let selected = null;
+    const responses = Array(questions.length).fill(null);
+
+    const answersBox = document.getElementById("answers");
+    const feedback = document.getElementById("feedback");
+    const validateBtn = document.getElementById("validateBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const previousBtn = document.getElementById("previousBtn");
+
+    function getScore() {
+      return responses.reduce((total, answer, index) =>
+        total + (answer === questions[index].correct ? 1 : 0), 0);
+    }
+
+    function renderQuestion() {
+      const item = questions[current];
+      selected = responses[current];
+      document.getElementById("progressText").textContent = `Question ${current + 1} / ${questions.length}`;
+      document.getElementById("scoreText").textContent = `${getScore()} / ${questions.length}`;
+      document.getElementById("questionNumber").textContent = `QUESTION ${String(current + 1).padStart(2, "0")}`;
+      document.getElementById("progressFill").style.width = `${((current + 1) / questions.length) * 100}%`;
+      document.getElementById("questionText").textContent = item.q;
+      answersBox.innerHTML = "";
+      feedback.hidden = true;
+      feedback.innerHTML = "";
+
+      item.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer-option";
+        button.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + index)}</span><span class="option-text"></span>`;
+        button.querySelector(".option-text").textContent = option;
+        button.addEventListener("click", () => {
+          if (responses[current] !== null) return;
+          selected = index;
+          document.querySelectorAll(".answer-option").forEach(el => el.classList.remove("selected"));
+          button.classList.add("selected");
+          validateBtn.disabled = false;
+        });
+        answersBox.appendChild(button);
+      });
+
+      previousBtn.disabled = current === 0;
+      if (responses[current] !== null) {
+        showAnswer(responses[current]);
+      } else {
+        validateBtn.hidden = false;
+        validateBtn.disabled = true;
+        nextBtn.hidden = true;
+      }
+    }
+
+    function showAnswer(answerIndex) {
+      const item = questions[current];
+      const isCorrect = answerIndex === item.correct;
+
+      document.querySelectorAll(".answer-option").forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.correct) button.classList.add("correct");
+        if (index === answerIndex && !isCorrect) button.classList.add("incorrect");
+      });
+
+      const explanations = item.options.map((option, index) => {
+        if (index === item.correct) return "";
+        return `<li><strong>${String.fromCharCode(65 + index)}.</strong> ${item.wrong[index]}</li>`;
+      }).filter(Boolean).join("");
+
+      feedback.hidden = false;
+      feedback.innerHTML = `
+        <div class="feedback-heading ${isCorrect ? "is-correct" : "is-incorrect"}">
+          <span>${isCorrect ? "✓ Bonne réponse !" : "✕ Réponse incorrecte"}</span>
+          <span class="correct-label">Bonne réponse : ${String.fromCharCode(65 + item.correct)}</span>
+        </div>
+        <p class="explanation">${item.explanation}</p>
+        <details class="why-details">
+          <summary>Pourquoi les autres propositions sont-elles incorrectes ?</summary>
+          <ul>${explanations}</ul>
+        </details>`;
+      validateBtn.hidden = true;
+      nextBtn.hidden = false;
+      nextBtn.textContent = current === questions.length - 1 ? "Voir mon résultat →" : "Question suivante →";
+      document.getElementById("scoreText").textContent = `${getScore()} / ${questions.length}`;
+    }
+
+    validateBtn.addEventListener("click", () => {
+      if (selected === null || responses[current] !== null) return;
+      responses[current] = selected;
+      showAnswer(selected);
+    });
+
+    previousBtn.addEventListener("click", () => {
+      if (current > 0) {
+        current--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < questions.length - 1) {
+        current++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    function showResults() {
+      document.getElementById("quizCard").hidden = true;
+      document.getElementById("resultCard").hidden = false;
+      const total = getScore();
+      document.getElementById("finalScore").textContent = `${total} / ${questions.length}`;
+
+      let title, message, icon;
+      if (total >= 8) {
+        title = "Excellent travail !";
+        message = "Tu maîtrises bien les principes du test et sais appliquer les notions essentielles. Continue à t’entraîner avec des situations professionnelles.";
+        icon = "🏆";
+      } else if (total >= 6) {
+        title = "Très bon effort !";
+        message = "Tu as de bonnes bases. Relis les explications des questions manquées pour consolider ta compréhension.";
+        icon = "👏";
+      } else if (total >= 4) {
+        title = "Tu progresses !";
+        message = "Plusieurs notions sont acquises. Revois les principes concernés, puis recommence le quiz pour progresser.";
+        icon = "📘";
+      } else {
+        title = "Continue à t'entraîner !";
+        message = "Prends le temps de revoir les sept principes et leurs applications avant de refaire le quiz.";
+        icon = "💪";
+      }
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("resultMessage").textContent = message;
+      document.getElementById("resultIcon").textContent = icon;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("retryBtn").addEventListener("click", () => {
+      current = 0;
+      selected = null;
+      responses.fill(null);
+      document.getElementById("resultCard").hidden = true;
+      document.getElementById("quizCard").hidden = false;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Section 1 | Modèles de développement logiciel</title>
+    <link rel="stylesheet" href="section-1.css">
+</head>
+
+<body>
+
+<header class="entete">
+    <a href="../../index.html" class="logo">
+        ISTQB <span>V4.0</span>
+    </a>
+
+    <a href="../index.html" class="retour">
+        ← Retour au chapitre 2
+    </a>
+</header>
+
+<main class="conteneur">
+
+    <div class="fil-ariane">
+        Chapitre 2 / Section 1 / Exercice pratique
+    </div>
+
+    <section class="introduction">
+        <span class="etiquette">ACTIVITÉ PRATIQUE</span>
+
+        <h1>Trois façons de développer un même logiciel</h1>
+
+        <p>
+            Une bibliothèque souhaite créer une plateforme permettant
+            aux utilisateurs de rechercher des livres, de consulter
+            leur disponibilité et de les réserver.
+        </p>
+
+        <p>
+            Trois équipes proposent des approches différentes pour
+            réaliser ce projet. Votre mission est de comprendre
+            leur organisation et de distinguer les modèles utilisés.
+        </p>
+
+        <div class="objectif">
+            <strong>🎯 Votre objectif :</strong>
+            Identifier les différences entre le développement
+            séquentiel, itératif et incrémental, ainsi que leur
+            influence sur les activités de test.
+        </div>
+    </section>
+
+    <section class="progression">
+        <div class="progression-infos">
+            <strong id="etapeTexte">Mission 1 sur 3</strong>
+            <span id="progressionTexte">0 % terminé</span>
+        </div>
+
+        <div class="barre">
+            <div id="barreProgression"></div>
+        </div>
+    </section>
+
+    <section class="mission" id="mission">
+
+        <div class="mission-entete">
+            <span id="missionNumero">MISSION 01</span>
+            <span class="type">OBSERVATION</span>
+        </div>
+
+        <h2 id="missionTitre">L'équipe A : un projet organisé par phases</h2>
+
+        <p id="missionDescription" class="description"></p>
+
+        <div id="scenario" class="scenario"></div>
+
+        <div class="question">
+            <h3>À vous de jouer !</h3>
+            <p id="questionTexte">
+                Quel modèle de développement cette équipe utilise-t-elle ?
+            </p>
+
+            <div id="choix" class="choix"></div>
+        </div>
+
+        <div id="correction" class="correction" hidden></div>
+
+        <button id="boutonSuivant" class="bouton-principal" hidden>
+            Mission suivante →
+        </button>
+
+    </section>
+
+    <section id="bilan" hidden>
+
+        <div class="bilan-entete">
+            <span>🎉</span>
+            <h2>Bravo ! Vous avez terminé les trois missions.</h2>
+            <p id="scoreFinal"></p>
+        </div>
+
+        <h3>Comparons les trois modèles</h3>
+
+        <div class="tableau-conteneur">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Critère</th>
+                        <th>Séquentiel</th>
+                        <th>Itératif</th>
+                        <th>Incrémental</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Organisation</td>
+                        <td>Phases successives</td>
+                        <td>Cycles répétés</td>
+                        <td>Ajout progressif de fonctionnalités</td>
+                    </tr>
+
+                    <tr>
+                        <td>Évolution du produit</td>
+                        <td>Principalement après les phases prévues</td>
+                        <td>Amélioration d'une version à chaque cycle</td>
+                        <td>Enrichissement à chaque ajout</td>
+                    </tr>
+
+                    <tr>
+                        <td>Retours</td>
+                        <td>Possibles pendant le projet</td>
+                        <td>Utilisés pour améliorer le produit</td>
+                        <td>Utilisés pour guider les ajouts suivants</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tests</td>
+                        <td>Préparés tôt, exécutés lorsque le logiciel est disponible</td>
+                        <td>Effectués à chaque cycle selon les éléments disponibles</td>
+                        <td>Effectués pour chaque ajout et sur les fonctionnalités existantes</td>
+                    </tr>
+
+                    <tr>
+                        <td>Livraison</td>
+                        <td>Généralement en fin de projet</td>
+                        <td>Des versions peuvent être évaluées à chaque cycle</td>
+                        <td>Fonctionnalités livrées progressivement</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="a-retenir">
+            <h3>💡 À retenir pour l'examen ISTQB</h3>
+
+            <p>
+                <strong>Séquentiel :</strong> les activités sont organisées
+                principalement selon une succession de phases.
+            </p>
+
+            <p>
+                <strong>Itératif :</strong> le produit est développé,
+                évalué et amélioré à travers des cycles répétés.
+            </p>
+
+            <p>
+                <strong>Incrémental :</strong> le produit s'enrichit
+                progressivement avec de nouvelles fonctionnalités.
+            </p>
+
+            <p class="attention">
+                Attention : les approches itérative et incrémentale
+                ne sont pas nécessairement opposées. Un projet peut
+                combiner les deux.
+            </p>
+        </div>
+
+        <button id="recommencer" class="bouton-principal">
+            ↻ Recommencer l'exercice
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    ISTQB Foundation Level V4.0 – Apprendre à tester autrement
+</footer>
+
+<script>
+const missions = [
+
+    {
+        numero: "MISSION 01",
+        titre: "L'équipe A : un projet organisé par phases",
+        description:
+            "L'équipe A souhaite développer la plateforme complète avant sa mise à disposition. Elle commence par définir précisément tous les besoins de la bibliothèque.",
+
+        etapes: [
+            {
+                titre: "1. Analyse des besoins",
+                detail: "Toutes les fonctionnalités sont identifiées : recherche, consultation, réservation et gestion des comptes."
+            },
+            {
+                titre: "2. Conception",
+                detail: "L'architecture et la structure de l'application sont définies."
+            },
+            {
+                titre: "3. Réalisation",
+                detail: "Les développeurs réalisent l'ensemble des fonctionnalités prévues."
+            },
+            {
+                titre: "4. Tests",
+                detail: "Les testeurs exécutent les tests dynamiques sur le logiciel disponible. Ils avaient toutefois préparé les tests dès les premières phases."
+            },
+            {
+                titre: "5. Livraison",
+                detail: "La plateforme complète est mise à disposition des utilisateurs."
+            }
+        ],
+
+        question: "Quel modèle correspond à cette organisation ?",
+        reponse: "sequentiel",
+        explication:
+            "Exact ! Les activités sont organisées principalement en phases successives : analyse, conception, réalisation, tests et livraison. Il s'agit du modèle séquentiel. Attention : les activités de test ne commencent pas uniquement à la fin. Les testeurs peuvent participer dès l'analyse des besoins, à travers les revues, l'analyse et la conception des tests.",
+        indice: "Observez l'organisation des phases : chacune suit principalement la précédente."
+    },
+
+    {
+        numero: "MISSION 02",
+        titre: "L'équipe B : un produit amélioré à chaque cycle",
+        description:
+            "L'équipe B commence par développer une première version de la plateforme. Après son évaluation, elle recueille les retours des bibliothécaires et des utilisateurs.",
+
+        etapes: [
+            {
+                titre: "1. Premier cycle",
+                detail: "L'équipe réalise une première version de la recherche de livres."
+            },
+            {
+                titre: "2. Évaluation",
+                detail: "Les utilisateurs testent cette version et signalent les difficultés rencontrées."
+            },
+            {
+                titre: "3. Amélioration",
+                detail: "L'équipe améliore la recherche et corrige les problèmes identifiés."
+            },
+            {
+                titre: "4. Nouveau cycle",
+                detail: "L'équipe développe une nouvelle version, puis l'évalue à nouveau."
+            },
+            {
+                titre: "5. Répétition",
+                detail: "Les cycles se poursuivent pour affiner et améliorer progressivement le produit."
+            }
+        ],
+
+        question: "Quel modèle correspond à cette organisation ?",
+        reponse: "iteratif",
+        explication:
+            "Exact ! Le modèle itératif repose sur des cycles répétés. À chaque cycle, le produit est développé, évalué et amélioré grâce aux retours et aux résultats obtenus. L'objectif principal illustré ici est le perfectionnement progressif du produit.",
+        indice: "Observez ce qui se répète : développer, évaluer et améliorer."
+    },
+
+    {
+        numero: "MISSION 03",
+        titre: "L'équipe C : des fonctionnalités ajoutées progressivement",
+        description:
+            "L'équipe C décide de rendre la plateforme utilisable rapidement, sans attendre que toutes les fonctionnalités soient terminées.",
+
+        etapes: [
+            {
+                titre: "1. Premier ajout",
+                detail: "L'équipe réalise et teste la fonctionnalité de création de compte, puis la livre."
+            },
+            {
+                titre: "2. Deuxième ajout",
+                detail: "Elle développe la recherche de livres et l'intègre à la fonctionnalité existante."
+            },
+            {
+                titre: "3. Troisième ajout",
+                detail: "Elle ajoute la réservation de livres."
+            },
+            {
+                titre: "4. Quatrième ajout",
+                detail: "Elle ajoute le suivi des réservations."
+            },
+            {
+                titre: "5. Vérification",
+                detail: "Avant chaque livraison, l'équipe teste les nouvelles fonctionnalités et vérifie que les anciennes fonctionnent toujours."
+            }
+        ],
+
+        question: "Quel modèle correspond à cette organisation ?",
+        reponse: "incremental",
+        explication:
+            "Exact ! Le modèle incrémental consiste à enrichir progressivement le produit en ajoutant de nouvelles fonctionnalités. Chaque ajout est intégré aux fonctionnalités existantes. Les tests de non-régression permettent notamment de vérifier que les nouvelles fonctionnalités n'ont pas affecté celles déjà développées.",
+        indice: "Observez comment le produit s'enrichit : compte, recherche, réservation, suivi."
+    }
+
+];
+
+let missionActuelle = 0;
+let score = 0;
+let repondu = false;
+
+const scenario = document.getElementById("scenario");
+const choix = document.getElementById("choix");
+const correction = document.getElementById("correction");
+const boutonSuivant = document.getElementById("boutonSuivant");
+
+const reponsesPossibles = [
+    {
+        valeur: "sequentiel",
+        texte: "A. Modèle séquentiel"
+    },
+    {
+        valeur: "iteratif",
+        texte: "B. Modèle itératif"
+    },
+    {
+        valeur: "incremental",
+        texte: "C. Modèle incrémental"
+    }
+];
+
+function afficherMission() {
+
+    const mission = missions[missionActuelle];
+
+    repondu = false;
+
+    document.getElementById("missionNumero").textContent = mission.numero;
+    document.getElementById("missionTitre").textContent = mission.titre;
+    document.getElementById("missionDescription").textContent = mission.description;
+    document.getElementById("questionTexte").textContent = mission.question;
+
+    document.getElementById("etapeTexte").textContent =
+        "Mission " + (missionActuelle + 1) + " sur 3";
+
+    const pourcentage = Math.round((missionActuelle / 3) * 100);
+
+    document.getElementById("progressionTexte").textContent =
+        pourcentage + " % terminé";
+
+    document.getElementById("barreProgression").style.width =
+        pourcentage + "%";
+
+    scenario.innerHTML = `
+        <h3>Déroulement du projet</h3>
+        <div class="etapes">
+            ${mission.etapes.map((etape, index) => `
+                <div class="etape">
+                    <div class="etape-numero">${index + 1}</div>
+                    <div class="etape-contenu">
+                        <strong>${etape.titre}</strong>
+                        <p>${etape.detail}</p>
+                    </div>
+                </div>
+            `).join("")}
+        </div>
+        <div class="indice">
+            💡 <strong>Indice :</strong> ${mission.indice}
+        </div>
+    `;
+
+    choix.innerHTML = "";
+
+    reponsesPossibles.forEach(reponse => {
+
+        const bouton = document.createElement("button");
+
+        bouton.className = "choix-bouton";
+        bouton.textContent = reponse.texte;
+
+        bouton.addEventListener("click", () => {
+            verifierReponse(reponse.valeur, bouton);
+        });
+
+        choix.appendChild(bouton);
+    });
+
+    correction.hidden = true;
+    boutonSuivant.hidden = true;
+}
+
+function verifierReponse(valeur, bouton) {
+
+    if (repondu) return;
+
+    repondu = true;
+
+    const mission = missions[missionActuelle];
+    const correcte = valeur === mission.reponse;
+
+    if (correcte) {
+        score++;
+    }
+
+    document.querySelectorAll(".choix-bouton").forEach(element => {
+        element.disabled = true;
+
+        if (
+            element.textContent.startsWith(
+                reponsesPossibles.find(r => r.valeur === mission.reponse).texte.substring(0, 1)
+            ) && element.textContent ===
+            reponsesPossibles.find(r => r.valeur === mission.reponse).texte
+        ) {
+            element.classList.add("bonne-reponse");
+        }
+    });
+
+    if (!correcte) {
+        bouton.classList.add("mauvaise-reponse");
+    }
+
+    correction.hidden = false;
+
+    correction.className = correcte
+        ? "correction correcte"
+        : "correction incorrecte";
+
+    correction.innerHTML = `
+        <h3>${correcte ? "✓ Bonne réponse !" : "✗ Ce n'est pas la bonne réponse."}</h3>
+        <p>${mission.explication}</p>
+    `;
+
+    boutonSuivant.hidden = false;
+
+    boutonSuivant.textContent =
+        missionActuelle === 2
+            ? "Voir mon bilan →"
+            : "Mission suivante →";
+
+}
+
+boutonSuivant.addEventListener("click", () => {
+
+    missionActuelle++;
+
+    if (missionActuelle < missions.length) {
+        afficherMission();
+    } else {
+        afficherBilan();
+    }
+
+});
+
+function afficherBilan() {
+
+    document.getElementById("mission").hidden = true;
+    document.querySelector(".progression").hidden = true;
+
+    const bilan = document.getElementById("bilan");
+    bilan.hidden = false;
+
+    document.getElementById("barreProgression").style.width = "100%";
+
+    document.getElementById("scoreFinal").textContent =
+        "Votre résultat : " + score + " / 3 bonnes réponses.";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("recommencer").addEventListener("click", () => {
+
+    missionActuelle = 0;
+    score = 0;
+
+    document.getElementById("mission").hidden = false;
+    document.querySelector(".progression").hidden = false;
+    document.getElementById("bilan").hidden = true;
+
+    afficherMission();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+afficherMission();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+
+.chapter-main {
+    padding-top: 25px;
+    padding-bottom: 70px;
+}
+
+.breadcrumb {
+    display: flex;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.breadcrumb a {
+    color: var(--secondary);
+}
+
+.chapter-hero {
+    background: var(--primary);
+    color: white;
+    padding: 45px;
+    border-radius: 18px;
+    margin-bottom: 45px;
+}
+
+.chapter-tag {
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.chapter-hero h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 15px 0;
+}
+
+.chapter-hero p {
+    opacity: 0.85;
+    max-width: 700px;
+}
+
+.learning-section,
+.content-section {
+    margin-bottom: 45px;
+}
+
+.learning-section h2,
+.content-section h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.objective-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.objective-card span {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.objective-card p {
+    font-size: 14px;
+}
+
+.sections-list {
+    display: grid;
+    gap: 12px;
+}
+
+.section-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.section-number {
+    color: var(--secondary);
+    font-weight: bold;
+    min-width: 45px;
+}
+
+.section-card h3 {
+    font-size: 15px;
+    color: var(--primary);
+    flex: 1;
+}
+
+.section-arrow {
+    color: var(--secondary);
+}
+
+.chapter-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 50px;
+}
+
+.chapter-navigation a,
+.back-home {
+    color: white;
+    background: var(--secondary);
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.chapter-navigation a[hidden] {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .chapter-hero {
+        padding: 28px;
+    }
+
+    .objectives-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-navigation {
+        flex-direction: column;
+    }
+
+    .chapter-navigation a {
+        text-align: center;
+    }
+}

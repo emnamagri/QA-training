@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission 6 – Erreurs, défauts, défaillances et causes racines | ISTQB</title>
+  <link rel="stylesheet" href="./section-6.css">
+</head>
+<body>
+<header class="site-header">
+    <a href="../../index.html" class="home-logo"
+       title="Retour à l'accueil">
+        <span class="logo-main">ISTQB<span class="registered">®</span></span>
+        <span class="logo-sub">CERTIFIED TESTER</span>
+        <span class="logo-version">FOUNDATION LEVEL · V4.0.1</span>
+    </a>
+</header><header>
+    <div class="logo">GOMYCODE | ISTQB</div>
+    <div class="header-label">CTFL v4.0.1 · Chapitre 1</div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow">SECTION 6 · FL-1.2.3 · K2</div>
+    <h1>Mission 6 – De l’erreur à la défaillance</h1>
+    <p class="lead">Enquête sur un problème de coupon dans une application e-commerce : identifie l’erreur humaine, le défaut dans le code, la défaillance observée et la cause racine.</p>
+    <div class="hero-tags"><span>🕵️ Enquête QA</span><span>🐞 Analyse d’anomalie</span><span>⏱️ 15–20 min</span></div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Progression de la mission</span><strong id="progressText">0 / 6 étapes</strong></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+    </div>
+  </section>
+
+  <section class="brief panel">
+    <div class="section-kicker">📁 DOSSIER INCIDENT</div>
+    <h2>Le coupon SAVE20 accorde une remise inattendue</h2>
+    <p>Une boutique en ligne propose le coupon <strong>SAVE20</strong>. La règle métier indique que cette remise de 20 % est valable uniquement pour les produits dont le prix est supérieur ou égal à <strong>100 €</strong>.</p>
+    <div class="incident-grid">
+      <div class="incident-item"><span class="mini-label">Règle attendue</span><strong>Remise si prix ≥ 100 €</strong></div>
+      <div class="incident-item"><span class="mini-label">Produit concerné</span><strong>T-shirt : 40 €</strong></div>
+      <div class="incident-item"><span class="mini-label">Comportement observé</span><strong>Remise de 20 % appliquée</strong></div>
+    </div>
+    <div class="alert"><strong>Ta mission :</strong> remonter la chaîne de l’incident et proposer des actions pour éviter qu’il se reproduise.</div>
+  </section>
+
+  <section class="mission panel" id="step1">
+    <div class="step-heading"><span class="step-number">01</span><div><div class="section-kicker">ÉTAPE 1 · COMPRENDRE</div><h2>Classe les événements</h2></div></div>
+    <p>Associe chaque situation au bon concept ISTQB. Attention : ces termes ne sont pas interchangeables.</p>
+    <div class="definition-cards">
+      <article><span class="concept error">ERREUR</span><p>Action humaine incorrecte : méprise, oubli ou mauvaise interprétation.</p></article>
+      <article><span class="concept defect">DÉFAUT</span><p>Imperfection dans un produit logiciel ou un document, introduite à la suite d’une erreur.</p></article>
+      <article><span class="concept failure">DÉFAILLANCE</span><p>Événement observable pendant l’exécution, lorsque le système ne réalise pas le service attendu.</p></article>
+      <article><span class="concept root">CAUSE RACINE</span><p>Raison fondamentale à l’origine du problème, qu’il faut traiter pour éviter sa réapparition.</p></article>
+    </div>
+    <div class="question-block">
+      <label for="class1">A. Le développeur interprète mal la règle et pense que SAVE20 s’applique à tous les produits.</label>
+      <select id="class1"><option value="">Choisir un concept…</option><option>Erreur</option><option>Défaut</option><option>Défaillance</option><option>Cause racine</option></select>
+      <label for="class2">B. Le code applique la remise sans vérifier le prix du produit.</label>
+      <select id="class2"><option value="">Choisir un concept…</option><option>Erreur</option><option>Défaut</option><option>Défaillance</option><option>Cause racine</option></select>
+      <label for="class3">C. Le client achète un T-shirt à 40 € et obtient une remise non autorisée.</label>
+      <select id="class3"><option value="">Choisir un concept…</option><option>Erreur</option><option>Défaut</option><option>Défaillance</option><option>Cause racine</option></select>
+      <label for="class4">D. L’équipe découvre que les règles d’éligibilité n’ont jamais été clarifiées ni revues.</label>
+      <select id="class4"><option value="">Choisir un concept…</option><option>Erreur</option><option>Défaut</option><option>Défaillance</option><option>Cause racine</option></select>
+      <button class="primary" onclick="checkClassification()">Vérifier mes réponses</button>
+      <p class="feedback" id="classificationFeedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="mission panel" id="step2">
+    <div class="step-heading"><span class="step-number">02</span><div><div class="section-kicker">ÉTAPE 2 · ANALYSER LE CODE</div><h2>Où se trouve le défaut ?</h2></div></div>
+    <p>Voici une version simplifiée de la logique développée pour appliquer le coupon :</p>
+    <pre class="code"><code>if (coupon === "SAVE20") {
+    applyDiscount(20);
+}</code></pre>
+    <p>Quelle condition métier manque dans ce code ?</p>
+    <div class="choices" id="codeChoices">
+      <button class="choice" data-correct="false">Vérifier que le client possède un compte.</button>
+      <button class="choice" data-correct="true">Vérifier que le prix du produit est supérieur ou égal à 100 €.</button>
+      <button class="choice" data-correct="false">Vérifier que le panier contient exactement un produit.</button>
+    </div>
+    <p class="feedback" id="codeFeedback" aria-live="polite"></p>
+  </section>
+
+  <section class="mission panel" id="step3">
+    <div class="step-heading"><span class="step-number">03</span><div><div class="section-kicker">ÉTAPE 3 · REPRODUIRE</div><h2>La défaillance se produit-elle toujours ?</h2></div></div>
+    <p>L’équipe remarque que le problème apparaît uniquement lorsque la boutique est utilisée avec la devise EUR. Les clients qui utilisent USD ne rencontrent pas le problème.</p>
+    <div class="currency-demo">
+      <div class="currency-card"><span>🇪🇺 EUR</span><strong>40 €</strong><small>Coupon accepté à tort</small><b class="bad">Défaillance observée</b></div>
+      <div class="currency-card"><span>🇺🇸 USD</span><strong>$40</strong><small>Coupon refusé</small><b class="good">Pas de défaillance observée</b></div>
+    </div>
+    <p class="question">Quelle affirmation est correcte ?</p>
+    <div class="choices" id="conditionChoices">
+      <button class="choice" data-correct="false">Un défaut provoque nécessairement une défaillance à chaque exécution.</button>
+      <button class="choice" data-correct="true">Un défaut peut rester latent et ne provoquer une défaillance que dans certaines conditions.</button>
+      <button class="choice" data-correct="false">En l’absence de défaillance en USD, le code ne contient aucun défaut.</button>
+    </div>
+    <p class="feedback" id="conditionFeedback" aria-live="polite"></p>
+  </section>
+
+  <section class="mission panel" id="step4">
+    <div class="step-heading"><span class="step-number">04</span><div><div class="section-kicker">ÉTAPE 4 · TROUVER LA CAUSE</div><h2>Remonte à la cause racine</h2></div></div>
+    <p>Après investigation, l’équipe constate que les règles d’éligibilité du coupon étaient ambiguës. Aucun atelier de clarification ni revue des exigences n’a été organisé avant le développement.</p>
+    <p class="question">Quelle est la meilleure cause racine à retenir ?</p>
+    <div class="choices" id="rootChoices">
+      <button class="choice" data-correct="false">Le client a utilisé un coupon sur un produit à 40 €.</button>
+      <button class="choice" data-correct="false">Le développeur a écrit une condition incorrecte.</button>
+      <button class="choice" data-correct="true">Les règles métier n’ont pas été suffisamment clarifiées et revues avant le développement.</button>
+    </div>
+    <p class="feedback" id="rootFeedback" aria-live="polite"></p>
+    <div class="note"><strong>À retenir :</strong> le défaut dans le code explique le comportement incorrect, mais la cause racine explique pourquoi ce défaut a été introduit.</div>
+  </section>
+
+  <section class="mission panel" id="step5">
+    <div class="step-heading"><span class="step-number">05</span><div><div class="section-kicker">ÉTAPE 5 · AGIR</div><h2>Choisis les actions correctives</h2></div></div>
+    <p>Tu fais partie de l’équipe QA. Sélectionne les actions qui réduisent le risque de réapparition du problème. Plusieurs réponses sont possibles.</p>
+    <div class="check-list" id="actionsList">
+      <label><input type="checkbox" value="true"> Clarifier et documenter les règles d’éligibilité du coupon.</label>
+      <label><input type="checkbox" value="true"> Organiser une revue des exigences avec développeurs, testeurs et métier.</label>
+      <label><input type="checkbox" value="true"> Ajouter des tests pour les prix inférieurs, égaux et supérieurs à 100 €.</label>
+      <label><input type="checkbox" value="true"> Ajouter des tests de régression pour les différentes devises.</label>
+      <label><input type="checkbox" value="false"> Corriger uniquement le cas EUR et ne rien vérifier d’autre.</label>
+      <label><input type="checkbox" value="false"> Supprimer le coupon SAVE20 pour éviter de traiter le problème.</label>
+    </div>
+    <button class="primary" onclick="checkActions()">Valider mes actions</button>
+    <p class="feedback" id="actionsFeedback" aria-live="polite"></p>
+  </section>
+
+  <section class="mission panel" id="step6">
+    <div class="step-heading"><span class="step-number">06</span><div><div class="section-kicker">ÉTAPE 6 · DÉFI FINAL</div><h2>Reconstitue la chaîne complète</h2></div></div>
+    <p>Complète le résumé de l’incident en choisissant le terme adapté à chaque étape.</p>
+    <div class="chain-builder">
+      <div><span>1</span><label for="chain1">Le développeur comprend mal la règle métier :</label><select id="chain1"><option value="">Sélectionner…</option><option>Erreur</option><option>Défaut</option><option>Défaillance</option><option>Cause racine</option></select></div>
+      <div class="chain-arrow">↓</div>
+      <div><span>2</span><label for="chain2">Le code applique la remise sans vérifier le prix :</label><select id="chain2"><option value="">Sélectionner…</option><option>Erreur</option><option>Défaut</option><option>Défaillance</option><option>Cause racine</option></select></div>
+      <div class="chain-arrow">↓</div>
+      <div><span>3</span><label for="chain3">Le client obtient une remise non autorisée :</label><select id="chain3"><option value="">Sélectionner…</option><option>Erreur</option><option>Défaut</option><option>Défaillance</option><option>Cause racine</option></select></div>
+    </div>
+    <button class="primary" onclick="finishMission()">Terminer la mission</button>
+    <p class="feedback" id="finalFeedback" aria-live="polite"></p>
+  </section>
+
+  <section class="result panel" id="resultPanel" hidden>
+    <div class="result-icon">🏆</div>
+    <div class="section-kicker">MISSION TERMINÉE</div>
+    <h2>Enquête terminée !</h2>
+    <p id="resultText">Tu as terminé l’analyse de l’incident.</p>
+    <div class="score" id="scoreValue">0 / 6</div>
+    <h3>Les notions essentielles à retenir</h3>
+    <ul>
+      <li><strong>Erreur :</strong> une action humaine incorrecte.</li>
+      <li><strong>Défaut :</strong> une imperfection dans un produit logiciel ou un document.</li>
+      <li><strong>Défaillance :</strong> un événement observable où le système ne répond pas comme attendu.</li>
+      <li><strong>Cause racine :</strong> la raison fondamentale à l’origine du problème.</li>
+      <li>Une erreur peut introduire un défaut, qui peut provoquer une défaillance dans certaines conditions.</li>
+    </ul>
+    <button class="secondary" onclick="location.reload()">Recommencer la mission ↻</button>
+  </section>
+</main>
+
+<footer class="site-footer">ISTQB® Certified Tester · Foundation Level v4.0.1</footer>
+
+<script>
+let completed = new Set();
+let score = 0;
+const totalSteps = 6;
+function markStep(n) {
+  completed.add(n);
+  document.getElementById('progressText').textContent = `${completed.size} / ${totalSteps} étapes`;
+  document.getElementById('progressBar').style.width = `${completed.size / totalSteps * 100}%`;
+}
+function showFeedback(id, message, ok) {
+  const el = document.getElementById(id);
+  el.textContent = message;
+  el.className = `feedback ${ok ? 'success' : 'error'}`;
+}
+function checkClassification() {
+  const expected = ['Erreur','Défaut','Défaillance','Cause racine'];
+  const ids = ['class1','class2','class3','class4'];
+  let correct = 0;
+  ids.forEach((id,i) => { if (document.getElementById(id).value === expected[i]) correct++; });
+  if (correct === 4) { score++; markStep(1); showFeedback('classificationFeedback','Excellent ! Les quatre concepts sont correctement identifiés.',true); }
+  else showFeedback('classificationFeedback',`${correct}/4 bonnes réponses. Relis les définitions puis réessaie.`,false);
+}
+function setupChoiceGroup(groupId, feedbackId, explanation, step) {
+  const buttons = [...document.querySelectorAll(`#${groupId} .choice`)];
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    if (buttons.some(b => b.classList.contains('correct'))) return;
+    buttons.forEach(b => b.disabled = true);
+    const ok = btn.dataset.correct === 'true';
+    btn.classList.add(ok ? 'correct' : 'incorrect');
+    if (ok) { score++; markStep(step); showFeedback(feedbackId, explanation, true); }
+    else {
+      buttons.find(b => b.dataset.correct === 'true').classList.add('correct');
+      showFeedback(feedbackId,'Pas tout à fait. La bonne réponse est indiquée en vert. Relis l’explication et poursuis.',false);
+    }
+  }));
+}
+setupChoiceGroup('codeChoices','codeFeedback','Exact ! Le code doit vérifier l’éligibilité du produit avant d’appliquer la remise.',2);
+setupChoiceGroup('conditionChoices','conditionFeedback','Exact ! Un défaut peut ne se manifester que lorsque certaines conditions sont réunies.',3);
+setupChoiceGroup('rootChoices','rootFeedback','Exact ! L’absence de clarification et de revue des exigences est la cause fondamentale identifiée.',4);
+function checkActions() {
+  const boxes = [...document.querySelectorAll('#actionsList input')];
+  const selected = boxes.filter(b => b.checked);
+  const correct = boxes.filter(b => b.value === 'true');
+  const wrongSelected = selected.some(b => b.value !== 'true');
+  const allCorrect = correct.every(b => b.checked);
+  if (allCorrect && !wrongSelected) { score++; markStep(5); showFeedback('actionsFeedback','Très bien ! Tu combines prévention, clarification et tests adaptés.',true); }
+  else showFeedback('actionsFeedback','Certaines actions sont manquantes ou inadaptées. Sélectionne les quatre actions pertinentes uniquement.',false);
+}
+function finishMission() {
+  const expected = ['Erreur','Défaut','Défaillance'];
+  const ids = ['chain1','chain2','chain3'];
+  const ok = ids.every((id,i) => document.getElementById(id).value === expected[i]);
+  if (!ok) { showFeedback('finalFeedback','Vérifie la chaîne : action humaine → imperfection dans le produit → conséquence observable.',false); return; }
+  score++; markStep(6);
+  showFeedback('finalFeedback','Parfait ! Tu as correctement reconstitué la chaîne.',true);
+  document.getElementById('resultPanel').hidden = false;
+  document.getElementById('scoreValue').textContent = `${score} / 6`;
+  document.getElementById('resultText').textContent = score >= 5 ? 'Très bon travail ! Tu maîtrises les notions essentielles de cette mission.' : 'Bonne progression ! Relis les explications pour consolider les distinctions entre les concepts.';
+  document.getElementById('resultPanel').scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>

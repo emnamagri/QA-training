@@ -1,0 +1,682 @@
+:root {
+    --primaire: #5b35d5;
+    --primaire-fonce: #4322ad;
+    --fond: #f5f4fa;
+    --surface: #ffffff;
+    --texte: #25233a;
+    --secondaire: #77758a;
+    --bordure: #e8e6ef;
+    --vert: #16845b;
+    --rouge: #d94b55;
+    --orange: #e99a35;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+/* EN-TÊTE */
+
+header {
+    background: #fff;
+    border-bottom: 1px solid var(--bordure);
+    padding: 17px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primaire);
+}
+
+.header-label {
+    color: var(--secondaire);
+    font-size: 13px;
+}
+
+/* CONTENU PRINCIPAL */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px 20px 60px;
+}
+
+.fil-ariane {
+    font-size: 13px;
+    color: var(--secondaire);
+    margin-bottom: 22px;
+}
+
+.fil-ariane a {
+    color: var(--primaire);
+    text-decoration: none;
+}
+
+.hero {
+    margin-bottom: 28px;
+}
+
+.tag {
+    display: inline-block;
+    background: #ece7ff;
+    color: var(--primaire);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--secondaire);
+    max-width: 750px;
+}
+
+/* CONSIGNES */
+
+.carte-consignes {
+    background: #fff;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid var(--bordure);
+    margin-bottom: 25px;
+}
+
+.carte-consignes h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.liste-mission {
+    padding-left: 20px;
+    color: #55536a;
+}
+
+.liste-mission li {
+    margin: 7px 0;
+}
+
+.conseil {
+    background: #fff8e9;
+    border-left: 4px solid var(--orange);
+    padding: 13px 16px;
+    margin-top: 17px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* APPLICATION BANCAIRE */
+
+.application {
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(30, 20, 70, 0.06);
+}
+
+.entete-banque {
+    background: #211b42;
+    color: white;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-banque {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.sous-titre-banque {
+    color: #c7c1e3;
+    font-size: 12px;
+}
+
+.infos-compte {
+    text-align: right;
+    font-size: 12px;
+    color: #d8d3ef;
+}
+
+.contenu-application {
+    padding: 25px;
+}
+
+.bienvenue {
+    margin-bottom: 20px;
+}
+
+.bienvenue h2 {
+    font-size: 22px;
+}
+
+.bienvenue p {
+    color: var(--secondaire);
+    font-size: 13px;
+}
+
+/* SOLDE */
+
+.carte-solde {
+    background: linear-gradient(120deg, #6442db, #4324aa);
+    color: white;
+    border-radius: 14px;
+    padding: 23px;
+    margin-bottom: 22px;
+}
+
+.libelle-solde {
+    font-size: 13px;
+    opacity: .85;
+}
+
+.montant-solde {
+    font-size: 35px;
+    font-weight: bold;
+    margin: 7px 0;
+}
+
+.pied-solde {
+    font-size: 12px;
+    opacity: .8;
+}
+
+/* ACTIONS RAPIDES */
+
+.titre-section {
+    font-size: 17px;
+    margin: 25px 0 14px;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.bouton-action {
+    background: #f6f4fc;
+    border: 1px solid var(--bordure);
+    padding: 17px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--texte);
+    font-size: 13px;
+    transition: .2s;
+}
+
+.bouton-action:hover {
+    border-color: var(--primaire);
+    background: #eeeaff;
+}
+
+.icone-action {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 7px;
+}
+
+/* GRILLE */
+
+.grille-tableau {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+/* VIREMENT */
+
+.carte-virement,
+.carte-historique {
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 13px;
+    padding: 20px;
+}
+
+.carte-virement h3,
+.carte-historique h3 {
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.description-carte {
+    color: var(--secondaire);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.champ {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd9e8;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+input:focus, select:focus {
+    border-color: var(--primaire);
+}
+
+.bouton-principal {
+    width: 100%;
+    background: var(--primaire);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.bouton-principal:hover {
+    background: var(--primaire-fonce);
+}
+
+.bouton-secondaire {
+    background: #f1eff8;
+    color: var(--primaire);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* HISTORIQUE */
+
+.transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.transaction:last-child {
+    border-bottom: none;
+}
+
+.nom-transaction {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.date-transaction {
+    font-size: 11px;
+    color: var(--secondaire);
+}
+
+.montant-transaction {
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.positif {
+    color: var(--vert);
+}
+
+.negatif {
+    color: var(--rouge);
+}
+
+/* MESSAGES */
+
+.message {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.message.succes {
+    display: block;
+    background: #e9f8f0;
+    color: #14774e;
+}
+
+.message.erreur {
+    display: block;
+    background: #fff0f0;
+    color: #bb343e;
+}
+
+/* PIED DE L'APPLICATION */
+
+.pied-application {
+    padding: 15px 25px;
+    background: #faf9fd;
+    border-top: 1px solid var(--bordure);
+    color: var(--secondaire);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* RAPPORT D'ANOMALIE */
+
+.section-rapport {
+    margin-top: 25px;
+    background: #fff;
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.section-rapport h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.section-rapport p {
+    color: var(--secondaire);
+    font-size: 13px;
+}
+
+.champs-rapport {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.champs-rapport textarea {
+    width: 100%;
+    min-height: 95px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+}
+
+.largeur-complete {
+    grid-column: 1 / -1;
+}
+
+/* ADAPTATION MOBILE */
+
+@media(max-width: 750px) {
+    .grille-tableau {
+        grid-template-columns: 1fr;
+    }
+
+    .champs-rapport {
+        grid-template-columns: 1fr;
+    }
+
+    .largeur-complete {
+        grid-column: auto;
+    }
+
+    .entete-banque {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .infos-compte {
+        text-align: left;
+    }
+}
+
+@media(max-width: 450px) {
+    .actions {
+        grid-template-columns: 1fr;
+    }
+
+    .contenu-application {
+        padding: 15px;
+    }
+
+    .montant-solde {
+        font-size: 29px;
+    }
+}
+
+.site-header {
+    height: 82px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e9e6f1;
+}
+
+.home-logo {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1.1;
+    transition: transform 0.2s ease;
+}
+
+.home-logo:hover {
+    transform: scale(1.03);
+}
+
+.logo-main {
+    color: #5b35d5;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.registered {
+    font-size: 12px;
+    vertical-align: top;
+}
+
+.logo-sub {
+    color: #292044;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+.logo-version {
+    color: #77738a;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        height: 72px;
+        padding: 0 20px;
+    }
+
+    .logo-main {
+        font-size: 25px;
+    }
+}
+
+/* ===================================
+   CONCEPTION DES CAS DE TEST
+=================================== */
+
+.test-design {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+.design-header {
+    margin-bottom: 30px;
+}
+
+.design-tag {
+    color: #6542cf;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.design-header h2 {
+    color: #292044;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.design-header p {
+    color: #77738a;
+    line-height: 1.7;
+}
+
+.test-form,
+.test-cases-list {
+    background: #fff;
+    border: 1px solid #e9e6f1;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 24px rgba(43, 28, 90, 0.06);
+}
+
+.test-form h3,
+.test-cases-list h3 {
+    color: #292044;
+    margin-bottom: 22px;
+}
+
+.test-form label {
+    display: block;
+    margin: 17px 0 7px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #39334e;
+}
+
+.test-form input,
+.test-form select,
+.test-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ded9ea;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    color: #292044;
+    background: #fff;
+    outline: none;
+}
+
+.test-form textarea {
+    resize: vertical;
+}
+
+.test-form input:focus,
+.test-form select:focus,
+.test-form textarea:focus {
+    border-color: #6542cf;
+    box-shadow: 0 0 0 3px rgba(101, 66, 207, 0.1);
+}
+
+#addTestCase {
+    margin-top: 22px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #5b35d5;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#addTestCase:hover {
+    background: #4322ad;
+    transform: translateY(-2px);
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#testCasesTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+#testCasesTable th {
+    background: #f1edff;
+    color: #4322ad;
+    text-align: left;
+    padding: 13px;
+}
+
+#testCasesTable td {
+    padding: 13px;
+    border-bottom: 1px solid #eeeaf5;
+    vertical-align: top;
+}
+
+#testCasesTable tr:hover td {
+    background: #faf9ff;
+}
+
+#emptyMessage {
+    color: #89849a;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .test-design {
+        padding: 15px;
+    }
+
+    .test-form,
+    .test-cases-list {
+        padding: 18px;
+    }
+
+    .design-header h2 {
+        font-size: 23px;
+    }
+}

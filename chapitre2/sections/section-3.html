@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratoires TDD, ATDD et BDD | ISTQB V4.0</title>
+  <link rel="stylesheet" href="section-3.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="../../index.html" class="logo">ISTQB V4.0</a>
+  <span>Chapitre 2 / Section 3</span>
+</header>
+
+<main class="container">
+
+  <section class="intro">
+    <span class="eyebrow">LABORATOIRES PRATIQUES</span>
+    <h1>Testing as a Driver for Software Development</h1>
+    <p>
+      Vous intégrez une équipe de développement bancaire.
+      Votre mission : développer une fonctionnalité de transfert
+      en utilisant trois approches différentes.
+    </p>
+    <div class="project">
+      <span>🏦</span>
+      <div>
+        <strong>Projet : application bancaire</strong>
+        <p>Fonctionnalité : transfert d'argent entre deux comptes.</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="workshop-nav">
+    <button class="tab active" data-target="tdd">01 · TDD</button>
+    <button class="tab" data-target="atdd">02 · ATDD</button>
+    <button class="tab" data-target="bdd">03 · BDD</button>
+  </nav>
+
+  <!-- LABORATOIRE TDD -->
+  <section class="lab active" id="tdd">
+    <span class="step-label">LABORATOIRE 01</span>
+    <h2>TDD — Développer à partir des tests</h2>
+    <p>
+      Vous êtes développeur. Votre première mission est de tester
+      le transfert avant de développer son implémentation.
+    </p>
+
+    <div class="ticket">
+      <strong>Ticket DEV-245</strong>
+      <p>
+        Un transfert doit être accepté uniquement lorsque
+        le compte possède un solde suffisant et que le montant
+        est strictement positif.
+      </p>
+    </div>
+
+    <h3>Étape 1 — Choisir le test à écrire</h3>
+    <select id="tddTest">
+      <option value="">Sélectionner un test</option>
+      <option value="valid">Transfert de 200 DT avec un solde de 500 DT</option>
+      <option value="insufficient">Transfert de 200 DT avec un solde de 100 DT</option>
+      <option value="negative">Transfert d'un montant négatif</option>
+    </select>
+
+    <h3>Étape 2 — Simuler l'exécution du test</h3>
+    <button id="runTdd" class="primary">▶ Exécuter le test</button>
+
+    <div class="terminal" id="tddTerminal">
+      <div class="terminal-head">TERMINAL DE TEST</div>
+      <pre id="tddOutput">En attente de l'exécution...</pre>
+    </div>
+
+    <h3>Étape 3 — Faire évoluer le code</h3>
+    <p>
+      Après le premier test, choisissez l'action à réaliser.
+    </p>
+    <select id="tddAction">
+      <option value="">Choisir une action</option>
+      <option value="write">Écrire le code minimal</option>
+      <option value="refactor">Améliorer le code</option>
+      <option value="skip">Ignorer le test</option>
+    </select>
+
+    <button id="tddNext" class="primary">Valider mon action</button>
+    <p id="tddFeedback" class="feedback"></p>
+  </section>
+
+  <!-- LABORATOIRE ATDD -->
+  <section class="lab" id="atdd">
+    <span class="step-label">LABORATOIRE 02</span>
+    <h2>ATDD — Construire les tests d'acceptation ensemble</h2>
+    <p>
+      Vous participez à une réunion entre le Product Owner,
+      le testeur QA et le développeur.
+    </p>
+
+    <div class="role-card">
+      <strong>👩 Product Owner</strong>
+      <p>
+        « Le client doit pouvoir transférer de l'argent
+        lorsque son solde est suffisant. »
+      </p>
+    </div>
+
+    <div class="role-card">
+      <strong>🧪 Testeur QA</strong>
+      <p>
+        « Nous devons aussi vérifier les montants invalides
+        et le solde insuffisant. »
+      </p>
+    </div>
+
+    <div class="role-card">
+      <strong>👨‍💻 Développeur</strong>
+      <p>
+        « Définissons les résultats attendus avant que
+        je commence le développement. »
+      </p>
+    </div>
+
+    <h3>Mission : préparer les tests d'acceptation</h3>
+    <p>Choisissez les cas que l'équipe doit couvrir :</p>
+
+    <label class="choice">
+      <input type="checkbox" value="AT01">
+      AT-01 : solde suffisant, transfert accepté.
+    </label>
+    <label class="choice">
+      <input type="checkbox" value="AT02">
+      AT-02 : solde insuffisant, transfert refusé.
+    </label>
+    <label class="choice">
+      <input type="checkbox" value="AT03">
+      AT-03 : solde exactement égal au montant, transfert accepté.
+    </label>
+    <label class="choice">
+      <input type="checkbox" value="AT04">
+      AT-04 : montant négatif, transfert refusé.
+    </label>
+
+    <button id="prepareAtdd" class="primary">
+      Préparer ma fiche de tests
+    </button>
+
+    <div id="atddResult" class="result-panel" hidden></div>
+  </section>
+
+  <!-- LABORATOIRE BDD -->
+  <section class="lab" id="bdd">
+    <span class="step-label">LABORATOIRE 03</span>
+    <h2>BDD — Décrire le comportement attendu</h2>
+    <p>
+      Vous êtes testeur QA. Votre mission est de rédiger
+      un scénario compréhensible par toute l'équipe.
+    </p>
+
+    <div class="bdd-field">
+      <label for="bddGiven">GIVEN — Étant donné que...</label>
+      <select id="bddGiven">
+        <option value="">Choisir le contexte</option>
+        <option>Le compte émetteur possède 500 DT</option>
+        <option>Le compte émetteur possède 100 DT</option>
+      </select>
+    </div>
+
+    <div class="bdd-field">
+      <label for="bddWhen">WHEN — Lorsque...</label>
+      <select id="bddWhen">
+        <option value="">Choisir l'action</option>
+        <option>Le client transfère 200 DT</option>
+        <option>Le client transfère -50 DT</option>
+      </select>
+    </div>
+
+    <div class="bdd-field">
+      <label for="bddThen">THEN — Alors...</label>
+      <select id="bddThen">
+        <option value="">Choisir le résultat</option>
+        <option>Le transfert est accepté et le solde devient 300 DT</option>
+        <option>Le transfert est refusé et le solde reste inchangé</option>
+      </select>
+    </div>
+
+    <button id="generateBdd" class="primary">
+      Générer mon scénario
+    </button>
+
+    <div class="feature-output" id="bddOutput">
+      <div class="terminal-head">FICHIER TRANSFER.FEATURE</div>
+      <pre id="bddScenario">Votre scénario apparaîtra ici...</pre>
+    </div>
+
+    <button id="runBdd" class="secondary">
+      ▶ Simuler l'exécution
+    </button>
+    <p id="bddFeedback" class="feedback"></p>
+  </section>
+
+  <section class="final-summary">
+    <h2>Votre parcours est terminé !</h2>
+    <p>
+      Vous avez découvert trois manières de faire des tests
+      un moteur du développement logiciel.
+    </p>
+    <a href="../index.html">← Retour au chapitre 2</a>
+  </section>
+
+</main>
+
+<script src="section-3.js"></script>
+</body>
+</html>
